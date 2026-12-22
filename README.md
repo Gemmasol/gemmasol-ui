@@ -40,7 +40,7 @@ The guides are in Storybook, and in `src/guides`:
 
 | Guide | What it answers |
 | --- | --- |
-| [Introduction](src/guides/introduction.mdx) | GEMMASOL, the products that use it, why it exists, the rules |
+| [Introduction](src/guides/introduction.mdx) | GEMMASOL, the products that use it, why it exists, what it brings, the rules |
 | [Which component](src/guides/components.mdx) | From a need to the component, its module and its page |
 | [Installation](src/guides/installation.mdx) | Styles, font, imports, Next.js |
 | [Buttons](src/guides/buttons.mdx) | Kinds, inverse surfaces, `loading`, `selected` |
@@ -91,3 +91,5 @@ Use the role tokens (`--cds-*`), never a literal colour.
 ## Contact
 
 Questions, problems and proposals: [contact@gemmasol.cv](mailto:contact@gemmasol.cv). GEMMASOL, [gemmasol.cv](https://gemmasol.cv).
+
+Maintainer: Maxwell, [hello@maxwellsr.com](mailto:hello@maxwellsr.com), [maxwellsr.com](https://maxwellsr.com).
