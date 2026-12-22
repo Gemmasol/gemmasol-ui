@@ -27,6 +27,8 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 
 ### 2026-12-22
 
+- Storybook's own interface and docs pages in DM Sans (`.storybook/theme.ts`, `manager.ts`, `manager-head.html`; the font files served through `staticDirs`).
+- `Button` `icon` (after the text, as in Carbon) and the _Sign in_ stories (Forms/Sign in). Some stories (Tile, Table, Page) still put an icon before the text as a child of `Button`; not changed yet.
 - Decision (owner): work happens on `develop`; `main` is what is published.
 - Tokens renamed from `--cds-*` to `--gds-*` (names after the prefix unchanged; generator, NOTICE and `tokens.css` header say so, as Apache 2.0 asks of modified files). Migration guide and changelog updated. `release/gemmasol-ui-0.1.0.tgz` predates it and still has `--cds-*`.
 - Decision (owner): `Toggle` stays rounded, as in Carbon; only avatars, radios, toggles and colour dots are round.

@@ -49,6 +49,24 @@ It does not apply to a link (`asChild`).
 
 To change between panels of content use `Tabs`; for a choice sent with a form use `RadioGroup`.
 
+## With an icon
+
+`icon` puts the icon after the text, as in Carbon: the text goes to the left edge and the icon to the right one. While `loading`, the spinner takes the icon's place.
+
+```tsx
+<Button icon={ArrowRight}>Continuar</Button>
+```
+
+<Canvas of={ButtonStories.WithIcon} />
+
+Do not put the icon before the text. The one exception is a provider's logo ("Entrar com …"), and then the text also starts on the left: `className="justify-start"`.
+
+## Filling the width
+
+In a sign-in form or a narrow column, the submit button fills the width with `className="w-full"`: the text on the left, the arrow on the right. A quieter button stacked under it keeps its text on the left too (`justify-start`), so both start at the same edge. Whole examples: [Sign in](?path=/story/forms-sign-in--default).
+
+<Canvas of={ButtonStories.FullWidth} />
+
 ## Only an icon
 
 `IconButton` requires a `label`: it names the button for screen readers and shows as a tooltip. The tooltip does not open on a disabled button.

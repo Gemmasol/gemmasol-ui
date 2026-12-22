@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { Plus } from "lucide-react"
+import { ArrowRight, Plus } from "lucide-react"
 import { describe, expect, it } from "vitest"
 
 import { renderWithAxe } from "../testing/a11y.js"
@@ -40,6 +40,29 @@ describe("Carbon button", () => {
     expect(plain!.className).toMatch(/\bh-10\b/)
     expect(outline!.className).toMatch(/border-\[var\(--gds-button-tertiary\)\]/)
     expect(destructive!.className).toMatch(/bg-\[var\(--gds-button-danger-primary\)\]/)
+  })
+
+  it("puts the icon after the text, hidden from screen readers, and the spinner in its place while loading", async () => {
+    const { view, problems } = await renderWithAxe(<Button icon={ArrowRight}>Entrar</Button>)
+    expect(problems).toEqual([])
+    const button = view.getByRole("button", { name: "Entrar" })
+    expect(button.className).toMatch(/\bjustify-between\b/)
+    expect(button.className).not.toMatch(/\bjustify-center\b/)
+    expect(button.lastElementChild?.tagName.toLowerCase()).toBe("svg")
+    expect(button.lastElementChild?.getAttribute("aria-hidden")).toBe("true")
+    expect(button.firstChild?.textContent).toBe("Entrar")
+
+    view.rerender(<Button icon={ArrowRight} loading loadingText="A entrar…">Entrar</Button>)
+    const busy = view.getByRole("button", { name: "A entrar…" })
+    expect(busy.querySelectorAll("svg")).toHaveLength(1)
+    expect(busy.lastElementChild?.getAttribute("data-slot")).toBe("carbon-button-spinner")
+  })
+
+  it("puts the icon inside a link given with asChild, after its text", async () => {
+    const { view } = await renderWithAxe(<Button asChild icon={ArrowRight}><a href="#destino">Saber mais</a></Button>)
+    const link = view.getByRole("link", { name: "Saber mais" })
+    expect(link.getAttribute("data-slot")).toBe("carbon-button")
+    expect(link.lastElementChild?.tagName.toLowerCase()).toBe("svg")
   })
 
   it("leaves type to the caller, so a plain button in a form still submits", async () => {

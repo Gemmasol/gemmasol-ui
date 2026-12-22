@@ -12,6 +12,9 @@ import { Slot } from "radix-ui"
  * - `inverse`, `inverse-tertiary`, `inverse-ghost`: on a blue or dark surface.
  *
  * The shadcn names are kept as aliases (default → primary, outline → tertiary, destructive → danger).
+ *
+ * `icon` goes after the text, as in Carbon: the text on the left, the icon on the right edge, also when the
+ * button fills the width ("Entrar →").
  */
 const focusRing = "focus-visible:shadow-[inset_0_0_0_2px_var(--gds-focus),inset_0_0_0_3px_var(--gds-focus-inset)]"
 
@@ -75,6 +78,9 @@ const buttonVariants = cva(
   }
 )
 
+/** An icon component, such as one from lucide-react. */
+type ButtonIcon = React.ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>
+
 type ButtonProps = React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     /** Puts the button's look on its only child, such as the framework's link. `loading` does not apply to it. */
@@ -88,6 +94,11 @@ type ButtonProps = React.ComponentProps<"button"> &
      * is not a switch. On a link (`asChild`) it only sets the look: give the link its `aria-current`.
      */
     selected?: boolean
+    /**
+     * An icon after the text (Carbon puts it on the right). The text moves to the left edge and the icon to the
+     * right one; while `loading`, the spinner takes its place. For an icon alone, use `IconButton`.
+     */
+    icon?: ButtonIcon
   }
 
 function Spinner() {
@@ -99,23 +110,33 @@ function Spinner() {
   )
 }
 
-function Button({ className, variant = "primary", size = "md", asChild = false, loading = false, loadingText, selected, disabled, children, ...props }: ButtonProps) {
+function Button({ className, variant = "primary", size = "md", asChild = false, loading = false, loadingText, selected, icon: Icon, disabled, children, ...props }: ButtonProps) {
   const shared = {
     "data-slot": "carbon-button",
     "data-kind": variant,
     "data-size": size,
     "data-selected": selected ? "true" : undefined,
-    className: cn(buttonVariants({ variant, size }), className),
+    className: cn(buttonVariants({ variant, size }), Icon && "justify-between text-left", className),
   }
-  if (asChild) return <Slot.Root {...shared} {...props}>{children}</Slot.Root>
+  if (asChild) {
+    if (!Icon) return <Slot.Root {...shared} {...props}>{children}</Slot.Root>
+    // The icon goes inside the child (the link), after its text.
+    return (
+      <Slot.Root {...shared} {...props}>
+        <Slot.Slottable>{children}</Slot.Slottable>
+        <Icon aria-hidden="true" />
+      </Slot.Root>
+    )
+  }
   // `type` is left as the caller gives it: like the shadcn Button, a plain <Button> in a form submits it.
   return (
     <button {...shared} data-loading={loading ? "true" : undefined} aria-busy={loading || undefined} aria-pressed={selected} disabled={disabled || loading} {...props}>
-      {loading && <Spinner />}
+      {loading && !Icon && <Spinner />}
       {loading && loadingText ? loadingText : children}
+      {Icon && (loading ? <Spinner /> : <Icon aria-hidden="true" />)}
     </button>
   )
 }
 
 export { Button, buttonVariants }
-export type { ButtonProps }
+export type { ButtonIcon, ButtonProps }

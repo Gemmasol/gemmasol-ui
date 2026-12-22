@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Plus } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 
 import { Button } from "./button.js";
 
@@ -60,7 +60,7 @@ export const Inverse: Story = {
 export const Loading: Story = {
   render: () => (
     <div className="flex flex-wrap gap-3">
-      <Button loading loadingText="A guardar…"><Plus aria-hidden="true" />Guardar</Button>
+      <Button icon={Plus} loading loadingText="A guardar…">Guardar</Button>
       <Button variant="soft" loading>Duplicar</Button>
       <Button variant="tertiary" loading>Exportar</Button>
       <Button variant="ghost" loading>Atualizar</Button>
@@ -93,10 +93,24 @@ export const Sizes: Story = {
   ),
 };
 
-/** For an icon alone, use `IconButton`. */
+/** `icon` goes after the text, as in Carbon. For an icon alone, use `IconButton`. */
 export const WithIcon: Story = {
   render: () => (
-    <Button><Plus aria-hidden="true" />Novo registo</Button>
+    <div className="flex flex-wrap gap-3">
+      <Button icon={Plus}>Novo registo</Button>
+      <Button variant="tertiary" icon={ArrowRight}>Continuar</Button>
+    </div>
+  ),
+};
+
+/** Filling the width, as in a sign-in form: the text on the left edge, the icon on the right. */
+export const FullWidth: Story = {
+  render: () => (
+    <div className="grid max-w-sm gap-4">
+      <Button size="lg" icon={ArrowRight} className="w-full">Entrar</Button>
+      <Button size="lg" icon={ArrowRight} loading loadingText="A entrar…" className="w-full">Entrar</Button>
+      <Button size="lg" variant="tertiary" className="w-full justify-start">Criar conta</Button>
+    </div>
   ),
 };
 
@@ -112,3 +126,6 @@ export const Disabled: Story = {
 
 /** `asChild` puts the button's look on another element, such as the framework's link. */
 export const AsLink: Story = { args: { asChild: true, children: <a href="#destino">Abrir</a> } };
+
+/** A link with the icon after its text. */
+export const AsLinkWithIcon: Story = { args: { asChild: true, icon: ArrowRight, variant: "tertiary", children: <a href="#destino">Saber mais</a> } };

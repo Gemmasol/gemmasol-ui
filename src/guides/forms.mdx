@@ -37,6 +37,10 @@ A control sends its value only when it has a `name`.
 | `DateTimeField` | `YYYY-MM-DDTHH:MM`; empty while either part is missing |
 | `OtpField` | The code as typed, without spaces: `482193`; shorter while boxes are empty |
 
+## Sign in
+
+[Sign in](?path=/story/forms-sign-in--default) shows the form in one step and in two (email, then password), with an error and while it signs in. The submit button fills the column, with `icon={ArrowRight}`. Give the fields `autoComplete="username"` and `"current-password"`, so password managers fill them.
+
 ## Validation
 
 Always validate on the server. In the browser, `required` works as in a native field on the text fields, `ComboBox` and the date and time controls. On `Select` and `MultiSelect` it only tells assistive technology: the browser does not stop the form, so check them yourself and show the message.

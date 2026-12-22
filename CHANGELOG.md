@@ -11,6 +11,8 @@ First version, extracted from the Carbon components of the Medular monorepo (`@m
 ### Added
 
 - `Button`: the kinds `soft`, `inverse`, `inverse-tertiary` and `inverse-ghost`; the states `loading` (with `loadingText`) and `selected`; the size `xl` (64 px, modal footers).
+- `Button`: `icon`, an icon after the text, as in Carbon; the text goes to the left edge and the spinner takes the icon's place while `loading`. It also works with `asChild`.
+- Storybook: _Sign in_, a sign-in form in one and two steps, with the submit button filling the width.
 - `IconButton`: an icon-only button with a required `label`, which is also its tooltip.
 - `OverflowMenu`, for the actions of a record behind a "⋮" button, and the parts it is made of (`DropdownMenu`, `DropdownMenuItem` and others). Items take an icon, a description, `href` and `danger`.
 - `ListTile`: one row of a list or a menu (icon, title, description, what goes after); `danger` turns it red.
