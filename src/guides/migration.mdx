@@ -1,0 +1,33 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Migrating from Medular" />
+
+# Migrating from @medular/ui
+
+The components keep their names and props, so most of the work is changing imports. Migrate one app at a time.
+
+## Imports
+
+| Before | After |
+| --- | --- |
+| `@medular/ui/carbon/<name>` | `@gemmasol/ui/<name>` |
+| `@medular/ui/components/page-heading`, `filter-bar`, `record-list`, `popover` | `@gemmasol/ui/<name>` |
+| `@medular/ui/lib/format`, `lib/elevation` | `@gemmasol/ui/lib/<name>` |
+| `cn` from `@medular/ui/lib/utils` | `cn` from the `cn` package, as a dependency of the app |
+| `@medular/ui/styles.css` and `carbon.css` | `@gemmasol/ui/styles.css` alone |
+
+## What needs a change
+
+- **`MegaNavigation`** renders plain links. Pass `link={Link}` from a client component, or every click reloads the page.
+- **`SideNav`** keeps its state under a new name, so each person's collapsed menu opens once.
+- **shadcn utilities** such as `data-checked:` or `no-scrollbar` are not included. An app that uses them imports `shadcn/tailwind.css` after the styles.
+
+## What stays in Medular
+
+`procedure-colour`, `brand.css` and the first shadcn components (`components/button`, `input`, `select`, `dialog`, `command` and others). Move those screens to the Carbon components first.
+
+## Worth doing on the way
+
+- `disabled={pending}` → `loading={pending}`.
+- White or outlined buttons made with classes → `inverse`, `inverse-tertiary`.
+- `size="icon-*"` with `aria-label` → `IconButton`.

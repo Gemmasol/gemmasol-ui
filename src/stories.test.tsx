@@ -35,3 +35,12 @@ describe("coverage", () => {
     expect(missing).toEqual([]);
   });
 });
+
+describe("changelog", () => {
+  it("has the package's version, and room for the next one", async () => {
+    const { default: changelog } = await import("../CHANGELOG.md?raw");
+    const { version } = await import("../package.json");
+    expect(changelog).toContain("## [Unreleased]");
+    expect(changelog).toMatch(new RegExp(`^## \\[${version.replaceAll(".", "\\.")}\\] - \\d{4}-\\d{2}-\\d{2}$`, "m"));
+  });
+});

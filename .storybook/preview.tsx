@@ -9,7 +9,7 @@ const preview: Preview = {
     layout: "padded",
     a11y: { test: "error" },
     controls: { expanded: true },
-    options: { storySort: { order: ["Introduction", "Foundations", "Actions", "Forms", "Feedback", "Data", "Layout", "Navigation"] } },
+    options: { storySort: { order: ["Introduction", "Guides", ["Installation", "Buttons", "Forms", "Accessibility"], "Foundations", "Actions", "Forms", "Feedback", "Data", "Layout", "Navigation", "Changelog"] } },
   },
 };
 

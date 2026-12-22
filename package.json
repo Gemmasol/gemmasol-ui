@@ -22,7 +22,8 @@
   },
   "files": [
     "dist",
-    "NOTICE"
+    "NOTICE",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=22.22.2"
@@ -60,6 +61,7 @@
     "jsdom": "^31.3.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
+    "remark-gfm": "^4.0.1",
     "storybook": "^11.0.7",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",

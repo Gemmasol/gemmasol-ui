@@ -1,0 +1,38 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# @gemmasol/ui
+
+The Gemmasol design system: React 19 components on Radix and Tailwind CSS 4, following IBM Carbon v11.
+
+## Rules
+
+- **Flat and square.** No shadows except on floating layers (menus, popovers, modals). Only avatars, radios, toggles and colour dots are round.
+- **Colour is information.** Use a role token (`--cds-text-secondary`), not a palette colour, whenever one fits. A colour never carries meaning alone.
+- **One primary button per area.** The other actions step down. See the Buttons guide.
+- **One message per field.** An error takes the place of the hint.
+- **Forms submit natively.** Every control with a `name` sends its value with the form, so it works with Server Actions.
+- **Accessible by default.** Every story is checked with axe, here (Accessibility panel) and in `npm test`.
+
+Texts built into the components ("Fechar", "Página seguinte") are in European Portuguese.
+
+## Which component
+
+| I need to… | Use |
+| --- | --- |
+| Start an action | `Button`; `IconButton` for an icon alone |
+| Ask for text, a number or an amount | `TextField`, `TextAreaField`, `NumberInput`, `MoneyInput` |
+| Choose one from a short list | `RadioGroup` (2 to 5 short options), `RadioTileGroup` (options that need a description), `Select` |
+| Choose one from a long list, or search | `ComboBox` |
+| Choose several | `MultiSelect`; `Checkbox` for a few that stay visible |
+| Turn something on or off | `Toggle` |
+| Ask for a date or a time | `DatePicker`, `TimeInput`, `DateTimeField` |
+| Say how an action went | `useToast` for a success; `InlineNotification` for an error, where it happened |
+| Confirm before going on | `Modal`, with `kind="danger"` for a destructive action |
+| Show content while it loads | `Skeleton` for content, `Loading` for a wait, `loading` on the button that started it |
+| Show a state | `Tag`, `Badge` |
+| Show records | `Table` to compare columns, `RecordList` for simple rows, `Pagination` below them |
+| Say there is nothing yet | `EmptyState` |
+| Frame an application | `ShellHeader`, `SideNav`, `SideNavDrawer` |
+| Frame a public site | `MegaNavigation`, `GradientTile` |

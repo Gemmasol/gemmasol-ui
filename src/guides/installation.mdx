@@ -1,0 +1,52 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Installation" />
+
+# Installation
+
+The app needs React 19, Tailwind CSS 4.3 or later, and a bundler that runs Tailwind. The package is not in a registry yet: build a file with `npm pack` here and install that file in the app.
+
+## 1. Styles
+
+Import one stylesheet. It already includes Tailwind CSS, so do not import Tailwind again.
+
+```css
+@import "@gemmasol/ui/styles.css";
+```
+
+The component classes are found by the stylesheet itself: the app needs no `@source` for them.
+
+## 2. Font
+
+The theme uses DM Sans and the app loads it, from its own server.
+
+```tsx
+import "@fontsource-variable/dm-sans/wght.css";
+```
+
+## 3. Components
+
+Each component file is one entry, so an app only loads what it imports.
+
+```tsx
+import { Button } from "@gemmasol/ui/button";
+import { Modal, Table } from "@gemmasol/ui/structure";
+import { formatCve } from "@gemmasol/ui/lib/format";
+```
+
+The line to import is the file's name in `src/components`: modals, tabs, tables and `EmptyState` are in `structure`, and `ComboBox`, dates and times in `pickers`.
+
+## In Next.js
+
+- The components that need the browser already say `"use client"`. Server Components can render all of them with plain props.
+- To give a component a function, such as `onClick`, render it from a client component of the app.
+- Links are plain `<a>` by default. Pass `next/link` like this:
+
+```tsx
+<Button asChild><Link href="/novo">Novo</Link></Button>
+<Pagination link={Link} page={1} pageCount={4} total={62} nextHref="?pagina=2" />
+```
+
+- `MegaNavigation` also takes `link`, but only from a client component: a Server Component cannot pass a function to it.
+- `SideNavStateScript` goes before `SideNav`, and `<html>` needs `suppressHydrationWarning`, so a collapsed navigation does not flicker on load.
+- `ToastProvider` goes once, near the root of the layout.

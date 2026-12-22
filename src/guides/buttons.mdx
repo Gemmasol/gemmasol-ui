@@ -1,0 +1,60 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as ButtonStories from "../components/button.stories.tsx";
+import * as IconButtonStories from "../components/icon-button.stories.tsx";
+
+<Meta title="Guides/Buttons" />
+
+# Buttons
+
+## Choose the kind
+
+<Canvas of={ButtonStories.Kinds} />
+
+| Kind | When |
+| --- | --- |
+| `primary` | The one action the area is for. One per area. |
+| `secondary` | The way out beside a primary: "Cancelar". |
+| `soft` | An action worth seeing that is not the main one. |
+| `tertiary` | An independent action of equal weight to its neighbours: "Exportar". |
+| `ghost` | Frequent, minor actions: table rows, toolbars. |
+| `danger` | Confirms a destructive action, usually in a modal. |
+| `danger-tertiary`, `danger-ghost` | Opens a destructive action, before it is confirmed. |
+| `link` | Navigation inside text. |
+
+There is no "success" or "warning" button: here colour states a fact, it does not decorate an action.
+
+## On a blue or dark surface
+
+Use the inverse kinds. The others lose contrast there, and so does their focus ring.
+
+<Canvas of={ButtonStories.Inverse} />
+
+## While the action runs
+
+`loading` blocks the button, also against Enter in the form, and shows a spinner. Give a `loadingText` when the wait can be noticed.
+
+```tsx
+<Button loading={pending} loadingText="A guardar…">Guardar</Button>
+```
+
+<Canvas of={ButtonStories.Loading} />
+
+It does not apply to a link (`asChild`).
+
+## On or off
+
+`selected` marks the active filter or view, and is announced as pressed. It works on `tertiary`, `ghost`, `inverse-tertiary` and `inverse-ghost`. Leave it out, rather than `false`, on a button that is not a switch.
+
+<Canvas of={ButtonStories.Selected} />
+
+To change between panels of content use `Tabs`; for a choice sent with a form use `RadioGroup`.
+
+## Only an icon
+
+`IconButton` requires a `label`: it names the button for screen readers and shows as a tooltip. The tooltip does not open on a disabled button.
+
+<Canvas of={IconButtonStories.Kinds} />
+
+## Text
+
+Start with a verb and say what happens: "Guardar rascunho", not "OK". A plain `<Button>` inside a form submits it; give the others `type="button"`.
