@@ -1,0 +1,241 @@
+"use client"
+
+import * as React from "react"
+import { cn } from "cn"
+import { Search, X } from "lucide-react"
+import { Dialog as DialogPrimitive, Tabs as TabsPrimitive } from "radix-ui"
+
+import { Button } from "./button.js"
+
+/**
+ * Carbon modal, line tabs and data table. The shadcn names the screens use
+ * (`Dialog*`, `Table*`, `EmptyState`) are kept, so a screen moves by its import; `Modal` adds Carbon's
+ * three kinds with their footer.
+ */
+
+const heading03 = "text-[length:var(--cds-heading-03-font-size)] leading-[var(--cds-heading-03-line-height)] font-normal"
+const bodyCompact = "text-[length:var(--cds-body-compact-01-font-size)] leading-[var(--cds-body-compact-01-line-height)]"
+
+// --- Modal ---------------------------------------------------------------------------------------
+
+const Dialog = DialogPrimitive.Root
+const DialogTrigger = DialogPrimitive.Trigger
+const DialogClose = DialogPrimitive.Close
+
+const modalWidths = { xs: "sm:max-w-[30rem]", sm: "sm:max-w-[36rem]", md: "sm:max-w-[48rem]", lg: "sm:max-w-[64rem]" } as const
+
+function DialogContent({ className, children, showCloseButton = true, size = "sm", ...props }: React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean; size?: keyof typeof modalWidths }) {
+  return (
+    <DialogPrimitive.Portal>
+      <DialogPrimitive.Overlay data-slot="carbon-modal-overlay" className="fixed inset-0 z-50 bg-[var(--cds-overlay)] data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+      <DialogPrimitive.Content
+        data-slot="carbon-modal"
+        className={cn(
+          "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto bg-[var(--cds-layer-01)] p-4 pr-12 text-[var(--cds-text-primary)] shadow-[0_2px_6px_var(--cds-shadow)] outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+          modalWidths[size],
+          bodyCompact,
+          className,
+        )}
+        {...props}
+      >
+        {children}
+        {showCloseButton && (
+          <DialogPrimitive.Close asChild>
+            <Button variant="ghost" size="icon-lg" aria-label="Fechar" className="absolute top-0 right-0 text-[var(--cds-icon-primary)]">
+              <X aria-hidden="true" className="size-5" />
+            </Button>
+          </DialogPrimitive.Close>
+        )}
+      </DialogPrimitive.Content>
+    </DialogPrimitive.Portal>
+  )
+}
+
+function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="carbon-modal-header" className={cn("flex flex-col gap-1", className)} {...props} />
+}
+
+function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
+  return <DialogPrimitive.Title className={cn(heading03, "text-[var(--cds-text-primary)]", className)} {...props} />
+}
+
+function DialogDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {
+  return <DialogPrimitive.Description className={cn(bodyCompact, "text-[var(--cds-text-secondary)]", className)} {...props} />
+}
+
+/** Carbon's footer: buttons side by side, filling the width: `Button` with `size="xl"` and `className="w-full"`. */
+function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="carbon-modal-footer" className={cn("-mx-4 -mb-4 -mr-12 mt-4 grid auto-cols-fr grid-flow-col", className)} {...props} />
+}
+
+type ModalProps = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  /** Small text above the title (Carbon "label"), e.g. the record or the patient. */
+  label?: React.ReactNode
+  title: React.ReactNode
+  description?: React.ReactNode
+  children?: React.ReactNode
+  /**
+   * passive: information only, no footer; transactional: a choice to confirm; danger: a destructive
+   * confirmation (red primary button).
+   */
+  kind?: "passive" | "transactional" | "danger"
+  primaryText?: string
+  secondaryText?: string
+  onPrimary?: () => void
+  primaryDisabled?: boolean
+  size?: keyof typeof modalWidths
+}
+
+function Modal({ open, onOpenChange, label, title, description, children, kind = "transactional", primaryText = "Confirmar", secondaryText = "Cancelar", onPrimary, primaryDisabled, size = "sm" }: ModalProps) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent size={size} data-kind={kind}>
+        <DialogHeader>
+          {label && <p className="text-[length:var(--cds-label-01-font-size)] text-[var(--cds-text-secondary)]">{label}</p>}
+          <DialogTitle>{title}</DialogTitle>
+          {description && <DialogDescription>{description}</DialogDescription>}
+        </DialogHeader>
+        {children}
+        {kind !== "passive" && (
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="secondary" size="xl" className="w-full">{secondaryText}</Button>
+            </DialogClose>
+            <Button variant={kind === "danger" ? "danger" : "primary"} size="xl" disabled={primaryDisabled} onClick={onPrimary} className="w-full">{primaryText}</Button>
+          </DialogFooter>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+// --- Tabs (line) -----------------------------------------------------------------------------------
+
+const Tabs = TabsPrimitive.Root
+
+function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {
+  return <TabsPrimitive.List data-slot="carbon-tabs" className={cn("flex overflow-x-auto", className)} {...props} />
+}
+
+function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+  return (
+    <TabsPrimitive.Trigger
+      className={cn(
+        "h-10 shrink-0 border-b-2 border-[var(--cds-border-subtle-01)] px-4 whitespace-nowrap text-[var(--cds-text-secondary)] outline-none hover:border-[var(--cds-border-strong-01)] hover:text-[var(--cds-text-primary)] focus-visible:shadow-[inset_0_0_0_2px_var(--cds-focus)] disabled:cursor-not-allowed disabled:text-[var(--cds-text-disabled)] data-[state=active]:border-[var(--cds-interactive)] data-[state=active]:font-semibold data-[state=active]:text-[var(--cds-text-primary)]",
+        bodyCompact,
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
+  return <TabsPrimitive.Content className={cn("pt-4 outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--cds-focus)]", className)} {...props} />
+}
+
+// --- Data table ------------------------------------------------------------------------------------
+
+const rowHeights = { xs: "[&_td]:h-6 [&_th]:h-6", sm: "[&_td]:h-8 [&_th]:h-8", md: "[&_td]:h-10 [&_th]:h-10", lg: "[&_td]:h-12 [&_th]:h-12" } as const
+
+/**
+ * From `sm` up, a Carbon data table: a grey header, rules between rows, a hover tint. On phones each row
+ * becomes a card and each cell shows its column name (`label`), as before.
+ */
+function Table({ className, size = "md", stickyHeader = false, ...props }: React.ComponentProps<"table"> & { size?: keyof typeof rowHeights; stickyHeader?: boolean }) {
+  return (
+    <div data-slot="carbon-table" className={cn("bg-[var(--cds-layer-01)]", stickyHeader ? "max-h-[70vh] overflow-auto" : "overflow-x-auto")}>
+      <table className={cn("w-full border-collapse text-left text-[var(--cds-text-primary)] max-sm:block", bodyCompact, rowHeights[size], stickyHeader && "[&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10", className)} {...props} />
+    </div>
+  )
+}
+
+function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
+  return <thead className={cn("bg-[var(--cds-layer-accent-01)] max-sm:sr-only", className)} {...props} />
+}
+
+function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
+  return <tbody className={cn("max-sm:block", className)} {...props} />
+}
+
+function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
+  return <tr className={cn("border-b border-[var(--cds-border-subtle-01)] transition-colors duration-[var(--cds-duration-fast-01)] hover:bg-[var(--cds-layer-hover-01)] max-sm:block max-sm:px-4 max-sm:py-3", className)} {...props} />
+}
+
+function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+  return <th scope="col" className={cn("px-4 text-left align-middle font-semibold text-[var(--cds-text-primary)]", className)} {...props} />
+}
+
+function TableCell({ className, label, ...props }: React.ComponentProps<"td"> & { label?: string }) {
+  return (
+    <td
+      data-label={label}
+      className={cn(
+        "px-4 align-middle text-[var(--cds-text-secondary)] max-sm:flex max-sm:h-auto max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1 max-sm:text-right",
+        label && "max-sm:before:text-left max-sm:before:font-semibold max-sm:before:text-[var(--cds-text-primary)] max-sm:before:content-[attr(data-label)]",
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+/** Carbon table toolbar: an expandable search on the left, the table's actions on the right. */
+function TableToolbar({ searchLabel = "Pesquisar", onSearch, defaultSearch, children, className }: { searchLabel?: string; onSearch?: (query: string) => void; defaultSearch?: string; children?: React.ReactNode; className?: string }) {
+  return (
+    <div data-slot="carbon-table-toolbar" className={cn("flex min-h-12 items-stretch bg-[var(--cds-layer-01)]", className)}>
+      {onSearch && (
+        <label className="relative flex flex-1 items-center">
+          <span className="sr-only">{searchLabel}</span>
+          <Search aria-hidden="true" className="pointer-events-none absolute left-4 size-4 text-[var(--cds-icon-secondary)]" />
+          <input
+            type="search"
+            defaultValue={defaultSearch}
+            placeholder={searchLabel}
+            onChange={(event) => onSearch(event.target.value)}
+            className={cn("h-12 w-full border-0 bg-transparent pr-4 pl-12 text-[var(--cds-text-primary)] outline-2 outline-offset-[-2px] outline-transparent placeholder:text-[var(--cds-text-placeholder)] hover:bg-[var(--cds-layer-hover-01)] focus-visible:outline-[var(--cds-focus)]", bodyCompact)}
+          />
+        </label>
+      )}
+      {children && <div className="ml-auto flex items-stretch [&>*]:h-12">{children}</div>}
+    </div>
+  )
+}
+
+/** Nothing to show yet, with what to do next: Carbon's empty state, on a white layer. */
+function EmptyState({ icon, title, children, action, className }: { icon?: React.ReactNode; title: React.ReactNode; children?: React.ReactNode; action?: React.ReactNode; className?: string }) {
+  return (
+    <div data-slot="carbon-empty-state" className={cn("flex flex-col items-start bg-[var(--cds-layer-01)] px-4 py-12 sm:px-8", className)}>
+      {icon && <span aria-hidden="true" className="text-[var(--cds-icon-secondary)] [&_svg]:size-10">{icon}</span>}
+      <h2 className={cn("mt-4 text-[var(--cds-text-primary)]", heading03)}>{title}</h2>
+      {children && <div className={cn("mt-2 max-w-lg text-[var(--cds-text-secondary)]", bodyCompact)}>{children}</div>}
+      {action && <div className="mt-6">{action}</div>}
+    </div>
+  )
+}
+
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  EmptyState,
+  Modal,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TableToolbar,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+}

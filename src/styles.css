@@ -1,0 +1,5 @@
+/* The one import an app needs: `@import "@gemmasol/ui/styles.css";`. It includes Tailwind CSS itself. */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./tokens.css";
+@import "./theme.css";

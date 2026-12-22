@@ -1,0 +1,12 @@
+@gemmasol/ui
+
+src/tokens.css contains design token values generated from IBM Carbon Design System v11
+(@carbon/themes, @carbon/colors, @carbon/layout, @carbon/type, @carbon/motion).
+Copyright IBM Corp. Licensed under the Apache License, Version 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+
+Some components and theme variants derive from shadcn/ui.
+Copyright (c) 2023 shadcn. Licensed under the MIT License:
+https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
+
+This package is not affiliated with or endorsed by IBM.
