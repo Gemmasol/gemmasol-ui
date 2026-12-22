@@ -2,6 +2,8 @@
 
 The design system of [GEMMASOL](https://gemmasol.cv), used by Medular ([medular.cv](https://medular.cv), [app.medular.cv](https://app.medular.cv), [medularclinicas.cv](https://medularclinicas.cv)): React 19 components on Radix and Tailwind CSS 4, following IBM Carbon v11 (light theme, DM Sans). It does not depend on `@carbon/react`. Why it exists, and its rules: the Introduction in Storybook.
 
+Storybook: **https://gemmasol.github.io/gemmasol-ui/**, published from `main` by [.github/workflows/storybook.yml](.github/workflows/storybook.yml) once the types and tests pass.
+
 ## Work on it
 
 Node 22.22.2 or later (`.nvmrc`).

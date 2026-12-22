@@ -19,6 +19,7 @@
   "private": true,
   "description": "Gemmasol design system: React components on Radix and Tailwind CSS 4, following IBM Carbon v11.",
   "license": "Apache-2.0",
+  "homepage": "https://gemmasol.github.io/gemmasol-ui/",
   "type": "module",
   "sideEffects": [
     "*.css"
