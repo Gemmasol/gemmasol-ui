@@ -20,6 +20,7 @@ First version, extracted from the Carbon components of the Medular monorepo (`@m
 - Storybook, with stories for every component and the tokens. The test suite renders each story and checks it with axe.
 - Templates for websites, in `@gemmasol/ui/templates/*`: `Section`, `Hero`, `HeroSlider`, cards (feature, media, person, testimonial, pricing), `BentoGrid`, `CardRow`, `MediaText`, `CheckList`, `Faq`, `LogoCloud`, `NewsletterForm`, `ContactDetails`, `Breadcrumbs` and `SiteFooter`. Storybook shows three whole pages made of them.
 - `npm run export`: the package as one file, to hand over by hand.
+- Licence: Apache 2.0.
 - Storybook guides: installation, which component to use (with a test that keeps it complete), buttons, forms, accessibility and migration from `@medular/ui`. This changelog, also shown in Storybook.
 
 ### Changed

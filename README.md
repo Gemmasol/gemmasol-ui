@@ -82,6 +82,10 @@ Use the role tokens (`--cds-*`), never a literal colour.
 4. Commit and tag `v<version>`.
 5. `npm run export`. It refuses to replace a version already exported.
 
+## License
+
+[Apache 2.0](LICENSE), © GEMMASOL. The Carbon tokens and the parts that come from shadcn/ui keep their own licences: see [NOTICE](NOTICE).
+
 ## Contact
 
 Questions, problems and proposals: [contact@gemmasol.cv](mailto:contact@gemmasol.cv). GEMMASOL, [gemmasol.cv](https://gemmasol.cv).

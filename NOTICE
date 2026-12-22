@@ -1,4 +1,6 @@
 @gemmasol/ui
+Copyright 2026 GEMMA SOLUTIONS, SOCIEDADE UNIPESSOAL, LDA (GEMMASOL).
+Licensed under the Apache License, Version 2.0: see LICENSE.
 
 src/tokens.css contains design token values generated from IBM Carbon Design System v11
 (@carbon/themes, @carbon/colors, @carbon/layout, @carbon/type, @carbon/motion).
