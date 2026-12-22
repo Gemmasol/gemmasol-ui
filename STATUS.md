@@ -4,7 +4,7 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 
 ## Now
 
-- **Version 0.1.0**, not tagged. Everything so far is in the `[0.1.0]` entry of the changelog, as the owner asked. `release/gemmasol-ui-0.1.0.tgz` (local, ignored by git) was exported on 2026-12-22 with the licence and every component listed below.
+- **Version 0.1.0**, not tagged. Everything so far is in the `[0.1.0]` entry of the changelog, as the owner asked. `release/gemmasol-ui-0.1.0.tgz` (local, ignored by git) was exported again on 2026-12-22 after the `--gds-` rename and `Button` `icon`; the earlier file with the same version had `--cds-*`.
 - **Public:** https://github.com/Gemmasol/gemmasol-ui (Apache 2.0), Storybook at https://gemmasol.github.io/gemmasol-ui/, redeployed on every push to `main`.
 
 ## Open decisions (the owner's)
@@ -16,7 +16,6 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 
 ## Known issues
 
-- `release/gemmasol-ui-0.1.0.tgz` was exported before the `--gds-` rename. Re-exporting means deleting it first (the owner's yes).
 - With a `Select` or a menu open, axe reports `aria-hidden-focus` on the page behind (Radix hides the page while focus stays in the menu).
 - `Select` has no grey field background, unlike the other fields.
 - `Popover` still has its earlier shadcn look (rounded).
@@ -27,6 +26,10 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 
 ### 2026-12-22
 
+- `SvgIcon`: local SVG folder, generated lazy registry, and four icon pairs (calendar, document, credit card, shield), each with a normal and a two-tone SVG; secondary-tone metadata identifies the four two-tone variants. The Storybook gallery labels every variant with its exact filename stem.
+- `DateRangePicker`: one interval field with a calendar icon and endpoint selectors in a dropdown, optional local 24-hour times, a configurable joiner, and separate form values, with stories, behavior tests, and guide entries.
+- `TimeInput`: opening the time list now scrolls to the current choice after the list mounts.
+- `SplitImageCard` and `SplitImageCardSkeleton`: a promotional card with equal text and image halves and a matching loading state. **Which component** now lists them and every other website template, with a test that covers template exports too.
 - Storybook's own interface and docs pages in DM Sans (`.storybook/theme.ts`, `manager.ts`, `manager-head.html`; the font files served through `staticDirs`).
 - `Button` `icon` (after the text, as in Carbon) and the _Sign in_ stories (Forms/Sign in). Some stories (Tile, Table, Page) still put an icon before the text as a child of `Button`; not changed yet.
 - Decision (owner): work happens on `develop`; `main` is what is published.

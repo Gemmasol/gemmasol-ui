@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CalendarCheck, FileText, ShieldCheck } from "lucide-react";
+import { CalendarCheck, CreditCard, FileText, ShieldCheck } from "lucide-react";
 
 import { Button } from "../components/button.js";
 import { StatTile } from "../components/charts.js";
@@ -8,9 +8,9 @@ import { GradientTile, Tile } from "../components/tile.js";
 import { formatCve } from "../lib/format.js";
 import { Placeholder } from "../testing/placeholder.js";
 import { CardRow } from "./card-row.js";
-import { BentoGrid, CardGrid, FeatureCard, MediaCard, PersonCard, PricingCard, TestimonialCard } from "./cards.js";
+import { BentoGrid, CardGrid, FeatureCard, MediaCard, PersonCard, PricingCard, SplitImageCard, SplitImageCardSkeleton, TestimonialCard } from "./cards.js";
 
-const meta = { title: "Templates/Cards", component: FeatureCard, subcomponents: { MediaCard, PersonCard, TestimonialCard, PricingCard, CardGrid, BentoGrid, CardRow } as never, args: { title: "Marcações online" } } satisfies Meta<typeof FeatureCard>;
+const meta = { title: "Templates/Cards", component: FeatureCard, subcomponents: { MediaCard, PersonCard, TestimonialCard, PricingCard, SplitImageCard, SplitImageCardSkeleton, CardGrid, BentoGrid, CardRow } as never, args: { title: "Marcações online" } } satisfies Meta<typeof FeatureCard>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
@@ -37,6 +37,12 @@ export const Media: Story = {
 };
 
 export const MediaFeatured: Story = { render: () => <MediaCard orientation="horizontal" media={<Placeholder />} title="Cinco hábitos de equipas que entregam a tempo" description="O que aprendemos em dez anos de projetos." href="#destaque">12 dez. 2026 · 6 min de leitura</MediaCard> };
+
+/** Text and image each take half of the card on wider screens. */
+export const SplitImage: Story = { render: () => <SplitImageCard label="Crédito" icon={<CreditCard />} title="Conheça os nossos créditos" description="Encontre tudo o que precisa sobre crédito em um único lugar no app." media={<Placeholder hue="teal" />} href="#creditos" /> };
+
+/** Show while the card's text and image are loading. */
+export const SplitImageLoading: Story = { render: () => <SplitImageCardSkeleton /> };
 
 export const Pricing: Story = {
   render: () => (

@@ -435,7 +435,8 @@ function TimeInput({ id, name, value, defaultValue = "", onValueChange, min, max
     if (!open) return
     const index = slots.findIndex((slot) => slot.value >= (time || "08:00"))
     keys.setActive(index < 0 ? 0 : index)
-    reveal(listId, index < 0 ? 0 : index)
+    const frame = requestAnimationFrame(() => reveal(listId, index < 0 ? 0 : index))
+    return () => cancelAnimationFrame(frame)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
 

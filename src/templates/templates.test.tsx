@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { renderWithAxe } from "../testing/a11y.js"
 import { Breadcrumbs } from "./breadcrumbs.js"
-import { CardGrid, FeatureCard, PersonCard, PricingCard } from "./cards.js"
+import { CardGrid, FeatureCard, PersonCard, PricingCard, SplitImageCard, SplitImageCardSkeleton } from "./cards.js"
 import { Faq } from "./faq.js"
 import { HeroSlider } from "./hero-slider.js"
 import { MediaText } from "./media-text.js"
@@ -32,6 +32,14 @@ describe("website cards", () => {
     const { view } = await renderWithAxe(<><PricingCard name="Base" price="0" features={["Apoio", { text: "Relatórios", included: false }]} /><PricingCard highlighted name="Equipa" price="1" features={[]} /></>)
     expect(view.getAllByRole("listitem").map((item) => item.textContent)).toEqual(["Apoio", "Não incluído: Relatórios"])
     expect(view.getAllByText("Recomendado")).toHaveLength(1)
+  })
+
+  it("makes the split card one named link and gives its loading shape a status", async () => {
+    const { view, problems } = await renderWithAxe(<><SplitImageCard label="Crédito" title="Conheça os nossos créditos" description="Tudo sobre crédito." media={<img src="photo.png" alt="" />} href="#creditos" link={RouterLink} /><SplitImageCardSkeleton /></>)
+    expect(problems).toEqual([])
+    expect(view.getByRole("link", { name: "Saiba mais: Conheça os nossos créditos" }).hasAttribute("data-router")).toBe(true)
+    expect(view.getByRole("status", { name: "A carregar cartão" })).toBeTruthy()
+    expect(view.container.querySelectorAll('[data-slot="site-split-image-card-skeleton"] [data-slot="carbon-skeleton"]')).toHaveLength(8)
   })
 })
 

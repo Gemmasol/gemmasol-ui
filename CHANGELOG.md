@@ -14,10 +14,13 @@ First version, extracted from the Carbon components of the Medular monorepo (`@m
 - `Button`: `icon`, an icon after the text, as in Carbon; the text goes to the left edge and the spinner takes the icon's place while `loading`. It also works with `asChild`.
 - Storybook: _Sign in_, a sign-in form in one and two steps, with the submit button filling the width.
 - `IconButton`: an icon-only button with a required `label`, which is also its tooltip.
+- `SvgIcon`: four local icon designs in normal and two-tone versions (eight SVGs), loaded by name on demand with configurable tones.
 - `OverflowMenu`, for the actions of a record behind a "⋮" button, and the parts it is made of (`DropdownMenu`, `DropdownMenuItem` and others). Items take an icon, a description, `href` and `danger`.
 - `ListTile`: one row of a list or a menu (icon, title, description, what goes after); `danger` turns it red.
 - `SiteBar`: a bar above a site's header with a tab per site of the organisation and the current site's options (`SiteBarAction`).
+- `SplitImageCard` and `SplitImageCardSkeleton`: a responsive promotional card with text and an image in equal halves, and its loading state.
 - `OtpField`: a one-time code, one box per character, with paste and the phone's SMS autofill.
+- `DateRangePicker`: one field showing the interval with a configurable joiner, a dropdown for linked start and end dates and optional 24-hour times, interval validation, and separate local form values.
 - `MegaNavigation`: the `link` prop, for the framework's link.
 - Storybook, with stories for every component and the tokens. The test suite renders each story and checks it with axe.
 - Templates for websites, in `@gemmasol/ui/templates/*`: `Section`, `Hero`, `HeroSlider`, cards (feature, media, person, testimonial, pricing), `BentoGrid`, `CardRow`, `MediaText`, `CheckList`, `Faq`, `LogoCloud`, `NewsletterForm`, `ContactDetails`, `Breadcrumbs` and `SiteFooter`. Storybook shows three whole pages made of them.
@@ -37,6 +40,7 @@ First version, extracted from the Carbon components of the Medular monorepo (`@m
 - Text contrast below 4.5:1 in `StatTile` (good change), the second line of `ComboBox` and `MultiSelect` options, and the featured link of `MegaNavigation`.
 - `GradientTile`: its description is white; the light blue it had was below 4.5:1 on the blue.
 - No focus outline with the keyboard on `Checkbox`, `RadioGroup`, `RadioTileGroup`, the `CardRow` row and the `HeroSlider` track: `outline-none` cancelled it.
+- `TimeInput`: the choices now scroll to the current time when opened.
 
 ### Removed
 
