@@ -6,6 +6,8 @@ Storybook: **https://gemmasol.github.io/gemmasol-ui/**, published from `main` by
 
 ## Work on it
 
+Before changing anything, read [AGENTS.md](AGENTS.md) (rules, conventions, traps) and [STATUS.md](STATUS.md) (where the work stands).
+
 Node 22.22.2 or later (`.nvmrc`).
 
 | Command | What it does |

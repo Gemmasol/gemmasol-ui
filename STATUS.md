@@ -1,0 +1,46 @@
+# Status
+
+Where `@gemmasol/ui` stands. Newest first in each section. Rules for working here: [AGENTS.md](AGENTS.md).
+
+## Now
+
+- **Version 0.1.0**, not tagged. Everything so far is in the `[0.1.0]` entry of the changelog, as the owner asked. `release/gemmasol-ui-0.1.0.tgz` (local, ignored by git) was exported on 2026-12-22 with the licence and every component listed below.
+- **Public:** https://github.com/Gemmasol/gemmasol-ui (Apache 2.0), Storybook at https://gemmasol.github.io/gemmasol-ui/, redeployed on every push to `main`.
+
+## Open decisions (the owner's)
+
+| Decision | State |
+| --- | --- |
+| Move Medular's apps to `@gemmasol/ui` | Proposed (start with clinicas-medular, app by app); not approved |
+| Publish the npm package (registry) | Not chosen; the package is `private: true` and handed over as a file |
+| `Toggle` square instead of rounded | Owner asked; recommendation was to keep it rounded (Carbon); no answer yet, nothing changed |
+
+## Known issues
+
+- With a `Select` or a menu open, axe reports `aria-hidden-focus` on the page behind (Radix hides the page while focus stays in the menu).
+- `Select` has no grey field background, unlike the other fields.
+- `Popover` still has its earlier shadcn look (rounded).
+- `OtpField` depends on a Radix part marked unstable.
+- The same missing focus outline fixed here on 2026-12-22 is still in the Medular monorepo: `packages/ui/src/carbon/choice.tsx` and `apps/app-medular/components/agenda/grid-surface.tsx`.
+
+## Done
+
+### 2026-12-22
+
+- Introduction: GEMMASOL (gemmasol.cv), the products (medular.cv, app.medular.cv, medularclinicas.cv), why the system exists (a shared, accessible design for digital services, which Cabo Verde does not have), what it brings, the rules, contact and maintainer.
+- Storybook on GitHub Pages through a workflow; the repository made public under Apache 2.0, with the owner's GitHub account as author of every commit.
+- `SiteBar` and `SiteBarAction`: a tab per site of the organisation above the header, the current site's options on the right; on phones the tabs scroll to the current one.
+- Guide **Which component**: one row per component with its module and page, kept complete by a test. `Badge` and `Alert` moved to the migration guide as names kept for Medular.
+- Storybook sidebar order fixed (`storySorts` in `main.ts`).
+- `OverflowMenu`, `DropdownMenu` and its parts (items are `ListTile` rows with icon, description, `href`, `danger`), `ListTile`, `OtpField`.
+- Keyboard focus outline restored on `Checkbox`, `RadioGroup`, `RadioTileGroup`, `CardRow` and the `HeroSlider` track.
+- Hero: the backdrop always fills the width; `HeroSlider` with a progress line per slide, its title, click to go to it, pause on hover and focus, only the lines below `md`.
+- `MediaText`: with the image on the left, it is above the text on phones.
+
+### 2026-12-21
+
+- Templates for websites in `@gemmasol/ui/templates/*`, built from the existing components, and three whole pages in Storybook.
+- `npm run export`.
+- Guides (installation, buttons, forms, websites, accessibility, migration) and the changelog in Storybook.
+- Buttons: kinds `soft`, `inverse`, `inverse-tertiary`, `inverse-ghost`; `loading`, `selected`, size `xl`; `IconButton`.
+- The package extracted from the Medular monorepo with Storybook, contrast fixes and its tests.
