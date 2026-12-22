@@ -4,7 +4,11 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # Installation
 
-The app needs React 19, Tailwind CSS 4.3 or later, and a bundler that runs Tailwind. The package is not in a registry yet: build a file with `npm pack` here and install that file in the app.
+The app needs React 19, Tailwind CSS 4.3 or later, and a bundler that runs Tailwind. The package is not in a registry yet, so it is handed over as a file. In this project, `npm run export` makes `release/gemmasol-ui-<version>.tgz`. Copy it to the app's `vendor` folder, commit it there, and install it:
+
+```sh
+npm install ./vendor/gemmasol-ui-0.1.0.tgz
+```
 
 ## 1. Styles
 
@@ -33,6 +37,8 @@ import { Button } from "@gemmasol/ui/button";
 import { Modal, Table } from "@gemmasol/ui/structure";
 import { formatCve } from "@gemmasol/ui/lib/format";
 ```
+
+Website templates have their own path: `@gemmasol/ui/templates/cards`.
 
 The line to import is the file's name in `src/components`: modals, tabs, tables and `EmptyState` are in `structure`, and `ComboBox`, dates and times in `pickers`.
 

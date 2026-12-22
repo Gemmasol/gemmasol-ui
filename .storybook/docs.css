@@ -1,0 +1,4 @@
+/* Tailwind removes list markers everywhere. The guides need them back; the stories shown in them do not. */
+#storybook-docs ol:not(.docs-story ol) {
+  list-style: decimal;
+}

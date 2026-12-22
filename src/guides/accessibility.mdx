@@ -10,14 +10,16 @@ The target is WCAG 2.1 AA.
 
 - Every control works with the keyboard and shows its focus.
 - Modals keep the focus inside and close with Escape.
+- Menus open with Enter, Space or ↓, move with the arrows and the first letter, close with Escape and give the focus back to their button.
 - Errors in `InlineNotification` are announced at once; the rest, toasts included, politely.
 - Spinners and skeletons stay still when the system asks for reduced motion.
 - Every chart carries its figures as a table, under "Ver valores".
 
 ## What the app must do
 
-- Give a name to what has none: `label` on `IconButton`, `aria-label` on a second `<nav>`.
+- Give a name to what has none: `label` on `IconButton` and `OverflowMenu`, `aria-label` on a second `<nav>`. In a list, name the record: "Ações de Ana Fortes", not "Ações" on every row.
 - Mark decorative icons with `aria-hidden="true"`.
+- After deleting a row from its menu, move the focus to the next row or to the list's heading: the button that opened the menu is gone.
 - Say in text what a colour says: "Suspenso", not only a red tag.
 - Keep the headings in order: `Tile`, `GradientTile` and `PageHeading` take `as`.
 - Use the inverse button kinds on blue or dark surfaces.

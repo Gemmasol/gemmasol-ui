@@ -1,6 +1,6 @@
 # @gemmasol/ui
 
-The Gemmasol design system: React 19 components on Radix and Tailwind CSS 4, following IBM Carbon v11 (light theme, DM Sans). It does not depend on `@carbon/react`.
+The design system of [GEMMASOL](https://gemmasol.cv), used by Medular ([medular.cv](https://medular.cv), [app.medular.cv](https://app.medular.cv), [medularclinicas.cv](https://medularclinicas.cv)): React 19 components on Radix and Tailwind CSS 4, following IBM Carbon v11 (light theme, DM Sans). It does not depend on `@carbon/react`. Why it exists, and its rules: the Introduction in Storybook.
 
 ## Work on it
 
@@ -12,6 +12,7 @@ Node 22.22.2 or later (`.nvmrc`).
 | `npm test` | Component tests, and every story rendered and checked with axe |
 | `npm run typecheck` | Types |
 | `npm run build` | The package, in `dist` |
+| `npm run export` | The package as one file to hand over, in `release` |
 | `npm run build:storybook` | The static Storybook, in `storybook-static` |
 
 ## Use it
@@ -26,16 +27,23 @@ import "@fontsource-variable/dm-sans/wght.css"; // the app loads the font
 import { Button } from "@gemmasol/ui/button";
 ```
 
-The package is private and not in a registry yet: `npm pack` makes a file an app can install.
+The package is private and not in a registry yet, so it is handed over as a file:
+
+1. Here, `npm run export` makes `release/gemmasol-ui-<version>.tgz`.
+2. In the app, copy it to `vendor/`, commit it, and run `npm install ./vendor/gemmasol-ui-<version>.tgz`.
+
+To update, do the same with the new version and delete the old file.
 
 The guides are in Storybook, and in `src/guides`:
 
 | Guide | What it answers |
 | --- | --- |
-| [Introduction](src/guides/introduction.mdx) | The rules, and which component to use |
+| [Introduction](src/guides/introduction.mdx) | GEMMASOL, the products that use it, why it exists, the rules |
+| [Which component](src/guides/components.mdx) | From a need to the component, its module and its page |
 | [Installation](src/guides/installation.mdx) | Styles, font, imports, Next.js |
 | [Buttons](src/guides/buttons.mdx) | Kinds, inverse surfaces, `loading`, `selected` |
 | [Forms](src/guides/forms.mdx) | Errors, and what each control sends |
+| [Websites](src/guides/websites.mdx) | The templates, and how to put a page together |
 | [Accessibility](src/guides/accessibility.mdx) | What the components do and what the app must do |
 | [Migration](src/guides/migration.mdx) | From `@medular/ui` |
 
@@ -44,6 +52,7 @@ The guides are in Storybook, and in `src/guides`:
 | Path | What it holds |
 | --- | --- |
 | `src/components` | One file per component or family, with its stories and tests |
+| `src/templates` | Website blocks (hero, cards, pricing, footer) made of those components |
 | `src/lib` | Formats and shared values, without React |
 | `src/guides` | The Storybook guides |
 | `src/testing` | The axe helper for tests; not in the package |
@@ -56,8 +65,8 @@ The guides are in Storybook, and in `src/guides`:
 1. `src/components/<name>.tsx`, with relative imports ending in `.js`, and `"use client"` only if it needs the browser.
 2. `src/components/<name>.stories.tsx`: its kinds and states. A test fails when a component has no story.
 3. `src/components/<name>.test.tsx` when it has behaviour: keyboard, submitted values.
-
-4. A line in [CHANGELOG.md](CHANGELOG.md), under _Unreleased_, in the same commit.
+4. A row in [Which component](src/guides/components.mdx): the need, the component and its module. A test fails otherwise.
+5. A line in [CHANGELOG.md](CHANGELOG.md), under _Unreleased_, in the same commit.
 
 Use the role tokens (`--cds-*`), never a literal colour.
 
@@ -71,3 +80,8 @@ Use the role tokens (`--cds-*`), never a literal colour.
 2. `npm version <version> --no-git-tag-version`, with the same number.
 3. `npm run typecheck`, `npm test` and `npm run build:storybook`.
 4. Commit and tag `v<version>`.
+5. `npm run export`. It refuses to replace a version already exported.
+
+## Contact
+
+Questions, problems and proposals: [contact@gemmasol.cv](mailto:contact@gemmasol.cv). GEMMASOL, [gemmasol.cv](https://gemmasol.cv).

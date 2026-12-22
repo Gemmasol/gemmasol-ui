@@ -8,8 +8,8 @@ vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect()
 
 type StoryModule = Parameters<typeof composeStories>[0];
 const modules = import.meta.glob<StoryModule>("./**/*.stories.tsx", { eager: true });
-const sources = import.meta.glob<string>("./components/*.stories.tsx", { eager: true, query: "?raw", import: "default" });
-const files = Object.keys(import.meta.glob("./components/*.tsx")).map((path) => path.replace("./components/", ""));
+const sources = import.meta.glob<string>(["./components/*.stories.tsx", "./templates/*.stories.tsx"], { eager: true, query: "?raw", import: "default" });
+const files = Object.keys(import.meta.glob(["./components/*.tsx", "./templates/*.tsx"])).map((path) => path.split("/").at(-1)!);
 
 /** Every story renders, with no serious accessibility problem. */
 describe.each(Object.entries(modules))("%s", (_file, module) => {
@@ -22,10 +22,10 @@ describe.each(Object.entries(modules))("%s", (_file, module) => {
 });
 
 /** Values and classes other modules use, with nothing to show by themselves. */
-const SUPPORT = ["colors", "field-styles"];
+const SUPPORT = ["colors", "field-styles", "check-list"];
 
 describe("coverage", () => {
-  it("shows every component module in a story", () => {
+  it("shows every component and template module in a story", () => {
     const stories = Object.values(sources).join("\n");
     const missing = files
       .filter((file) => !/\.(stories|test)\.tsx$/.test(file))

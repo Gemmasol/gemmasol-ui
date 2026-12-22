@@ -1,0 +1,93 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Which component" />
+
+# Which component
+
+Find the need, take the component in its row, and import it from its module: `import { Modal } from "@gemmasol/ui/structure"`. The name opens its page. Website blocks are in the Websites guide.
+
+A test keeps this page complete: every component the package exports has a row, in the module that exports it.
+
+## Actions
+
+| I need to… | Use | Module |
+| --- | --- | --- |
+| Start an action. One primary per area; `loading` while it runs | [`Button`](?path=/docs/actions-button--docs) | `button` |
+| Start an action shown by an icon alone. Its `label` is also the tooltip | [`IconButton`](?path=/docs/actions-iconbutton--docs) | `icon-button` |
+| Offer the actions of one record (ver, editar, eliminar) behind a "⋮" button | [`OverflowMenu`](?path=/docs/actions-overflowmenu--docs) | `dropdown-menu` |
+| Open a menu from another button ("Exportar"), with groups and headings. Its parts: `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`, `DropdownMenuSeparator` | [`DropdownMenu`](?path=/docs/actions-overflowmenu--docs) | `dropdown-menu` |
+
+## Forms
+
+Each control's row says when to choose it over the others. What each one sends is in the Forms guide.
+
+| I need to… | Use | Module |
+| --- | --- | --- |
+| Ask for one line of text: a name, an email, a NIF | [`TextField`](?path=/docs/forms-text-fields--docs) | `field` |
+| Ask for several lines of text | [`TextAreaField`](?path=/docs/forms-text-fields--docs) | `field` |
+| Ask for a quantity, with − and + | [`NumberInput`](?path=/docs/forms-text-fields--docs), inside `Field` | `field` |
+| Ask for an amount in escudos | [`MoneyInput`](?path=/docs/forms-text-fields--docs), inside `Field` | `field` |
+| Put a label, a hint and an error around any other control | [`Field`](?path=/docs/forms-text-fields--docs) | `field` |
+| Show a bare text field whose label is elsewhere (a table cell, a search) | [`TextInput`](?path=/docs/forms-text-fields--docs), [`TextArea`](?path=/docs/forms-text-fields--docs) | `field` |
+| Choose one of 2 to 5 short options, all in view | [`RadioGroup`](?path=/docs/forms-choices--docs) | `choice` |
+| Choose one of a few options that each need a description | [`RadioTileGroup`](?path=/docs/forms-choices--docs) | `choice` |
+| Choose one of a short list when there is no room to show it | [`Select`](?path=/docs/forms-select--docs) | `select` |
+| Choose one of a long list, by typing to search it | [`ComboBox`](?path=/docs/forms-pickers--docs) | `pickers` |
+| Choose several from a list | [`MultiSelect`](?path=/docs/forms-multiselect--docs) | `multi-select` |
+| Accept something, or choose several of a few options that stay in view | [`Checkbox`](?path=/docs/forms-choices--docs) | `choice` |
+| Turn a setting on or off ("Sim"/"Não") | [`Toggle`](?path=/docs/forms-choices--docs) | `choice` |
+| Ask for a date (`dd/mm/aaaa`) | [`DatePicker`](?path=/docs/forms-pickers--docs) | `pickers` |
+| Ask for a time (24 hours) | [`TimeInput`](?path=/docs/forms-pickers--docs) | `pickers` |
+| Ask for a date and a time together | [`DateTimeField`](?path=/docs/forms-pickers--docs) | `pickers` |
+| Ask for a verification code sent by SMS or email | [`OtpField`](?path=/docs/forms-otpfield--docs) | `otp-field` |
+| Filter a list, with the filters kept in the address | [`FilterBar`](?path=/docs/layout-page--docs) | `filter-bar` |
+
+## Feedback
+
+| I need to… | Use | Module |
+| --- | --- | --- |
+| Say that a save went well, without stopping the person | [`useToast`](?path=/docs/feedback-toast--docs), with [`ToastProvider`](?path=/docs/feedback-toast--docs) once near the root | `toast` |
+| Say what went wrong, where it happened, until it is solved | [`InlineNotification`](?path=/docs/feedback-inlinenotification--docs) | `notification` |
+| Confirm before going on; `kind="danger"` for a destructive action | [`Modal`](?path=/docs/feedback-modal--docs) | `structure` |
+| Show a modal with its own content and footer. Its parts: `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogFooter` | [`Dialog`](?path=/docs/feedback-modal--docs) | `structure` |
+| Keep the place of content that is loading | [`Skeleton`](?path=/docs/feedback-loading-skeleton-tooltip--docs) | `feedback` |
+| Show a wait that has no content to stand in for | [`Loading`](?path=/docs/feedback-loading-skeleton-tooltip--docs) | `feedback` |
+| Name or explain a control on hover and focus. Never put what the person must read only there | [`Tooltip`](?path=/docs/feedback-loading-skeleton-tooltip--docs) | `feedback` |
+| Open more content from a button, which stays until closed. It still has its earlier, rounded look | [`Popover`](?path=/docs/feedback-popover--docs) | `popover` |
+
+## Data
+
+| I need to… | Use | Module |
+| --- | --- | --- |
+| Compare records across columns. On phones each row becomes a card | [`Table`](?path=/docs/data-table--docs) | `structure` |
+| Search a table and put its actions above it | [`TableToolbar`](?path=/docs/data-table--docs) | `structure` |
+| List records in simple rows: a queue, an agenda | [`RecordList`](?path=/docs/layout-page--docs) | `record-list` |
+| Show one row of a list or a menu: icon, title, description, what goes after | [`ListTile`](?path=/docs/data-listtile--docs) | `list-tile` |
+| Move through pages, below a list | [`Pagination`](?path=/docs/navigation-pagination--docs) | `pagination` |
+| Say there is nothing yet, and what to do next | [`EmptyState`](?path=/docs/data-table--docs) | `structure` |
+| Show a state or a category, in words and colour | [`Tag`](?path=/docs/data-tag--docs) | `tag` |
+| Show a figure of a panel, with its change | [`StatTile`](?path=/docs/data-charts--docs) | `charts` |
+| Compare values by day or month, in grouped columns | [`ColumnChart`](?path=/docs/data-charts--docs) | `charts` |
+| Show one value over time | [`LineChart`](?path=/docs/data-charts--docs) | `charts` |
+| Split one total by category | [`BarList`](?path=/docs/data-charts--docs) | `charts` |
+| Show a trend at the end of a table row | [`Sparkline`](?path=/docs/data-charts--docs) | `charts` |
+
+## Layout and navigation
+
+| I need to… | Use | Module |
+| --- | --- | --- |
+| Title a screen, with the way back above it | [`PageHeading`](?path=/docs/layout-page--docs) | `page-heading` |
+| Group content on a white surface, with a title and actions | [`Tile`](?path=/docs/layout-tile--docs) | `tile` |
+| Highlight the one call to action of a page | [`GradientTile`](?path=/docs/layout-tile--docs) | `tile` |
+| Switch between views of the same thing. Its parts: `TabsList`, `TabsTrigger`, `TabsContent` | [`Tabs`](?path=/docs/navigation-tabs--docs) | `structure` |
+| Show the steps of a flow the person moves through | [`ProgressIndicator`](?path=/docs/navigation-progress--docs) | `progress` |
+| Explain what happens next, step by step | [`StepList`](?path=/docs/navigation-progress--docs) | `progress` |
+| Frame an application: the dark header, with `HeaderName`, `HeaderActions` and `HeaderGlobalAction` | [`ShellHeader`](?path=/docs/navigation-shell--docs) | `shell` |
+| Search from the dark header, inside the screen's own search form | [`HeaderSearch`](?path=/docs/navigation-shell--docs) | `shell` |
+| Navigate an application from the side, from `lg` up. Its parts: `SideNavItems`, `SideNavLink`, `SideNavDivider` | [`SideNav`](?path=/docs/navigation-shell--docs) | `shell` |
+| Navigate an application on phones and tablets | [`SideNavDrawer`](?path=/docs/navigation-shell--docs) | `shell` |
+| Open the side navigation as it was left, without a flicker | [`SideNavStateScript`](?path=/docs/navigation-shell--docs) | `side-nav-state` |
+| Frame a public site: its header and menus | [`MegaNavigation`](?path=/docs/navigation-meganavigation--docs) | `mega-navigation` |
+| Move between the sites of one organisation, above the header, with the current site's options (language, search, sign in) as `SiteBarAction` | [`SiteBar`](?path=/docs/navigation-sitebar--docs) | `site-bar` |
+
+`Badge` and `Alert` remain only for Medular's screens: use `Tag` and `InlineNotification`. See the migration guide.

@@ -4,10 +4,6 @@ Every change an app can notice is written here, newest first, in the same commit
 
 ## [Unreleased]
 
-### Added
-
-- Storybook guides: installation, buttons, forms, accessibility and migration from `@medular/ui`. This changelog, also shown in Storybook.
-
 ## [0.1.0] - 2026-12-21
 
 First version, extracted from the Carbon components of the Medular monorepo (`@medular/ui/carbon`). Not published to a registry. The differences below are against that source.
@@ -16,8 +12,15 @@ First version, extracted from the Carbon components of the Medular monorepo (`@m
 
 - `Button`: the kinds `soft`, `inverse`, `inverse-tertiary` and `inverse-ghost`; the states `loading` (with `loadingText`) and `selected`; the size `xl` (64 px, modal footers).
 - `IconButton`: an icon-only button with a required `label`, which is also its tooltip.
+- `OverflowMenu`, for the actions of a record behind a "⋮" button, and the parts it is made of (`DropdownMenu`, `DropdownMenuItem` and others). Items take an icon, a description, `href` and `danger`.
+- `ListTile`: one row of a list or a menu (icon, title, description, what goes after); `danger` turns it red.
+- `SiteBar`: a bar above a site's header with a tab per site of the organisation and the current site's options (`SiteBarAction`).
+- `OtpField`: a one-time code, one box per character, with paste and the phone's SMS autofill.
 - `MegaNavigation`: the `link` prop, for the framework's link.
 - Storybook, with stories for every component and the tokens. The test suite renders each story and checks it with axe.
+- Templates for websites, in `@gemmasol/ui/templates/*`: `Section`, `Hero`, `HeroSlider`, cards (feature, media, person, testimonial, pricing), `BentoGrid`, `CardRow`, `MediaText`, `CheckList`, `Faq`, `LogoCloud`, `NewsletterForm`, `ContactDetails`, `Breadcrumbs` and `SiteFooter`. Storybook shows three whole pages made of them.
+- `npm run export`: the package as one file, to hand over by hand.
+- Storybook guides: installation, which component to use (with a test that keeps it complete), buttons, forms, accessibility and migration from `@medular/ui`. This changelog, also shown in Storybook.
 
 ### Changed
 
@@ -28,6 +31,8 @@ First version, extracted from the Carbon components of the Medular monorepo (`@m
 ### Fixed
 
 - Text contrast below 4.5:1 in `StatTile` (good change), the second line of `ComboBox` and `MultiSelect` options, and the featured link of `MegaNavigation`.
+- `GradientTile`: its description is white; the light blue it had was below 4.5:1 on the blue.
+- No focus outline with the keyboard on `Checkbox`, `RadioGroup`, `RadioTileGroup`, the `CardRow` row and the `HeroSlider` track: `outline-none` cancelled it.
 
 ### Removed
 
@@ -37,5 +42,6 @@ First version, extracted from the Carbon components of the Medular monorepo (`@m
 
 ### Known issues
 
-- With a `Select` open, axe reports `aria-hidden-focus` on the page behind it.
+- With a `Select` or a menu open, axe reports `aria-hidden-focus` on the page behind it.
 - `Select` has no grey field background, unlike the other fields.
+- `OtpField` is built on a Radix part still marked unstable: a Radix update may need changes in it.

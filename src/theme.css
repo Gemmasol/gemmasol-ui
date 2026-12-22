@@ -11,6 +11,7 @@
 
 /* Tailwind skips node_modules: scan the components here, so their classes are generated in every app. */
 @source "./components";
+@source "./templates";
 
 /* Open and closed states of the Radix parts (after shadcn/ui, MIT). */
 @custom-variant data-open {
@@ -398,6 +399,16 @@
   ::selection {
     background: var(--cds-highlight);
     color: var(--cds-text-primary);
+  }
+}
+
+/* The time left on a slide (@gemmasol/ui/templates/hero-slider). */
+@keyframes gemmasol-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 

@@ -64,7 +64,7 @@ function GradientTile({ title, description, actions, as: Heading = "h2", align =
     >
       <div className={cn("max-w-2xl", align === "center" && "mx-auto")}>
         <Heading id={id} className="text-3xl font-semibold tracking-[-0.04em] text-balance sm:text-4xl">{title}</Heading>
-        {description && <p className="mt-4 text-lg leading-8 text-[var(--cds-color-blue-20)]">{description}</p>}
+        {description && <p className="mt-4 text-lg leading-8">{description}</p>}
         {actions && (
           <div className={cn("mt-8 flex flex-col gap-4 sm:flex-row sm:items-center", align === "center" && "items-center justify-center")}>{actions}</div>
         )}

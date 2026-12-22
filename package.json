@@ -1,6 +1,21 @@
 {
   "name": "@gemmasol/ui",
   "version": "0.1.0",
+  "author": {
+    "name": "GEMMASOL",
+    "email": "contact@gemmasol.cv",
+    "url": "https://gemmasol.cv"
+  },
+  "maintainers": [
+    {
+      "name": "Maxwell",
+      "email": "hello@maxwellsr.com",
+      "url": "https://maxwellsr.com"
+    }
+  ],
+  "bugs": {
+    "email": "contact@gemmasol.cv"
+  },
   "private": true,
   "description": "Gemmasol design system: React components on Radix and Tailwind CSS 4, following IBM Carbon v11.",
   "type": "module",
@@ -14,6 +29,10 @@
     "./lib/*": {
       "types": "./dist/lib/*.d.ts",
       "default": "./dist/lib/*.js"
+    },
+    "./templates/*": {
+      "types": "./dist/templates/*.d.ts",
+      "default": "./dist/templates/*.js"
     },
     "./*": {
       "types": "./dist/components/*.d.ts",
@@ -33,6 +52,7 @@
     "build": "node scripts/build.mjs",
     "build:storybook": "storybook build",
     "prepack": "npm run build",
+    "export": "node scripts/export.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

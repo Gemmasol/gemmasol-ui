@@ -4,7 +4,31 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # @gemmasol/ui
 
-The Gemmasol design system: React 19 components on Radix and Tailwind CSS 4, following IBM Carbon v11.
+The design system of [GEMMASOL](https://gemmasol.cv), a technology company in Cabo Verde that builds, integrates and evolves software for businesses. *Technology transforming business.*
+
+It gives every GEMMASOL product the same components, look and behaviour: React 19 on Radix and Tailwind CSS 4, following IBM Carbon v11.
+
+## Where it is used
+
+| Product | What it is |
+| --- | --- |
+| [medular.cv](https://medular.cv) | The public site of Medular |
+| [app.medular.cv](https://app.medular.cv) | Medular, the electronic health record for private practices, clinics and laboratories in Cabo Verde |
+| [medularclinicas.cv](https://medularclinicas.cv) | Each health centre's public page, with online booking |
+
+These were built on the same components inside the Medular repository, and move to this package one app at a time (see Migrating from Medular).
+
+## Why this design system
+
+- **Serious.** Carbon was made for enterprise software, where people work with data all day. Flat, square and calm, it lets software that keeps health records and money look as reliable as it must be.
+- **Modern.** React 19, Server Components and Server Actions, Radix for behaviour, Tailwind CSS 4 for style.
+- **Accessible.** WCAG 2.1 AA: keyboard, screen readers and contrast are part of each component, and every story is checked with axe.
+- **Consistent.** One look and one behaviour across products: who learns one product finds their way in the others.
+- **Faster to build.** Ready components, guides, and a component index that people and AI agents can follow without guessing.
+- **Ours.** No dependency on `@carbon/react`: the components can be changed for our products. Carbon's tokens are used under Apache 2.0.
+- **In Portuguese.** Built-in texts in European Portuguese, dates as `dd/mm/aaaa`, amounts in escudos.
+
+Start with [Installation](?path=/docs/guides-installation--docs), then [Which component](?path=/docs/guides-which-component--docs).
 
 ## Rules
 
@@ -15,24 +39,6 @@ The Gemmasol design system: React 19 components on Radix and Tailwind CSS 4, fol
 - **Forms submit natively.** Every control with a `name` sends its value with the form, so it works with Server Actions.
 - **Accessible by default.** Every story is checked with axe, here (Accessibility panel) and in `npm test`.
 
-Texts built into the components ("Fechar", "Página seguinte") are in European Portuguese.
+## Contact
 
-## Which component
-
-| I need to… | Use |
-| --- | --- |
-| Start an action | `Button`; `IconButton` for an icon alone |
-| Ask for text, a number or an amount | `TextField`, `TextAreaField`, `NumberInput`, `MoneyInput` |
-| Choose one from a short list | `RadioGroup` (2 to 5 short options), `RadioTileGroup` (options that need a description), `Select` |
-| Choose one from a long list, or search | `ComboBox` |
-| Choose several | `MultiSelect`; `Checkbox` for a few that stay visible |
-| Turn something on or off | `Toggle` |
-| Ask for a date or a time | `DatePicker`, `TimeInput`, `DateTimeField` |
-| Say how an action went | `useToast` for a success; `InlineNotification` for an error, where it happened |
-| Confirm before going on | `Modal`, with `kind="danger"` for a destructive action |
-| Show content while it loads | `Skeleton` for content, `Loading` for a wait, `loading` on the button that started it |
-| Show a state | `Tag`, `Badge` |
-| Show records | `Table` to compare columns, `RecordList` for simple rows, `Pagination` below them |
-| Say there is nothing yet | `EmptyState` |
-| Frame an application | `ShellHeader`, `SideNav`, `SideNavDrawer` |
-| Frame a public site | `MegaNavigation`, `GradientTile` |
+Questions, problems and proposals: [contact@gemmasol.cv](mailto:contact@gemmasol.cv).

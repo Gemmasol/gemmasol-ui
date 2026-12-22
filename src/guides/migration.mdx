@@ -22,6 +22,10 @@ The components keep their names and props, so most of the work is changing impor
 - **`SideNav`** keeps its state under a new name, so each person's collapsed menu opens once.
 - **shadcn utilities** such as `data-checked:` or `no-scrollbar` are not included. An app that uses them imports `shadcn/tailwind.css` after the styles.
 
+## Names kept for Medular's screens
+
+`Badge` (`tone`) and `Alert` (`tone`) take the props the screens already pass. New code uses `Tag` (`type`) and `InlineNotification` (`kind`).
+
 ## What stays in Medular
 
 `procedure-colour`, `brand.css` and the first shadcn components (`components/button`, `input`, `select`, `dialog`, `command` and others). Move those screens to the Carbon components first.

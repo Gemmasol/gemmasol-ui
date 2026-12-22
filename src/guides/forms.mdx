@@ -35,9 +35,12 @@ A control sends its value only when it has a `name`.
 | `DatePicker` | `YYYY-MM-DD`, or empty |
 | `TimeInput` | `HH:MM`, or empty |
 | `DateTimeField` | `YYYY-MM-DDTHH:MM`; empty while either part is missing |
+| `OtpField` | The code as typed, without spaces: `482193`; shorter while boxes are empty |
 
 ## Validation
 
 Always validate on the server. In the browser, `required` works as in a native field on the text fields, `ComboBox` and the date and time controls. On `Select` and `MultiSelect` it only tells assistive technology: the browser does not stop the form, so check them yourself and show the message.
+
+`OtpField` sends whatever was typed, even with boxes left empty: check its length on the server. With `autoSubmit` it sends the form when the last box is filled; keep a submit button for who types slowly or uses a screen reader.
 
 `DatePicker` shows `dd/mm/aaaa` and `TimeInput` uses 24 hours, whatever the browser's language.

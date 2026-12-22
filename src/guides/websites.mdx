@@ -1,0 +1,61 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as CardStories from "../templates/cards.stories.tsx";
+import * as SectionStories from "../templates/sections.stories.tsx";
+
+<Meta title="Guides/Websites" />
+
+# Websites
+
+The templates are blocks for company and product sites. They are made of the same components as the applications, so a site and its product look alike. Import them by file:
+
+```tsx
+import { Hero } from "@gemmasol/ui/templates/hero";
+import { CardGrid, FeatureCard } from "@gemmasol/ui/templates/cards";
+```
+
+Start from **Templates / Pages** in this Storybook: a home page, a list of articles and a contact page to copy and fill in.
+
+## Put a page together
+
+1. `MegaNavigation` at the top.
+2. One `Hero`, with the page's only `h1`; or a `HeroSlider` when there are several messages.
+3. A `Section` for each idea, alternating `tone="page"` and `tone="layer"`. Keep `blue` and `dark` for one or two.
+4. A `GradientTile` with one action, near the end. One per page.
+5. `SiteFooter`.
+
+<Canvas of={SectionStories.Default} />
+
+## Which block
+
+| To show… | Use |
+| --- | --- |
+| What you do | `FeatureCard` in a `CardGrid` |
+| Articles, projects, products | `MediaCard`; `orientation="horizontal"` for the featured one |
+| Three to five highlights of different weight | `BentoGrid` with `Tile` |
+| One idea, explained | `MediaText` |
+| Prices | `PricingCard` in a `CardGrid` |
+| Figures | `StatTile` in a `CardGrid` |
+| Steps | `StepList` |
+| What clients say | `TestimonialCard` |
+| The team | `PersonCard` |
+| Clients or partners | `LogoCloud` |
+| Questions | `Faq` |
+| More cards than fit | `CardRow` |
+| A notice for a few days | `InlineNotification`, under the navigation |
+| A contact page | The form components in a `Tile`, beside `ContactDetails` |
+
+<Canvas of={CardStories.Features} />
+
+## Rules
+
+- **No small label above a heading.** The heading and its description say what the section is.
+- **Only what is true.** Real clients, with their permission, and figures with a date.
+- **One link per card.** With `href`, the title is the link and the whole card follows it. Do not put another link or button inside.
+- **On `blue`, `dark` or a `backdrop`**, use the inverse button kinds.
+- **Only `HeroSlider` moves by itself.** The visitor can pause it, and `interval={0}` stops it for everyone. Use two to five slides, with inverse buttons, and put the most important message first: few people see the others.
+- **Images beside text.** `mediaSide="start"` puts the image at the left, and above the text on phones; `end`, at the right and below it.
+- **Images.** Give the site's own image component as `media`, with an empty `alt` when the title already says what it shows. A `backdrop` always fills the width of the hero and is darkened under the text: in an `immersive` hero or a slider, choose a photograph whose subject is at the right.
+
+## Links in Next.js
+
+`FeatureCard`, `MediaCard`, `PersonCard`, `Breadcrumbs` and `SiteFooter` take `link={Link}`, also from a Server Component. Only `CardRow` and `HeroSlider` run in the browser; they need no function from the page.

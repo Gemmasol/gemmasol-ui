@@ -13,7 +13,7 @@ import { Checkbox as CheckboxPrimitive, RadioGroup as RadioPrimitive, Switch as 
  * that each need more than a short label (a price, a description, a tag).
  */
 const choiceLabel = "text-[length:var(--cds-body-compact-01-font-size)] leading-[var(--cds-body-compact-01-line-height)] text-[var(--cds-text-primary)]"
-const focusRing = "outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--cds-focus)]"
+const focusRing = "outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--cds-focus)]"
 
 type CheckboxProps = Omit<React.ComponentProps<typeof CheckboxPrimitive.Root>, "children"> & { label: React.ReactNode; id: string }
 
@@ -117,7 +117,7 @@ function RadioTileGroup({ legend, options, columns = 1, invalid = false, classNa
               aria-describedby={option.description ? descriptionId : undefined}
               className={cn(
                 "group flex w-full items-start justify-between gap-3 border border-[var(--cds-border-subtle-01)] bg-[var(--cds-layer-01)] p-4 text-left text-[var(--cds-text-primary)] transition-colors duration-[var(--cds-duration-fast-01)] hover:bg-[var(--cds-layer-hover-01)] disabled:cursor-not-allowed disabled:text-[var(--cds-text-disabled)] disabled:hover:bg-[var(--cds-layer-01)] data-[invalid]:border-[var(--cds-support-error)] data-[state=checked]:border-[var(--cds-border-inverse)] data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cds-border-inverse)]",
-                "outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--cds-focus)]",
+                "outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--cds-focus)]",
               )}
             >
               <span className="min-w-0">
