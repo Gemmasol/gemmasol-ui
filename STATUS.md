@@ -4,7 +4,7 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 
 ## Now
 
-- **Version 0.1.0**, not tagged. Everything so far is in the `[0.1.0]` entry of the changelog, as the owner asked. `release/gemmasol-ui-0.1.0.tgz` (local, ignored by git) was exported on 2026-12-22 with the licence and every component listed below.
+- **Version 0.1.0**, not tagged. Everything so far is in the `[0.1.0]` entry of the changelog, as the owner asked. `release/gemmasol-ui-0.1.0.tgz` (local, ignored by git) was exported again on 2026-12-22 after the `--gds-` rename and `Button` `icon`; the earlier file with the same version had `--cds-*`.
 - **Public:** https://github.com/Gemmasol/gemmasol-ui (Apache 2.0), Storybook at https://gemmasol.github.io/gemmasol-ui/, redeployed on every push to `main`.
 
 ## Open decisions (the owner's)
@@ -16,7 +16,6 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 
 ## Known issues
 
-- `release/gemmasol-ui-0.1.0.tgz` was exported before the `--gds-` rename. Re-exporting means deleting it first (the owner's yes).
 - With a `Select` or a menu open, axe reports `aria-hidden-focus` on the page behind (Radix hides the page while focus stays in the menu).
 - `Select` has no grey field background, unlike the other fields.
 - `Popover` still has its earlier shadcn look (rounded).
