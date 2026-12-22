@@ -31,6 +31,7 @@ Start from **Templates / Pages** in this Storybook: a home page, a list of artic
 | --- | --- |
 | What you do | `FeatureCard` in a `CardGrid` |
 | Articles, projects, products | `MediaCard`; `orientation="horizontal"` for the featured one |
+| A promotion with text and an image in equal halves | `SplitImageCard`; use `SplitImageCardSkeleton` while it loads |
 | Three to five highlights of different weight | `BentoGrid` with `Tile` |
 | One idea, explained | `MediaText` |
 | Prices | `PricingCard` in a `CardGrid` |
@@ -58,4 +59,4 @@ Start from **Templates / Pages** in this Storybook: a home page, a list of artic
 
 ## Links in Next.js
 
-`FeatureCard`, `MediaCard`, `PersonCard`, `Breadcrumbs` and `SiteFooter` take `link={Link}`, also from a Server Component. Only `CardRow` and `HeroSlider` run in the browser; they need no function from the page.
+`FeatureCard`, `MediaCard`, `PersonCard`, `SplitImageCard`, `Breadcrumbs` and `SiteFooter` take `link={Link}`, also from a Server Component. Only `CardRow` and `HeroSlider` run in the browser; they need no function from the page.

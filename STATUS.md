@@ -26,6 +26,10 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 
 ### 2026-12-22
 
+- `SvgIcon`: local SVG folder, generated lazy registry, and four icon pairs (calendar, document, credit card, shield), each with a normal and a two-tone SVG; secondary-tone metadata identifies the four two-tone variants. The Storybook gallery labels every variant with its exact filename stem.
+- `DateRangePicker`: one interval field with a calendar icon and endpoint selectors in a dropdown, optional local 24-hour times, a configurable joiner, and separate form values, with stories, behavior tests, and guide entries.
+- `TimeInput`: opening the time list now scrolls to the current choice after the list mounts.
+- `SplitImageCard` and `SplitImageCardSkeleton`: a promotional card with equal text and image halves and a matching loading state. **Which component** now lists them and every other website template, with a test that covers template exports too.
 - Storybook's own interface and docs pages in DM Sans (`.storybook/theme.ts`, `manager.ts`, `manager-head.html`; the font files served through `staticDirs`).
 - `Button` `icon` (after the text, as in Carbon) and the _Sign in_ stories (Forms/Sign in). Some stories (Tile, Table, Page) still put an icon before the text as a child of `Button`; not changed yet.
 - Decision (owner): work happens on `develop`; `main` is what is published.

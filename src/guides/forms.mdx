@@ -35,6 +35,7 @@ A control sends its value only when it has a `name`.
 | `DatePicker` | `YYYY-MM-DD`, or empty |
 | `TimeInput` | `HH:MM`, or empty |
 | `DateTimeField` | `YYYY-MM-DDTHH:MM`; empty while either part is missing |
+| `DateRangePicker` | Separate `startName` and `endName`: `YYYY-MM-DD` each, or `YYYY-MM-DDTHH:MM` each with `withTime`; an incomplete or invalid end is empty |
 | `OtpField` | The code as typed, without spaces: `482193`; shorter while boxes are empty |
 
 ## Sign in
@@ -43,8 +44,10 @@ A control sends its value only when it has a `name`.
 
 ## Validation
 
-Always validate on the server. In the browser, `required` works as in a native field on the text fields, `ComboBox` and the date and time controls. On `Select` and `MultiSelect` it only tells assistive technology: the browser does not stop the form, so check them yourself and show the message.
+Always validate on the server. In the browser, `required` works as in a native field on the text fields, `ComboBox` and the date and time controls. On `Select`, `MultiSelect` and `DateRangePicker`, the closed field does not stop form submission, so check them yourself and show the message.
 
 `OtpField` sends whatever was typed, even with boxes left empty: check its length on the server. With `autoSubmit` it sends the form when the last box is filled; keep a submit button for who types slowly or uses a screen reader.
 
 `DatePicker` shows `dd/mm/aaaa` and `TimeInput` uses 24 hours, whatever the browser's language.
+
+`DateRangePicker` shows one field with the selected interval. Open it to set the start and end dates, and add a time to each with `withTime`. The word between endpoints defaults to `até`; set `joiner` to change it. A date-only range may begin and end on the same day; a range with times must end later than it starts. Set `startName` and `endName` to submit both values, and validate the interval on the server.

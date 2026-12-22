@@ -4,7 +4,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # Which component
 
-Find the need, take the component in its row, and import it from its module: `import { Modal } from "@gemmasol/ui/structure"`. The name opens its page. Website blocks are in the Websites guide.
+Find the need, take the component in its row, and import it from its module: `import { Modal } from "@gemmasol/ui/structure"`. The name opens its page. Website blocks use `@gemmasol/ui/templates/*`; see the Websites guide for how to combine them.
 
 A test keeps this page complete: every component the package exports has a row, in the module that exports it.
 
@@ -16,6 +16,14 @@ A test keeps this page complete: every component the package exports has a row, 
 | Start an action shown by an icon alone. Its `label` is also the tooltip | [`IconButton`](?path=/docs/actions-iconbutton--docs) | `icon-button` |
 | Offer the actions of one record (ver, editar, eliminar) behind a "⋮" button | [`OverflowMenu`](?path=/docs/actions-overflowmenu--docs) | `dropdown-menu` |
 | Open a menu from another button ("Exportar"), with groups and headings. Its parts: `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`, `DropdownMenuSeparator` | [`DropdownMenu`](?path=/docs/actions-overflowmenu--docs) | `dropdown-menu` |
+
+## Icons and graphics
+
+| I need to… | Use | Module |
+| --- | --- | --- |
+| Show a local SVG by name, with an optional secondary tone | [`SvgIcon`](?path=/docs/foundations-svg-icons--docs) | `svg-icon` |
+
+Add icon files to `src/icons/svg` using lowercase hyphenated filenames. For a pair, name the files `name.svg` and `name-duotone.svg`; the four included pairs are calendar, document, credit card and shield. The build generates the name registry and loads each icon only when used. In the two-tone file, mark secondary paths with `data-tone="secondary"` and use `var(--gds-svg-secondary, currentColor)` for their fill or stroke. Pass `secondaryTone` to set that colour; `svgIconHasSecondaryTone(name)` reports whether the SVG supports it. Use `label` for a meaningful standalone icon; leave it out when nearby text already names the icon.
 
 ## Forms
 
@@ -39,6 +47,7 @@ Each control's row says when to choose it over the others. What each one sends i
 | Ask for a date (`dd/mm/aaaa`) | [`DatePicker`](?path=/docs/forms-pickers--docs) | `pickers` |
 | Ask for a time (24 hours) | [`TimeInput`](?path=/docs/forms-pickers--docs) | `pickers` |
 | Ask for a date and a time together | [`DateTimeField`](?path=/docs/forms-pickers--docs) | `pickers` |
+| Ask for a start and end date, optionally with a time at each end | [`DateRangePicker`](?path=/docs/forms-date-range-picker--docs) | `date-range-picker` |
 | Ask for a verification code sent by SMS or email | [`OtpField`](?path=/docs/forms-otpfield--docs) | `otp-field` |
 | Filter a list, with the filters kept in the address | [`FilterBar`](?path=/docs/layout-page--docs) | `filter-bar` |
 
@@ -89,5 +98,30 @@ Each control's row says when to choose it over the others. What each one sends i
 | Open the side navigation as it was left, without a flicker | [`SideNavStateScript`](?path=/docs/navigation-shell--docs) | `side-nav-state` |
 | Frame a public site: its header and menus | [`MegaNavigation`](?path=/docs/navigation-meganavigation--docs) | `mega-navigation` |
 | Move between the sites of one organisation, above the header, with the current site's options (language, search, sign in) as `SiteBarAction` | [`SiteBar`](?path=/docs/navigation-sitebar--docs) | `site-bar` |
+
+## Website blocks
+
+| I need to… | Use | Module |
+| --- | --- | --- |
+| Set a site's page width or group content into a band with a heading | [`Container`](?path=/docs/templates-sections--docs), [`Section`](?path=/docs/templates-sections--docs), [`SectionHeading`](?path=/docs/templates-sections--docs) | `templates/section` |
+| Put a main message at the top of a page | [`Hero`](?path=/docs/templates-hero--docs) | `templates/hero` |
+| Show several main messages that a visitor can pause or select | [`HeroSlider`](?path=/docs/templates-hero--docs) | `templates/hero-slider` |
+| Arrange cards in columns or in a grid with different spans | [`CardGrid`](?path=/docs/templates-cards--docs), [`BentoGrid`](?path=/docs/templates-cards--docs) | `templates/cards` |
+| Show a service with an icon, heading and short description | [`FeatureCard`](?path=/docs/templates-cards--docs) | `templates/cards` |
+| Show an article, project or product with an image | [`MediaCard`](?path=/docs/templates-cards--docs) | `templates/cards` |
+| Show a promotional card with text on one half and an image on the other | [`SplitImageCard`](?path=/docs/templates-cards--docs) | `templates/cards` |
+| Keep that card's place while its text and image load | [`SplitImageCardSkeleton`](?path=/docs/templates-cards--docs) | `templates/cards` |
+| Introduce a person with a photo or initials | [`PersonCard`](?path=/docs/templates-cards--docs) | `templates/cards` |
+| Quote a client, using their real words and permission | [`TestimonialCard`](?path=/docs/templates-cards--docs) | `templates/cards` |
+| Compare plans and prices | [`PricingCard`](?path=/docs/templates-cards--docs) | `templates/cards` |
+| Let visitors move through more cards than fit on one row | [`CardRow`](?path=/docs/templates-cards--docs) | `templates/card-row` |
+| Put an image or product screen beside an explanation | [`MediaText`](?path=/docs/templates-sections--docs) | `templates/media-text` |
+| List included points with check marks | [`CheckList`](?path=/docs/templates-cards--docs) | `templates/check-list` |
+| Answer common questions | [`Faq`](?path=/docs/templates-sections--docs) | `templates/faq` |
+| Show clients or partners | [`LogoCloud`](?path=/docs/templates-sections--docs) | `templates/logo-cloud` |
+| Collect newsletter signups | [`NewsletterForm`](?path=/docs/templates-sections--docs) | `templates/newsletter-form` |
+| Show ways to get in touch | [`ContactDetails`](?path=/docs/templates-sections--docs) | `templates/contact-details` |
+| Show the path to the current page | [`Breadcrumbs`](?path=/docs/templates-sections--docs) | `templates/breadcrumbs` |
+| Close a site with navigation and legal links | [`SiteFooter`](?path=/docs/templates-sections--docs) | `templates/site-footer` |
 
 `Badge` and `Alert` remain only for Medular's screens: use `Tag` and `InlineNotification`. See the migration guide.

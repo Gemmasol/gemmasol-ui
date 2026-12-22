@@ -50,12 +50,18 @@
     "node": ">=22.22.2"
   },
   "scripts": {
+    "generate:icons": "node scripts/generate-svg-icons.mjs",
+    "predev": "npm run generate:icons",
     "dev": "storybook dev -p 6006",
+    "prebuild": "npm run generate:icons",
     "build": "node scripts/build.mjs",
+    "prebuild:storybook": "npm run generate:icons",
     "build:storybook": "storybook build",
     "prepack": "npm run build",
     "export": "node scripts/export.mjs",
+    "pretest": "npm run generate:icons",
     "test": "vitest run",
+    "pretypecheck": "npm run generate:icons",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -71,6 +77,8 @@
     "@storybook/addon-a11y": "^11.0.7",
     "@storybook/addon-docs": "^11.0.7",
     "@storybook/react-vite": "^11.0.7",
+    "@svgr/core": "^8.1.0",
+    "@svgr/plugin-jsx": "^8.1.0",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",

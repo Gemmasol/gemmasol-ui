@@ -7,10 +7,10 @@ import guide from "./components.mdx?raw"
  * row, each row names the module that exports it, and each link opens an existing page.
  */
 
-const sources = import.meta.glob<string>(["../components/*.tsx", "!../components/*.stories.tsx", "!../components/*.test.tsx"], { eager: true, query: "?raw", import: "default" })
-const stories = import.meta.glob<string>("../components/*.stories.tsx", { eager: true, query: "?raw", import: "default" })
+const sources = import.meta.glob<string>(["../components/*.tsx", "../templates/*.tsx", "!../components/*.stories.tsx", "!../components/*.test.tsx", "!../templates/*.stories.tsx", "!../templates/*.test.tsx"], { eager: true, query: "?raw", import: "default" })
+const stories = import.meta.glob<string>(["../components/*.stories.tsx", "../templates/*.stories.tsx"], { eager: true, query: "?raw", import: "default" })
 
-const moduleOf = (path: string) => path.split("/").at(-1)!.replace(/\.tsx$/, "")
+const moduleOf = (path: string) => `${path.includes("/templates/") ? "templates/" : ""}${path.split("/").at(-1)!.replace(/\.tsx$/, "")}`
 const exportsOf = (source: string) => [
   ...[...source.matchAll(/^export\s*\{([^}]*)\}/gm)].flatMap((match) => match[1]!.split(",").map((name) => name.trim()).filter(Boolean)),
   ...[...source.matchAll(/^export (?:const|function) (\w+)/gm)].map((match) => match[1]!),
@@ -40,7 +40,7 @@ const rows = guide
     return {
       line,
       links: [...line.matchAll(/\[`(\w+)`\]\(\?path=\/docs\/([a-z0-9-]+)--docs\)/g)].map((match) => ({ name: match[1]!, page: match[2]! })),
-      module: /^`([a-z-]+)` \|$/.exec(cells.at(-1)!)?.[1],
+      module: /^`([a-z-/]+)` \|$/.exec(cells.at(-1)!)?.[1],
     }
   })
 
@@ -53,7 +53,7 @@ describe("Which component guide", () => {
   it("has a row for every component the package exports", () => {
     const linked = new Set(rows.flatMap((row) => row.links.map((link) => link.name)))
     const missing = Object.entries(modules).flatMap(([module, names]) =>
-      names.filter((name) => isComponent(name) && !isPart(name, names) && !INSIDE.includes(name) && !COMPATIBILITY.includes(name) && !linked.has(name)).map((name) => `${name} (${module})`),
+      names.filter((name) => isComponent(name) && (module.startsWith("templates/") || !isPart(name, names)) && !INSIDE.includes(name) && !COMPATIBILITY.includes(name) && !linked.has(name)).map((name) => `${name} (${module})`),
     )
     expect(missing).toEqual([])
   })

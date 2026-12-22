@@ -3,6 +3,7 @@ import { cn } from "cn"
 import { ArrowRight } from "lucide-react"
 
 import { Tag } from "../components/tag.js"
+import { Skeleton } from "../components/feedback.js"
 import { Tile } from "../components/tile.js"
 import { CheckList, type CheckListItem } from "./check-list.js"
 
@@ -91,6 +92,55 @@ function MediaCard({ media, title, description, children, aspect = "video", orie
   )
 }
 
+type SplitImageCardProps = {
+  /** A decorative image; use an empty alt when the image repeats the card's message. */
+  media: React.ReactNode
+  label: string
+  icon?: React.ReactNode
+  title: string
+  description: React.ReactNode
+  href: string
+  actionLabel?: string
+  link?: React.ElementType
+  as?: "h2" | "h3"
+  className?: string
+}
+
+/** A promotional card with text and image in equal halves on wider screens. */
+function SplitImageCard({ media, label, icon, title, description, href, actionLabel = "Saiba mais", link: Link = "a", as: Heading = "h3", className }: SplitImageCardProps) {
+  return (
+    <article data-slot="site-split-image-card" className={cn("relative grid overflow-hidden border border-[var(--gds-border-subtle-01)] bg-[var(--gds-layer-01)] sm:min-h-[26rem] sm:grid-cols-2", linked, className)}>
+      <div className="flex min-w-0 flex-col p-6 sm:p-8 lg:p-12">
+        <div className="flex items-center gap-3 text-lg text-[var(--gds-text-primary)]">
+          {icon && <span aria-hidden="true" className="text-[var(--gds-interactive)] [&_svg]:size-6">{icon}</span>}
+          <span>{label}</span>
+        </div>
+        <Heading className="mt-6 text-2xl leading-tight font-semibold sm:text-3xl">{title}</Heading>
+        <p className="mt-4 max-w-prose text-lg leading-relaxed text-[var(--gds-text-secondary)]">{description}</p>
+        <Link href={href} data-card-link="" className="mt-10 inline-flex w-fit items-center gap-4 text-lg font-semibold text-[var(--gds-link-primary)] outline-none after:absolute after:inset-0 sm:mt-auto sm:pt-8">
+          {actionLabel}<span className="sr-only">: {title}</span><ArrowRight aria-hidden="true" className="size-5" />
+        </Link>
+      </div>
+      <div className="relative min-h-56 overflow-hidden bg-[var(--gds-layer-accent-01)] sm:min-h-0 [&_img]:absolute [&_img]:inset-0 [&_img]:size-full [&_img]:object-cover [&_svg]:absolute [&_svg]:inset-0 [&_svg]:size-full">{media}</div>
+    </article>
+  )
+}
+
+/** The loading shape of `SplitImageCard`, including its half-width image. */
+function SplitImageCardSkeleton({ className, label = "A carregar cartão" }: { className?: string; label?: string }) {
+  return (
+    <div role="status" aria-label={label} data-slot="site-split-image-card-skeleton" className={cn("grid overflow-hidden border border-[var(--gds-border-subtle-01)] bg-[var(--gds-layer-01)] sm:min-h-[26rem] sm:grid-cols-2", className)}>
+      <div className="flex min-w-0 flex-col p-6 sm:p-8 lg:p-12">
+        <div className="flex items-center gap-3"><Skeleton className="size-6" /><Skeleton className="h-6 w-24" /></div>
+        <Skeleton className="mt-7 h-8 w-4/5" />
+        <div className="mt-5 grid gap-3"><Skeleton className="h-5 w-full" /><Skeleton className="h-5 w-11/12" /><Skeleton className="h-5 w-2/3" /></div>
+        <Skeleton className="mt-12 h-6 w-32 sm:mt-auto" />
+      </div>
+      <Skeleton className="min-h-56 sm:min-h-0" />
+    </div>
+  )
+}
+
 const initialsOf = (name: string) => name.split(/\s+/).filter(Boolean).map((part) => part[0]).filter((_, index, all) => index === 0 || index === all.length - 1).join("").toUpperCase()
 
 type PersonCardProps = Omit<MediaCardProps, "media" | "title" | "description" | "orientation"> & { name: string; role?: React.ReactNode; photo?: React.ReactNode }
@@ -148,5 +198,5 @@ function PricingCard({ name, description, price, period, features, action, highl
   )
 }
 
-export { BentoGrid, CardGrid, FeatureCard, MediaCard, PersonCard, PricingCard, TestimonialCard }
-export type { CardProps, MediaCardProps, PersonCardProps, PricingCardProps, TestimonialCardProps }
+export { BentoGrid, CardGrid, FeatureCard, MediaCard, PersonCard, PricingCard, SplitImageCard, SplitImageCardSkeleton, TestimonialCard }
+export type { CardProps, MediaCardProps, PersonCardProps, PricingCardProps, SplitImageCardProps, TestimonialCardProps }
