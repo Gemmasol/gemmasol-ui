@@ -32,8 +32,8 @@ function ListTile({ title, description, leading, trailing, danger = false, size 
       data-slot="carbon-list-tile"
       data-danger={danger || undefined}
       className={cn(
-        "flex w-full min-w-0 items-center gap-3 px-4 py-1 text-left text-[length:var(--cds-body-compact-01-font-size)] leading-[var(--cds-body-compact-01-line-height)] text-[var(--cds-text-primary)] no-underline",
-        "data-danger:text-[var(--cds-text-error)] data-[disabled]:cursor-not-allowed data-[disabled]:text-[var(--cds-text-disabled)]",
+        "flex w-full min-w-0 items-center gap-3 px-4 py-1 text-left text-[length:var(--gds-body-compact-01-font-size)] leading-[var(--gds-body-compact-01-line-height)] text-[var(--gds-text-primary)] no-underline",
+        "data-danger:text-[var(--gds-text-error)] data-[disabled]:cursor-not-allowed data-[disabled]:text-[var(--gds-text-disabled)]",
         heights[size],
         className,
       )}
@@ -42,7 +42,7 @@ function ListTile({ title, description, leading, trailing, danger = false, size 
       {leading && (
         <span
           data-slot="carbon-list-tile-leading"
-          className="flex shrink-0 items-center text-[var(--cds-icon-secondary)] in-data-danger:text-[var(--cds-support-error)] in-data-[disabled]:text-[var(--cds-icon-disabled)] [&_svg]:size-4 [&_svg]:shrink-0"
+          className="flex shrink-0 items-center text-[var(--gds-icon-secondary)] in-data-danger:text-[var(--gds-support-error)] in-data-[disabled]:text-[var(--gds-icon-disabled)] [&_svg]:size-4 [&_svg]:shrink-0"
         >
           {leading}
         </span>
@@ -52,13 +52,13 @@ function ListTile({ title, description, leading, trailing, danger = false, size 
         {description && (
           <span
             data-slot="carbon-list-tile-description"
-            className="block text-[length:var(--cds-helper-text-01-font-size)] text-[var(--cds-text-secondary)] in-data-[disabled]:text-[var(--cds-text-disabled)]"
+            className="block text-[length:var(--gds-helper-text-01-font-size)] text-[var(--gds-text-secondary)] in-data-[disabled]:text-[var(--gds-text-disabled)]"
           >
             {description}
           </span>
         )}
       </span>
-      {trailing && <span className="flex shrink-0 items-center gap-2 text-[var(--cds-text-secondary)]">{trailing}</span>}
+      {trailing && <span className="flex shrink-0 items-center gap-2 text-[var(--gds-text-secondary)]">{trailing}</span>}
     </Component>
   )
 }

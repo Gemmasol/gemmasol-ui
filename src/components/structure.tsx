@@ -13,8 +13,8 @@ import { Button } from "./button.js"
  * three kinds with their footer.
  */
 
-const heading03 = "text-[length:var(--cds-heading-03-font-size)] leading-[var(--cds-heading-03-line-height)] font-normal"
-const bodyCompact = "text-[length:var(--cds-body-compact-01-font-size)] leading-[var(--cds-body-compact-01-line-height)]"
+const heading03 = "text-[length:var(--gds-heading-03-font-size)] leading-[var(--gds-heading-03-line-height)] font-normal"
+const bodyCompact = "text-[length:var(--gds-body-compact-01-font-size)] leading-[var(--gds-body-compact-01-line-height)]"
 
 // --- Modal ---------------------------------------------------------------------------------------
 
@@ -27,11 +27,11 @@ const modalWidths = { xs: "sm:max-w-[30rem]", sm: "sm:max-w-[36rem]", md: "sm:ma
 function DialogContent({ className, children, showCloseButton = true, size = "sm", ...props }: React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean; size?: keyof typeof modalWidths }) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay data-slot="carbon-modal-overlay" className="fixed inset-0 z-50 bg-[var(--cds-overlay)] data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+      <DialogPrimitive.Overlay data-slot="carbon-modal-overlay" className="fixed inset-0 z-50 bg-[var(--gds-overlay)] data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
       <DialogPrimitive.Content
         data-slot="carbon-modal"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto bg-[var(--cds-layer-01)] p-4 pr-12 text-[var(--cds-text-primary)] shadow-[0_2px_6px_var(--cds-shadow)] outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+          "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto bg-[var(--gds-layer-01)] p-4 pr-12 text-[var(--gds-text-primary)] shadow-[0_2px_6px_var(--gds-shadow)] outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
           modalWidths[size],
           bodyCompact,
           className,
@@ -41,7 +41,7 @@ function DialogContent({ className, children, showCloseButton = true, size = "sm
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close asChild>
-            <Button variant="ghost" size="icon-lg" aria-label="Fechar" className="absolute top-0 right-0 text-[var(--cds-icon-primary)]">
+            <Button variant="ghost" size="icon-lg" aria-label="Fechar" className="absolute top-0 right-0 text-[var(--gds-icon-primary)]">
               <X aria-hidden="true" className="size-5" />
             </Button>
           </DialogPrimitive.Close>
@@ -56,11 +56,11 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
-  return <DialogPrimitive.Title className={cn(heading03, "text-[var(--cds-text-primary)]", className)} {...props} />
+  return <DialogPrimitive.Title className={cn(heading03, "text-[var(--gds-text-primary)]", className)} {...props} />
 }
 
 function DialogDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {
-  return <DialogPrimitive.Description className={cn(bodyCompact, "text-[var(--cds-text-secondary)]", className)} {...props} />
+  return <DialogPrimitive.Description className={cn(bodyCompact, "text-[var(--gds-text-secondary)]", className)} {...props} />
 }
 
 /** Carbon's footer: buttons side by side, filling the width: `Button` with `size="xl"` and `className="w-full"`. */
@@ -93,7 +93,7 @@ function Modal({ open, onOpenChange, label, title, description, children, kind =
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent size={size} data-kind={kind}>
         <DialogHeader>
-          {label && <p className="text-[length:var(--cds-label-01-font-size)] text-[var(--cds-text-secondary)]">{label}</p>}
+          {label && <p className="text-[length:var(--gds-label-01-font-size)] text-[var(--gds-text-secondary)]">{label}</p>}
           <DialogTitle>{title}</DialogTitle>
           {description && <DialogDescription>{description}</DialogDescription>}
         </DialogHeader>
@@ -123,7 +123,7 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        "h-10 shrink-0 border-b-2 border-[var(--cds-border-subtle-01)] px-4 whitespace-nowrap text-[var(--cds-text-secondary)] outline-none hover:border-[var(--cds-border-strong-01)] hover:text-[var(--cds-text-primary)] focus-visible:shadow-[inset_0_0_0_2px_var(--cds-focus)] disabled:cursor-not-allowed disabled:text-[var(--cds-text-disabled)] data-[state=active]:border-[var(--cds-interactive)] data-[state=active]:font-semibold data-[state=active]:text-[var(--cds-text-primary)]",
+        "h-10 shrink-0 border-b-2 border-[var(--gds-border-subtle-01)] px-4 whitespace-nowrap text-[var(--gds-text-secondary)] outline-none hover:border-[var(--gds-border-strong-01)] hover:text-[var(--gds-text-primary)] focus-visible:shadow-[inset_0_0_0_2px_var(--gds-focus)] disabled:cursor-not-allowed disabled:text-[var(--gds-text-disabled)] data-[state=active]:border-[var(--gds-interactive)] data-[state=active]:font-semibold data-[state=active]:text-[var(--gds-text-primary)]",
         bodyCompact,
         className,
       )}
@@ -133,7 +133,7 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
 }
 
 function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
-  return <TabsPrimitive.Content className={cn("pt-4 outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--cds-focus)]", className)} {...props} />
+  return <TabsPrimitive.Content className={cn("pt-4 outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--gds-focus)]", className)} {...props} />
 }
 
 // --- Data table ------------------------------------------------------------------------------------
@@ -146,14 +146,14 @@ const rowHeights = { xs: "[&_td]:h-6 [&_th]:h-6", sm: "[&_td]:h-8 [&_th]:h-8", m
  */
 function Table({ className, size = "md", stickyHeader = false, ...props }: React.ComponentProps<"table"> & { size?: keyof typeof rowHeights; stickyHeader?: boolean }) {
   return (
-    <div data-slot="carbon-table" className={cn("bg-[var(--cds-layer-01)]", stickyHeader ? "max-h-[70vh] overflow-auto" : "overflow-x-auto")}>
-      <table className={cn("w-full border-collapse text-left text-[var(--cds-text-primary)] max-sm:block", bodyCompact, rowHeights[size], stickyHeader && "[&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10", className)} {...props} />
+    <div data-slot="carbon-table" className={cn("bg-[var(--gds-layer-01)]", stickyHeader ? "max-h-[70vh] overflow-auto" : "overflow-x-auto")}>
+      <table className={cn("w-full border-collapse text-left text-[var(--gds-text-primary)] max-sm:block", bodyCompact, rowHeights[size], stickyHeader && "[&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10", className)} {...props} />
     </div>
   )
 }
 
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
-  return <thead className={cn("bg-[var(--cds-layer-accent-01)] max-sm:sr-only", className)} {...props} />
+  return <thead className={cn("bg-[var(--gds-layer-accent-01)] max-sm:sr-only", className)} {...props} />
 }
 
 function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
@@ -161,11 +161,11 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
 }
 
 function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
-  return <tr className={cn("border-b border-[var(--cds-border-subtle-01)] transition-colors duration-[var(--cds-duration-fast-01)] hover:bg-[var(--cds-layer-hover-01)] max-sm:block max-sm:px-4 max-sm:py-3", className)} {...props} />
+  return <tr className={cn("border-b border-[var(--gds-border-subtle-01)] transition-colors duration-[var(--gds-duration-fast-01)] hover:bg-[var(--gds-layer-hover-01)] max-sm:block max-sm:px-4 max-sm:py-3", className)} {...props} />
 }
 
 function TableHead({ className, ...props }: React.ComponentProps<"th">) {
-  return <th scope="col" className={cn("px-4 text-left align-middle font-semibold text-[var(--cds-text-primary)]", className)} {...props} />
+  return <th scope="col" className={cn("px-4 text-left align-middle font-semibold text-[var(--gds-text-primary)]", className)} {...props} />
 }
 
 function TableCell({ className, label, ...props }: React.ComponentProps<"td"> & { label?: string }) {
@@ -173,8 +173,8 @@ function TableCell({ className, label, ...props }: React.ComponentProps<"td"> & 
     <td
       data-label={label}
       className={cn(
-        "px-4 align-middle text-[var(--cds-text-secondary)] max-sm:flex max-sm:h-auto max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1 max-sm:text-right",
-        label && "max-sm:before:text-left max-sm:before:font-semibold max-sm:before:text-[var(--cds-text-primary)] max-sm:before:content-[attr(data-label)]",
+        "px-4 align-middle text-[var(--gds-text-secondary)] max-sm:flex max-sm:h-auto max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1 max-sm:text-right",
+        label && "max-sm:before:text-left max-sm:before:font-semibold max-sm:before:text-[var(--gds-text-primary)] max-sm:before:content-[attr(data-label)]",
         className,
       )}
       {...props}
@@ -185,17 +185,17 @@ function TableCell({ className, label, ...props }: React.ComponentProps<"td"> & 
 /** Carbon table toolbar: an expandable search on the left, the table's actions on the right. */
 function TableToolbar({ searchLabel = "Pesquisar", onSearch, defaultSearch, children, className }: { searchLabel?: string; onSearch?: (query: string) => void; defaultSearch?: string; children?: React.ReactNode; className?: string }) {
   return (
-    <div data-slot="carbon-table-toolbar" className={cn("flex min-h-12 items-stretch bg-[var(--cds-layer-01)]", className)}>
+    <div data-slot="carbon-table-toolbar" className={cn("flex min-h-12 items-stretch bg-[var(--gds-layer-01)]", className)}>
       {onSearch && (
         <label className="relative flex flex-1 items-center">
           <span className="sr-only">{searchLabel}</span>
-          <Search aria-hidden="true" className="pointer-events-none absolute left-4 size-4 text-[var(--cds-icon-secondary)]" />
+          <Search aria-hidden="true" className="pointer-events-none absolute left-4 size-4 text-[var(--gds-icon-secondary)]" />
           <input
             type="search"
             defaultValue={defaultSearch}
             placeholder={searchLabel}
             onChange={(event) => onSearch(event.target.value)}
-            className={cn("h-12 w-full border-0 bg-transparent pr-4 pl-12 text-[var(--cds-text-primary)] outline-2 outline-offset-[-2px] outline-transparent placeholder:text-[var(--cds-text-placeholder)] hover:bg-[var(--cds-layer-hover-01)] focus-visible:outline-[var(--cds-focus)]", bodyCompact)}
+            className={cn("h-12 w-full border-0 bg-transparent pr-4 pl-12 text-[var(--gds-text-primary)] outline-2 outline-offset-[-2px] outline-transparent placeholder:text-[var(--gds-text-placeholder)] hover:bg-[var(--gds-layer-hover-01)] focus-visible:outline-[var(--gds-focus)]", bodyCompact)}
           />
         </label>
       )}
@@ -207,10 +207,10 @@ function TableToolbar({ searchLabel = "Pesquisar", onSearch, defaultSearch, chil
 /** Nothing to show yet, with what to do next: Carbon's empty state, on a white layer. */
 function EmptyState({ icon, title, children, action, className }: { icon?: React.ReactNode; title: React.ReactNode; children?: React.ReactNode; action?: React.ReactNode; className?: string }) {
   return (
-    <div data-slot="carbon-empty-state" className={cn("flex flex-col items-start bg-[var(--cds-layer-01)] px-4 py-12 sm:px-8", className)}>
-      {icon && <span aria-hidden="true" className="text-[var(--cds-icon-secondary)] [&_svg]:size-10">{icon}</span>}
-      <h2 className={cn("mt-4 text-[var(--cds-text-primary)]", heading03)}>{title}</h2>
-      {children && <div className={cn("mt-2 max-w-lg text-[var(--cds-text-secondary)]", bodyCompact)}>{children}</div>}
+    <div data-slot="carbon-empty-state" className={cn("flex flex-col items-start bg-[var(--gds-layer-01)] px-4 py-12 sm:px-8", className)}>
+      {icon && <span aria-hidden="true" className="text-[var(--gds-icon-secondary)] [&_svg]:size-10">{icon}</span>}
+      <h2 className={cn("mt-4 text-[var(--gds-text-primary)]", heading03)}>{title}</h2>
+      {children && <div className={cn("mt-2 max-w-lg text-[var(--gds-text-secondary)]", bodyCompact)}>{children}</div>}
       {action && <div className="mt-6">{action}</div>}
     </div>
   )

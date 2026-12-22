@@ -31,13 +31,13 @@ function Field({ id, label, hint, error, required, className, children }: FieldP
     <div data-slot="carbon-field" className={cn("min-w-0", className)}>
       <label htmlFor={id} className={labelClassName}>
         {label}
-        {required && <span aria-hidden="true" className="ml-0.5 text-[var(--cds-text-error)]">*</span>}
+        {required && <span aria-hidden="true" className="ml-0.5 text-[var(--gds-text-error)]">*</span>}
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className={cn(helperClassName, "text-[var(--cds-text-error)]")}>{error}</p>
+        <p id={`${id}-error`} className={cn(helperClassName, "text-[var(--gds-text-error)]")}>{error}</p>
       ) : hint ? (
-        <p id={`${id}-hint`} className={cn(helperClassName, "text-[var(--cds-text-helper)]")}>{hint}</p>
+        <p id={`${id}-hint`} className={cn(helperClassName, "text-[var(--gds-text-helper)]")}>{hint}</p>
       ) : null}
     </div>
   )
@@ -50,7 +50,7 @@ function shownProps(id: string, error?: string, hint?: React.ReactNode) {
 
 /** The invalid icon inside a field (Carbon), with room kept for it. */
 function InvalidIcon({ show }: { show: boolean }) {
-  return show ? <CircleAlert aria-hidden="true" className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-[var(--cds-support-error)]" /> : null
+  return show ? <CircleAlert aria-hidden="true" className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-[var(--gds-support-error)]" /> : null
 }
 
 type TextFieldProps = Omit<FieldProps, "children"> & Omit<React.ComponentProps<"input">, "id"> & { inputClassName?: string }
@@ -101,7 +101,7 @@ function NumberInput({ className, decrementLabel = "Diminuir", incrementLabel = 
     input.dispatchEvent(new Event("input", { bubbles: true }))
     input.dispatchEvent(new Event("change", { bubbles: true }))
   }
-  const stepper = "flex h-10 w-10 shrink-0 items-center justify-center border-b border-[var(--cds-border-strong-01)] bg-[var(--cds-field-02)] text-[var(--cds-icon-primary)] outline-none hover:bg-[var(--cds-field-hover-02)] focus-visible:shadow-[inset_0_0_0_2px_var(--cds-focus)] disabled:cursor-not-allowed disabled:text-[var(--cds-icon-disabled)]"
+  const stepper = "flex h-10 w-10 shrink-0 items-center justify-center border-b border-[var(--gds-border-strong-01)] bg-[var(--gds-field-02)] text-[var(--gds-icon-primary)] outline-none hover:bg-[var(--gds-field-hover-02)] focus-visible:shadow-[inset_0_0_0_2px_var(--gds-focus)] disabled:cursor-not-allowed disabled:text-[var(--gds-icon-disabled)]"
   return (
     <div data-slot="carbon-number-input" className={cn("flex w-full min-w-0", className)}>
       <input ref={ref} type="number" disabled={disabled} {...props} className={cn(controlClassName, "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none")} />
@@ -131,7 +131,7 @@ function MoneyInput({ className, onChange, ...props }: Omit<React.ComponentProps
         }}
         className={cn(controlClassName, "pr-12 text-right tabular-nums")}
       />
-      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[length:var(--cds-body-compact-01-font-size)] text-[var(--cds-text-secondary)]">CVE</span>
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[length:var(--gds-body-compact-01-font-size)] text-[var(--gds-text-secondary)]">CVE</span>
     </div>
   )
 }

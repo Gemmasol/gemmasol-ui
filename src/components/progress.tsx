@@ -34,26 +34,26 @@ function StepIcon({ state }: { state: ProgressStepState | "current" }) {
   const common = { width: 16, height: 16, viewBox: "0 0 16 16", "aria-hidden": true, className: "shrink-0" } as const
   if (state === "invalid")
     return (
-      <svg {...common} className="shrink-0 fill-[var(--cds-support-error)]">
+      <svg {...common} className="shrink-0 fill-[var(--gds-support-error)]">
         <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm-.6 3h1.2v5H7.4V4ZM8 12.2a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z" />
       </svg>
     )
   if (state === "complete")
     return (
-      <svg {...common} className="shrink-0 fill-[var(--cds-interactive)]">
+      <svg {...common} className="shrink-0 fill-[var(--gds-interactive)]">
         <path d="M7 10.6 4.5 8.1l.8-.8L7 9l3.7-3.7.8.8L7 10.6Z" />
         <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 13A6 6 0 1 1 8 2a6 6 0 0 1 0 12Z" />
       </svg>
     )
   if (state === "current")
     return (
-      <svg {...common} className="shrink-0 fill-[var(--cds-interactive)]">
+      <svg {...common} className="shrink-0 fill-[var(--gds-interactive)]">
         <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 13A6 6 0 1 1 8 2a6 6 0 0 1 0 12Z" />
         <path d="M8 4a4 4 0 0 1 0 8V4Z" />
       </svg>
     )
   return (
-    <svg {...common} className="shrink-0 fill-[var(--cds-interactive)]">
+    <svg {...common} className="shrink-0 fill-[var(--gds-interactive)]">
       <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 13A6 6 0 1 1 8 2a6 6 0 0 1 0 12Z" />
     </svg>
   )
@@ -81,7 +81,7 @@ function ProgressIndicator({ steps, currentIndex, onSelect, reachableIndex = Inf
                 data-progress-line=""
                 className={cn(
                   "block w-full",
-                  shown === "invalid" ? "h-0.5 bg-[var(--cds-support-error)]" : blue ? "h-0.5 bg-[var(--cds-interactive)]" : "mt-px h-px bg-[var(--cds-border-subtle-01)]",
+                  shown === "invalid" ? "h-0.5 bg-[var(--gds-support-error)]" : blue ? "h-0.5 bg-[var(--gds-interactive)]" : "mt-px h-px bg-[var(--gds-border-subtle-01)]",
                 )}
               />
               <span className="mt-2 flex items-start gap-2 pr-2">
@@ -89,15 +89,15 @@ function ProgressIndicator({ steps, currentIndex, onSelect, reachableIndex = Inf
                 <span className="min-w-0">
                   <span
                     className={cn(
-                      "hidden truncate text-[length:var(--cds-body-compact-01-font-size)] leading-4 sm:block",
-                      step.disabled ? "text-[var(--cds-text-disabled)]" : "text-[var(--cds-text-primary)]",
-                      selectable && "group-hover:text-[var(--cds-link-primary-hover)] group-hover:underline",
+                      "hidden truncate text-[length:var(--gds-body-compact-01-font-size)] leading-4 sm:block",
+                      step.disabled ? "text-[var(--gds-text-disabled)]" : "text-[var(--gds-text-primary)]",
+                      selectable && "group-hover:text-[var(--gds-link-primary-hover)] group-hover:underline",
                     )}
                   >
                     {step.label}
                   </span>
                   {step.secondaryLabel && (
-                    <span className="mt-0.5 hidden truncate text-[length:var(--cds-label-01-font-size)] text-[var(--cds-text-helper)] sm:block">
+                    <span className="mt-0.5 hidden truncate text-[length:var(--gds-label-01-font-size)] text-[var(--gds-text-helper)] sm:block">
                       {step.secondaryLabel}
                     </span>
                   )}
@@ -116,7 +116,7 @@ function ProgressIndicator({ steps, currentIndex, onSelect, reachableIndex = Inf
                 <button
                   type="button"
                   onClick={() => onSelect(index)}
-                  className="group block w-full cursor-pointer pb-1 text-left outline-2 outline-offset-[-2px] outline-transparent focus-visible:outline-[var(--cds-focus)]"
+                  className="group block w-full cursor-pointer pb-1 text-left outline-2 outline-offset-[-2px] outline-transparent focus-visible:outline-[var(--gds-focus)]"
                 >
                   {content}
                 </button>
@@ -146,15 +146,15 @@ function StepList({ steps, className, ...props }: StepListProps) {
       {steps.map((step, index) => (
         <li key={step.title} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4">
           <div className="flex flex-col items-center">
-            <span className="flex size-8 shrink-0 items-center justify-center border border-[var(--cds-border-subtle-01)] bg-[var(--cds-layer-01)] text-[length:var(--cds-heading-compact-01-font-size)] font-semibold text-[var(--cds-link-primary)] tabular-nums">
+            <span className="flex size-8 shrink-0 items-center justify-center border border-[var(--gds-border-subtle-01)] bg-[var(--gds-layer-01)] text-[length:var(--gds-heading-compact-01-font-size)] font-semibold text-[var(--gds-link-primary)] tabular-nums">
               {index + 1}
             </span>
-            {index < steps.length - 1 && <span aria-hidden="true" className="w-px flex-1 bg-[var(--cds-border-strong-01)]" />}
+            {index < steps.length - 1 && <span aria-hidden="true" className="w-px flex-1 bg-[var(--gds-border-strong-01)]" />}
           </div>
           <div className={cn("pt-1.5", index < steps.length - 1 && "pb-6")}>
-            <p className="text-[length:var(--cds-heading-compact-01-font-size)] leading-5 font-semibold text-[var(--cds-text-primary)]">{step.title}</p>
+            <p className="text-[length:var(--gds-heading-compact-01-font-size)] leading-5 font-semibold text-[var(--gds-text-primary)]">{step.title}</p>
             {step.description && (
-              <p className="mt-0.5 text-[length:var(--cds-body-01-font-size)] leading-[var(--cds-body-01-line-height)] text-[var(--cds-text-secondary)]">{step.description}</p>
+              <p className="mt-0.5 text-[length:var(--gds-body-01-font-size)] leading-[var(--gds-body-01-line-height)] text-[var(--gds-text-secondary)]">{step.description}</p>
             )}
           </div>
         </li>

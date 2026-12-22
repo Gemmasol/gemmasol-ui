@@ -36,7 +36,7 @@ export const Kinds: Story = {
   ),
 };
 
-const surfaces = [["Azul", "bg-[var(--cds-color-blue-60)]"], ["Escuro", "bg-[var(--cds-color-gray-100)]"]] as const;
+const surfaces = [["Azul", "bg-[var(--gds-color-blue-60)]"], ["Escuro", "bg-[var(--gds-color-gray-100)]"]] as const;
 
 /** Only on a blue or dark surface: a call to action, a dark header. */
 export const Inverse: Story = {

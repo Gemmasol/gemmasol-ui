@@ -19,9 +19,9 @@ import { RAISED } from "../lib/elevation.js"
  * native controls sent before.
  */
 
-const menuClassName = `z-50 overflow-y-auto bg-[var(--cds-layer-01)] ${RAISED} outline-none`
+const menuClassName = `z-50 overflow-y-auto bg-[var(--gds-layer-01)] ${RAISED} outline-none`
 const optionClassName =
-  "flex min-h-10 cursor-default items-center gap-3 border-b border-[var(--cds-border-subtle-01)] px-4 py-2 text-[length:var(--cds-body-compact-01-font-size)] text-[var(--cds-text-secondary)] last:border-b-0 aria-selected:bg-[var(--cds-layer-selected-01)] aria-selected:text-[var(--cds-text-primary)] data-[active=true]:bg-[var(--cds-layer-hover-01)] data-[active=true]:text-[var(--cds-text-primary)]"
+  "flex min-h-10 cursor-default items-center gap-3 border-b border-[var(--gds-border-subtle-01)] px-4 py-2 text-[length:var(--gds-body-compact-01-font-size)] text-[var(--gds-text-secondary)] last:border-b-0 aria-selected:bg-[var(--gds-layer-selected-01)] aria-selected:text-[var(--gds-text-primary)] data-[active=true]:bg-[var(--gds-layer-hover-01)] data-[active=true]:text-[var(--gds-text-primary)]"
 const plain = (text: string) => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
 
 export type ComboOption = {
@@ -53,11 +53,11 @@ type ListProps = {
 function Listbox({ id, options, active, selected, onPick, onHover, empty }: ListProps) {
   return (
     <ul id={id} role="listbox" className="max-h-72">
-      {options.length === 0 && empty && <li role="presentation" className="px-4 py-3 text-[length:var(--cds-body-compact-01-font-size)] text-[var(--cds-text-helper)]">{empty}</li>}
+      {options.length === 0 && empty && <li role="presentation" className="px-4 py-3 text-[length:var(--gds-body-compact-01-font-size)] text-[var(--gds-text-helper)]">{empty}</li>}
       {options.map((option, index) => (
         <React.Fragment key={option.value}>
           {option.group && option.group !== options[index - 1]?.group && (
-            <li role="presentation" className="bg-[var(--cds-layer-accent-01)] px-4 py-1.5 text-[length:var(--cds-label-01-font-size)] font-semibold text-[var(--cds-text-secondary)]">{option.group}</li>
+            <li role="presentation" className="bg-[var(--gds-layer-accent-01)] px-4 py-1.5 text-[length:var(--gds-label-01-font-size)] font-semibold text-[var(--gds-text-secondary)]">{option.group}</li>
           )}
           <li
             id={`${id}-${index}`}
@@ -71,14 +71,14 @@ function Listbox({ id, options, active, selected, onPick, onHover, empty }: List
               if (!option.disabled) onPick(option)
             }}
             onMouseMove={() => onHover(index)}
-            className={cn(optionClassName, option.disabled && "cursor-not-allowed text-[var(--cds-text-disabled)] data-[active=true]:text-[var(--cds-text-disabled)]")}
+            className={cn(optionClassName, option.disabled && "cursor-not-allowed text-[var(--gds-text-disabled)] data-[active=true]:text-[var(--gds-text-disabled)]")}
           >
             <span className="min-w-0 flex-1">
               <span className="block">{option.label}</span>
-              {option.detail && <span className={cn("block text-xs", !option.disabled && "text-[var(--cds-text-secondary)]")}>{option.detail}</span>}
+              {option.detail && <span className={cn("block text-xs", !option.disabled && "text-[var(--gds-text-secondary)]")}>{option.detail}</span>}
             </span>
             {option.tags?.map((tag) => <Tag key={tag.label} type={tag.type} size="sm" className="shrink-0">{tag.label}</Tag>)}
-            {option.description && <span className={cn("shrink-0 font-mono text-xs", !option.disabled && "text-[var(--cds-text-secondary)]")}>{option.description}</span>}
+            {option.description && <span className={cn("shrink-0 font-mono text-xs", !option.disabled && "text-[var(--gds-text-secondary)]")}>{option.description}</span>}
           </li>
         </React.Fragment>
       ))}
@@ -226,7 +226,7 @@ function ComboBox({ id, name, options, search, defaultValue = null, onValueChang
             {...aria}
             className={cn(controlClassName, "pr-10")}
           />
-          <ChevronDown aria-hidden="true" className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-[var(--cds-icon-primary)]" />
+          <ChevronDown aria-hidden="true" className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-[var(--gds-icon-primary)]" />
         </div>
       </PopoverPrimitive.Anchor>
       <PopoverPrimitive.Portal>
@@ -240,7 +240,7 @@ function ComboBox({ id, name, options, search, defaultValue = null, onValueChang
           className={cn(menuClassName, "w-[var(--radix-popover-trigger-width)] max-h-72")}
         >
           {loading ? (
-            <p role="status" className="px-4 py-3 text-[length:var(--cds-body-compact-01-font-size)] text-[var(--cds-text-helper)]">A procurar…</p>
+            <p role="status" className="px-4 py-3 text-[length:var(--gds-body-compact-01-font-size)] text-[var(--gds-text-helper)]">A procurar…</p>
           ) : (
             <Listbox id={listId} options={shown} active={keys.active} selected={selected?.value ?? ""} onPick={choose} onHover={keys.setActive} empty={query.trim() ? emptyText : undefined} />
           )}
@@ -270,22 +270,22 @@ type DatePickerProps = {
 }
 
 const calendarClassNames = {
-  root: "p-3 text-[length:var(--cds-body-compact-01-font-size)] text-[var(--cds-text-primary)]",
+  root: "p-3 text-[length:var(--gds-body-compact-01-font-size)] text-[var(--gds-text-primary)]",
   months: "relative",
   month_caption: "flex h-10 items-center justify-center font-semibold capitalize",
   nav: "absolute inset-x-0 top-0 flex h-10 items-center justify-between",
-  button_previous: "flex size-10 items-center justify-center text-[var(--cds-icon-primary)] outline-none hover:bg-[var(--cds-layer-hover-01)] focus-visible:shadow-[inset_0_0_0_2px_var(--cds-focus)] disabled:text-[var(--cds-icon-disabled)]",
-  button_next: "flex size-10 items-center justify-center text-[var(--cds-icon-primary)] outline-none hover:bg-[var(--cds-layer-hover-01)] focus-visible:shadow-[inset_0_0_0_2px_var(--cds-focus)] disabled:text-[var(--cds-icon-disabled)]",
+  button_previous: "flex size-10 items-center justify-center text-[var(--gds-icon-primary)] outline-none hover:bg-[var(--gds-layer-hover-01)] focus-visible:shadow-[inset_0_0_0_2px_var(--gds-focus)] disabled:text-[var(--gds-icon-disabled)]",
+  button_next: "flex size-10 items-center justify-center text-[var(--gds-icon-primary)] outline-none hover:bg-[var(--gds-layer-hover-01)] focus-visible:shadow-[inset_0_0_0_2px_var(--gds-focus)] disabled:text-[var(--gds-icon-disabled)]",
   month_grid: "border-collapse",
   weekdays: "flex",
-  weekday: "flex size-10 items-center justify-center text-[length:var(--cds-label-01-font-size)] font-normal text-[var(--cds-text-secondary)] capitalize",
+  weekday: "flex size-10 items-center justify-center text-[length:var(--gds-label-01-font-size)] font-normal text-[var(--gds-text-secondary)] capitalize",
   week: "flex",
   day: "size-10 p-0 text-center",
-  day_button: "size-10 outline-none hover:bg-[var(--cds-layer-hover-01)] focus-visible:shadow-[inset_0_0_0_2px_var(--cds-focus)] disabled:cursor-not-allowed disabled:hover:bg-transparent",
-  selected: "[&>button]:bg-[var(--cds-interactive)] [&>button]:font-semibold [&>button]:text-[var(--cds-text-on-color)] [&>button:hover]:bg-[var(--cds-button-primary-hover)]",
-  today: "[&>button]:font-semibold [&>button]:text-[var(--cds-link-primary)] [&>button]:shadow-[inset_0_-3px_0_var(--cds-interactive)]",
-  outside: "text-[var(--cds-text-helper)]",
-  disabled: "text-[var(--cds-text-disabled)]",
+  day_button: "size-10 outline-none hover:bg-[var(--gds-layer-hover-01)] focus-visible:shadow-[inset_0_0_0_2px_var(--gds-focus)] disabled:cursor-not-allowed disabled:hover:bg-transparent",
+  selected: "[&>button]:bg-[var(--gds-interactive)] [&>button]:font-semibold [&>button]:text-[var(--gds-text-on-color)] [&>button:hover]:bg-[var(--gds-button-primary-hover)]",
+  today: "[&>button]:font-semibold [&>button]:text-[var(--gds-link-primary)] [&>button]:shadow-[inset_0_-3px_0_var(--gds-interactive)]",
+  outside: "text-[var(--gds-text-helper)]",
+  disabled: "text-[var(--gds-text-disabled)]",
   hidden: "invisible",
 }
 
@@ -341,7 +341,7 @@ function DatePicker({ id, name, value, defaultValue = "", onValueChange, min, ma
           className={cn(controlClassName, "pr-12 font-mono")}
         />
         <PopoverPrimitive.Trigger asChild>
-          <button type="button" disabled={disabled} aria-label="Abrir calendário" className="absolute top-0 right-0 flex size-10 items-center justify-center text-[var(--cds-icon-primary)] outline-none hover:bg-[var(--cds-field-hover-02)] focus-visible:shadow-[inset_0_0_0_2px_var(--cds-focus)] disabled:text-[var(--cds-icon-disabled)]">
+          <button type="button" disabled={disabled} aria-label="Abrir calendário" className="absolute top-0 right-0 flex size-10 items-center justify-center text-[var(--gds-icon-primary)] outline-none hover:bg-[var(--gds-field-hover-02)] focus-visible:shadow-[inset_0_0_0_2px_var(--gds-focus)] disabled:text-[var(--gds-icon-disabled)]">
             <CalendarDays aria-hidden="true" className="size-4" />
           </button>
         </PopoverPrimitive.Trigger>
@@ -473,7 +473,7 @@ function TimeInput({ id, name, value, defaultValue = "", onValueChange, min, max
             aria-invalid={invalid || aria["aria-invalid"] || undefined}
             className={cn(controlClassName, "pr-12 font-mono")}
           />
-          <button type="button" tabIndex={-1} disabled={disabled} aria-label="Escolher hora" onMouseDown={(event) => event.preventDefault()} onClick={() => setOpen(!open)} className="absolute top-0 right-0 flex size-10 items-center justify-center text-[var(--cds-icon-primary)] outline-none hover:bg-[var(--cds-field-hover-02)] disabled:text-[var(--cds-icon-disabled)]">
+          <button type="button" tabIndex={-1} disabled={disabled} aria-label="Escolher hora" onMouseDown={(event) => event.preventDefault()} onClick={() => setOpen(!open)} className="absolute top-0 right-0 flex size-10 items-center justify-center text-[var(--gds-icon-primary)] outline-none hover:bg-[var(--gds-field-hover-02)] disabled:text-[var(--gds-icon-disabled)]">
             <Clock aria-hidden="true" className="size-4" />
           </button>
         </div>

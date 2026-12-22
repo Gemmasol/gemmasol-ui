@@ -1,6 +1,6 @@
 /** A drawn picture for the stories, so they depend on no image file or service. Not in the package. */
 export function Placeholder({ hue = "blue" }: { hue?: "blue" | "teal" | "purple" | "gray" }) {
-  const colour = (step: number) => `var(--cds-color-${hue}-${step})`
+  const colour = (step: number) => `var(--gds-color-${hue}-${step})`
   return (
     <svg aria-hidden="true" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
       <rect width="640" height="400" fill={colour(20)} />

@@ -18,11 +18,11 @@ function PageHeading({ title, as: Heading = "h1", description, icon, back, actio
       {back}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Heading className="flex items-center gap-3 text-[length:var(--cds-heading-04-font-size)] leading-[var(--cds-heading-04-line-height)] font-normal text-[var(--cds-text-primary)]">
-            {icon && <span aria-hidden="true" className="text-[var(--cds-icon-primary)] [&_svg]:size-6">{icon}</span>}
+          <Heading className="flex items-center gap-3 text-[length:var(--gds-heading-04-font-size)] leading-[var(--gds-heading-04-line-height)] font-normal text-[var(--gds-text-primary)]">
+            {icon && <span aria-hidden="true" className="text-[var(--gds-icon-primary)] [&_svg]:size-6">{icon}</span>}
             {title}
           </Heading>
-          {description && <p className="mt-1 text-[length:var(--cds-body-compact-01-font-size)] leading-[var(--cds-body-compact-01-line-height)] text-[var(--cds-text-secondary)]">{description}</p>}
+          {description && <p className="mt-1 text-[length:var(--gds-body-compact-01-font-size)] leading-[var(--gds-body-compact-01-line-height)] text-[var(--gds-text-secondary)]">{description}</p>}
         </div>
         {actions}
       </div>

@@ -42,7 +42,7 @@ function Hero({ title, description, actions, points, media, backdrop, immersive 
     <section
       data-slot="site-hero"
       aria-labelledby={id}
-      className={cn("relative isolate overflow-hidden", tones[shownTone], immersive && "flex min-h-[min(100svh,44rem)] flex-col justify-end", immersive && !backdrop && (shownTone === "blue" ? "bg-[var(--cds-color-blue-60)]" : "bg-[var(--cds-color-gray-70)]"), className)}
+      className={cn("relative isolate overflow-hidden", tones[shownTone], immersive && "flex min-h-[min(100svh,44rem)] flex-col justify-end", immersive && !backdrop && (shownTone === "blue" ? "bg-[var(--gds-color-blue-60)]" : "bg-[var(--gds-color-gray-70)]"), className)}
       {...props}
     >
       {backdrop && <div data-slot="site-hero-backdrop" className="absolute inset-0 -z-20 [&_img]:size-full [&_img]:object-cover [&_video]:size-full [&_video]:object-cover [&>svg]:size-full">{backdrop}</div>}

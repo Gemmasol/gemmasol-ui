@@ -17,12 +17,12 @@ type TileProps = Omit<React.ComponentProps<"section">, "title"> & {
 function Tile({ title, description, actions, as: Heading = "h2", className, children, ...props }: TileProps) {
   const id = React.useId()
   return (
-    <section data-slot="carbon-tile" aria-labelledby={title ? id : undefined} className={cn("bg-[var(--cds-layer-01)] p-4 text-[var(--cds-text-primary)]", className)} {...props}>
+    <section data-slot="carbon-tile" aria-labelledby={title ? id : undefined} className={cn("bg-[var(--gds-layer-01)] p-4 text-[var(--gds-text-primary)]", className)} {...props}>
       {(title || actions) && (
         <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
-            {title && <Heading id={id} className="text-[length:var(--cds-heading-compact-02-font-size)] leading-[var(--cds-heading-compact-02-line-height)] font-semibold">{title}</Heading>}
-            {description && <p className="mt-1 text-[length:var(--cds-body-compact-01-font-size)] leading-[var(--cds-body-compact-01-line-height)] text-[var(--cds-text-secondary)]">{description}</p>}
+            {title && <Heading id={id} className="text-[length:var(--gds-heading-compact-02-font-size)] leading-[var(--gds-heading-compact-02-line-height)] font-semibold">{title}</Heading>}
+            {description && <p className="mt-1 text-[length:var(--gds-body-compact-01-font-size)] leading-[var(--gds-body-compact-01-line-height)] text-[var(--gds-text-secondary)]">{description}</p>}
           </div>
           {actions}
         </div>
@@ -56,7 +56,7 @@ function GradientTile({ title, description, actions, as: Heading = "h2", align =
       data-slot="carbon-gradient-tile"
       aria-labelledby={id}
       className={cn(
-        "px-6 py-12 text-[var(--cds-text-on-color)] sm:px-12 sm:py-16",
+        "px-6 py-12 text-[var(--gds-text-on-color)] sm:px-12 sm:py-16",
         align === "center" && "text-center",
         className,
       )}

@@ -58,11 +58,11 @@ function Select({ id, name, options, value, defaultValue, onValueChange, placeho
           aria-label={aria["aria-label"]}
           aria-invalid={aria["aria-invalid"]}
           aria-describedby={aria["aria-describedby"]}
-          className={cn(controlClassName, "flex items-center justify-between gap-2 text-left data-[placeholder]:text-[var(--cds-text-helper)]", className)}
+          className={cn(controlClassName, "flex items-center justify-between gap-2 text-left data-[placeholder]:text-[var(--gds-text-helper)]", className)}
         >
           <SelectPrimitive.Value placeholder={placeholder} />
           <SelectPrimitive.Icon asChild>
-            <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-[var(--cds-icon-primary)] transition-transform in-data-[state=open]:rotate-180" />
+            <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-[var(--gds-icon-primary)] transition-transform in-data-[state=open]:rotate-180" />
           </SelectPrimitive.Icon>
         </SelectPrimitive.Trigger>
         <SelectPrimitive.Portal>
@@ -70,7 +70,7 @@ function Select({ id, name, options, value, defaultValue, onValueChange, placeho
             position="popper"
             sideOffset={0}
             data-slot="carbon-select-menu"
-            className="z-50 max-h-[min(20rem,var(--radix-select-content-available-height))] min-w-[var(--radix-select-trigger-width)] overflow-hidden bg-[var(--cds-layer-01)] shadow-[0_2px_6px_var(--cds-shadow)]"
+            className="z-50 max-h-[min(20rem,var(--radix-select-content-available-height))] min-w-[var(--radix-select-trigger-width)] overflow-hidden bg-[var(--gds-layer-01)] shadow-[0_2px_6px_var(--gds-shadow)]"
           >
             <SelectPrimitive.Viewport>
               {options.map((option) => (
@@ -78,7 +78,7 @@ function Select({ id, name, options, value, defaultValue, onValueChange, placeho
                   key={option.value}
                   value={toItem(option.value)}
                   disabled={option.disabled}
-                  className="relative flex h-10 cursor-default items-center border-b border-[var(--cds-border-subtle-01)] px-4 pr-10 text-[length:var(--cds-body-compact-01-font-size)] text-[var(--cds-text-secondary)] outline-none select-none last:border-b-0 data-[disabled]:cursor-not-allowed data-[disabled]:text-[var(--cds-text-disabled)] data-[highlighted]:bg-[var(--cds-layer-hover-01)] data-[highlighted]:text-[var(--cds-text-primary)] data-[state=checked]:bg-[var(--cds-layer-selected-01)] data-[state=checked]:text-[var(--cds-text-primary)]"
+                  className="relative flex h-10 cursor-default items-center border-b border-[var(--gds-border-subtle-01)] px-4 pr-10 text-[length:var(--gds-body-compact-01-font-size)] text-[var(--gds-text-secondary)] outline-none select-none last:border-b-0 data-[disabled]:cursor-not-allowed data-[disabled]:text-[var(--gds-text-disabled)] data-[highlighted]:bg-[var(--gds-layer-hover-01)] data-[highlighted]:text-[var(--gds-text-primary)] data-[state=checked]:bg-[var(--gds-layer-selected-01)] data-[state=checked]:text-[var(--gds-text-primary)]"
                 >
                   <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
                   <SelectPrimitive.ItemIndicator className="absolute right-4">

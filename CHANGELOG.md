@@ -25,6 +25,7 @@ First version, extracted from the Carbon components of the Medular monorepo (`@m
 
 ### Changed
 
+- **Breaking** for code moving from `@medular/ui`: the tokens are `--gds-*` (they were `--cds-*`). The names after the prefix are Carbon's and unchanged.
 - One stylesheet, `@gemmasol/ui/styles.css`, replaces `styles.css` and `carbon.css`.
 - The side navigation keeps its state under `gemmasol.sideNav` (it was `medular.sideNav`).
 - `Modal` uses `size="xl"` for its footer buttons. They look the same.

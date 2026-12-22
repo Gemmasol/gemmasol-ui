@@ -32,7 +32,7 @@ function CardRow({ label, className, children }: { /** Names the row. */ label: 
 
   return (
     <div data-slot="site-card-row" className={className}>
-      <div ref={row} role="region" aria-label={label} tabIndex={0} className="snap-x snap-proximity overflow-x-auto pb-4 outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cds-focus)]">
+      <div ref={row} role="region" aria-label={label} tabIndex={0} className="snap-x snap-proximity overflow-x-auto pb-4 outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gds-focus)]">
         <ul className="flex gap-4 *:w-[min(20rem,85vw)] *:shrink-0 *:snap-start">{React.Children.map(children, (child) => child && <li>{child}</li>)}</ul>
       </div>
       {!(edge.start && edge.end) && (

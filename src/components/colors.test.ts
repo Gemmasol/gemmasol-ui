@@ -8,8 +8,8 @@ const token = (name: string) => new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, "i").
 
 describe("Carbon colours as values", () => {
   it("equal the tokens they stand for", () => {
-    expect(carbonColors.interactive).toBe(token("cds-interactive"))
-    expect(carbonColors.gray100).toBe(token("cds-color-gray-100"))
-    expect(carbonColors.white).toBe(token("cds-color-white") ?? "#ffffff")
+    expect(carbonColors.interactive).toBe(token("gds-interactive"))
+    expect(carbonColors.gray100).toBe(token("gds-color-gray-100"))
+    expect(carbonColors.white).toBe(token("gds-color-white") ?? "#ffffff")
   })
 })

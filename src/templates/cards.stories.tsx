@@ -31,7 +31,7 @@ export const Media: Story = {
     <CardGrid>
       <MediaCard media={<Placeholder />} title="Como preparar uma mudança de escritório" description="Uma lista simples para não parar o trabalho." href="#artigo-1"><Tag type="blue">Guia</Tag>12 dez. 2026</MediaCard>
       <MediaCard media={<Placeholder hue="teal" />} title="Requalificação da marginal" description="Projeto e acompanhamento da obra." href="#projeto-1"><Tag type="teal">Projeto</Tag></MediaCard>
-      <MediaCard media={<Placeholder hue="purple" />} title="Cadeira de escritório" description="Apoio lombar regulável." href="#produto-1"><span className="text-base font-semibold text-[var(--cds-text-primary)]">{formatCve(18500)}</span></MediaCard>
+      <MediaCard media={<Placeholder hue="purple" />} title="Cadeira de escritório" description="Apoio lombar regulável." href="#produto-1"><span className="text-base font-semibold text-[var(--gds-text-primary)]">{formatCve(18500)}</span></MediaCard>
     </CardGrid>
   ),
 };

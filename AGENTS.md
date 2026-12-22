@@ -25,7 +25,7 @@ The components came from the Medular monorepo (`@medular/ui/carbon`, sibling fol
 
 - One file per component or family in `src/components`; website blocks in `src/templates`. Relative imports end in `.js` (the build is `tsc` with NodeNext). `"use client"` only when the file needs the browser.
 - Reuse before adding: a template is built from components (`Tile`, `Button`, `StatTile`), not from new markup with the same look.
-- Flat and square: no radius except avatars, radios, toggles and colour dots; shadows only on floating layers. Role tokens (`--cds-text-secondary`) before palette colours.
+- Flat and square: no radius except avatars, radios, toggles and colour dots; shadows only on floating layers. Role tokens (`--gds-text-secondary`) before palette colours.
 - A new component: its file, its stories (kinds and states), a test when it has behaviour (keyboard, submitted values), its row in Which component, a line in the changelog.
 - Version: the owner keeps the work inside 0.1.0 for now ("continuar en la 0.1.0"); new lines go into the `[0.1.0]` entry. Do not bump the version without the owner.
 
@@ -41,7 +41,7 @@ The components came from the Medular monorepo (`@medular/ui/carbon`, sibling fol
 
 ## Git and publishing
 
-- Branch `main`. Commit only with the owner's yes; push only with it too. A push to `main` runs `.github/workflows/storybook.yml` (types, tests, Storybook build) and redeploys GitHub Pages.
+- Work on `develop`; `main` gets only what the owner decides to publish (a merge from `develop`). Commit only with the owner's yes; push only with it too. A push to `main` runs `.github/workflows/storybook.yml` (types, tests, Storybook build) and redeploys GitHub Pages.
 - Commits use the global git config (the owner's GitHub account email), so they count as the owner's contributions. Do not set another email in this repository.
 - The repository is public: no secrets, no personal data, nothing internal to the products' clients. The maintainer's contact is in `package.json`, the README and the introduction.
 - Copy about why the system exists stays generic: European countries are mentioned without naming any; no project is named as an inspiration and no one's part in another project is mentioned.

@@ -75,7 +75,7 @@ function HeroSlider({ label, slides, interval = 8000, className }: HeroSliderPro
       data-slot="site-hero-slider"
       aria-roledescription="carrossel"
       aria-label={label}
-      className={cn("relative bg-[var(--cds-color-gray-100)]", className)}
+      className={cn("relative bg-[var(--gds-color-gray-100)]", className)}
       onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true) }}
       onPointerLeave={() => setHovered(false)}
       onFocus={(event) => setFocused(event.target.matches(":focus-visible"))}
@@ -88,7 +88,7 @@ function HeroSlider({ label, slides, interval = 8000, className }: HeroSliderPro
         tabIndex={0}
         onScroll={onScroll}
         onTouchMove={() => setPlaying(false)}
-        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain outline-none [scrollbar-width:none] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--cds-focus-inverse)] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain outline-none [scrollbar-width:none] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--gds-focus-inverse)] [&::-webkit-scrollbar]:hidden"
       >
         {slides.map((slide, position) => (
           <div key={position} role="group" aria-roledescription="diapositivo" aria-label={`${position + 1} de ${count}`} inert={position !== index} className="w-full shrink-0 snap-start snap-always">
@@ -104,11 +104,11 @@ function HeroSlider({ label, slides, interval = 8000, className }: HeroSliderPro
               const active = position === index
               return (
                 <Button key={position} type="button" variant="inverse-ghost" aria-current={active ? "true" : undefined} onClick={() => go(position)} className="h-auto min-w-0 flex-col items-stretch justify-start gap-0 py-5 px-0 text-left whitespace-normal hover:bg-transparent hover:no-underline active:bg-transparent md:pt-2 md:pb-4">
-                  <span aria-hidden="true" className={cn("block h-[3px] overflow-hidden transition-colors", active ? "bg-[var(--cds-text-on-color)]" : "bg-white/40 group-hover/button:bg-white/70")}>
+                  <span aria-hidden="true" className={cn("block h-[3px] overflow-hidden transition-colors", active ? "bg-[var(--gds-text-on-color)]" : "bg-white/40 group-hover/button:bg-white/70")}>
                     {active && interval > 0 && (
                       <span
                         data-slot="site-hero-progress"
-                        className="block h-full origin-left bg-[var(--cds-color-blue-60)]"
+                        className="block h-full origin-left bg-[var(--gds-color-blue-60)]"
                         style={{ animation: `gemmasol-progress ${interval}ms linear both`, animationPlayState: playing && !hovered && !focused ? "running" : "paused" }}
                         onAnimationEnd={() => go(index + 1)}
                       />

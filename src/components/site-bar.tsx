@@ -11,8 +11,8 @@ import { cn } from "cn"
  * fixed over the page and would cover it. On a phone the tabs scroll sideways, starting at the current one.
  */
 
-const focus = "outline-2 -outline-offset-2 outline-transparent focus-visible:outline-[var(--cds-focus)]"
-const item = "flex h-10 shrink-0 items-center gap-2 px-4 whitespace-nowrap text-[var(--cds-text-secondary)] no-underline hover:bg-[var(--cds-layer-hover-02)] hover:text-[var(--cds-text-primary)]"
+const focus = "outline-2 -outline-offset-2 outline-transparent focus-visible:outline-[var(--gds-focus)]"
+const item = "flex h-10 shrink-0 items-center gap-2 px-4 whitespace-nowrap text-[var(--gds-text-secondary)] no-underline hover:bg-[var(--gds-layer-hover-02)] hover:text-[var(--gds-text-primary)]"
 
 type SiteBarSite = {
   label: string
@@ -50,7 +50,7 @@ function SiteBar({ sites, label = "Sites", actions, link: Link = "a", className,
     if (end > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = end - nav.clientWidth
   }, [currentHref])
   return (
-    <div data-slot="carbon-site-bar" className={cn("bg-[var(--cds-layer-02)] text-[length:var(--cds-body-compact-01-font-size)] leading-[var(--cds-body-compact-01-line-height)] print:hidden", className)}>
+    <div data-slot="carbon-site-bar" className={cn("bg-[var(--gds-layer-02)] text-[length:var(--gds-body-compact-01-font-size)] leading-[var(--gds-body-compact-01-line-height)] print:hidden", className)}>
       <div className={cn("flex h-10 items-stretch", containerClassName)}>
         <nav ref={tabs} aria-label={label} className="relative min-w-0 flex-1 overflow-x-auto [scrollbar-width:none]">
           <ul className="flex h-full">
@@ -62,7 +62,7 @@ function SiteBar({ sites, label = "Sites", actions, link: Link = "a", className,
                   {...(site.external ? { target: "_blank", rel: "noreferrer" } : {})}
                   className={cn(
                     item,
-                    "aria-current:bg-[var(--cds-layer-01)] aria-current:text-[var(--cds-text-primary)] aria-current:shadow-[inset_0_3px_0_var(--cds-border-interactive)]",
+                    "aria-current:bg-[var(--gds-layer-01)] aria-current:text-[var(--gds-text-primary)] aria-current:shadow-[inset_0_3px_0_var(--gds-border-interactive)]",
                     focus,
                   )}
                 >

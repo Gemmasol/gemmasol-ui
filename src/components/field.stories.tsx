@@ -7,7 +7,7 @@ const meta = {
   component: TextField,
   subcomponents: { Field, TextInput, TextAreaField, TextArea, NumberInput, MoneyInput } as never,
   args: { id: "nome", label: "Nome completo", placeholder: "Ex.: Inês Lopes", autoComplete: "off" },
-  decorators: [(Story) => <div className="max-w-md bg-[var(--cds-layer-01)] p-4"><Story /></div>],
+  decorators: [(Story) => <div className="max-w-md bg-[var(--gds-layer-01)] p-4"><Story /></div>],
 } satisfies Meta<typeof TextField>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -4,10 +4,10 @@
  * `tokens.css`; `colors.test.ts` keeps these equal to them.
  */
 export const carbonColors = {
-  /** --cds-interactive (blue 60) */
+  /** --gds-interactive (blue 60) */
   interactive: "#0f62fe",
-  /** --cds-color-gray-100: Carbon's darkest grey, for dark marks on white */
+  /** --gds-color-gray-100: Carbon's darkest grey, for dark marks on white */
   gray100: "#161616",
-  /** --cds-color-white */
+  /** --gds-color-white */
   white: "#ffffff",
 } as const

@@ -32,16 +32,16 @@ function paginationStatus(page: number, pageCount: number, total: number, [one, 
 function Pagination({ page, pageCount, total, prevHref, nextHref, link: Link = "a", noun, className }: PaginationProps) {
   const step = (href: string | null | undefined, label: string, icon: React.ReactNode) =>
     href ? (
-      <Button asChild variant="ghost" size="icon-lg" className="border-l border-[var(--cds-border-subtle-01)]">
+      <Button asChild variant="ghost" size="icon-lg" className="border-l border-[var(--gds-border-subtle-01)]">
         <Link href={href} aria-label={label}>{icon}</Link>
       </Button>
     ) : (
-      <Button type="button" variant="ghost" size="icon-lg" disabled aria-label={label} className="border-l border-[var(--cds-border-subtle-01)] disabled:bg-transparent disabled:text-[var(--cds-icon-disabled)]">
+      <Button type="button" variant="ghost" size="icon-lg" disabled aria-label={label} className="border-l border-[var(--gds-border-subtle-01)] disabled:bg-transparent disabled:text-[var(--gds-icon-disabled)]">
         {icon}
       </Button>
     )
   return (
-    <nav aria-label="Paginação" data-slot="carbon-pagination" className={cn("flex h-12 items-center justify-between border-t border-[var(--cds-border-subtle-01)] bg-[var(--cds-layer-01)] text-[length:var(--cds-body-compact-01-font-size)] leading-[var(--cds-body-compact-01-line-height)] text-[var(--cds-text-primary)]", className)}>
+    <nav aria-label="Paginação" data-slot="carbon-pagination" className={cn("flex h-12 items-center justify-between border-t border-[var(--gds-border-subtle-01)] bg-[var(--gds-layer-01)] text-[length:var(--gds-body-compact-01-font-size)] leading-[var(--gds-body-compact-01-line-height)] text-[var(--gds-text-primary)]", className)}>
       <p className="truncate px-4">{paginationStatus(page, pageCount, total, noun)}</p>
       <div className="flex shrink-0 items-stretch">
         {step(prevHref, "Página anterior", <ChevronLeft aria-hidden="true" className="size-5" />)}

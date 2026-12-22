@@ -38,8 +38,8 @@ describe("Carbon button", () => {
     const [plain, primary, outline, destructive] = view.getAllByRole("button")
     expect(plain!.className).toBe(primary!.className)
     expect(plain!.className).toMatch(/\bh-10\b/)
-    expect(outline!.className).toMatch(/border-\[var\(--cds-button-tertiary\)\]/)
-    expect(destructive!.className).toMatch(/bg-\[var\(--cds-button-danger-primary\)\]/)
+    expect(outline!.className).toMatch(/border-\[var\(--gds-button-tertiary\)\]/)
+    expect(destructive!.className).toMatch(/bg-\[var\(--gds-button-danger-primary\)\]/)
   })
 
   it("leaves type to the caller, so a plain button in a form still submits", async () => {

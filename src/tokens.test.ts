@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 const read = (file: string) => readFileSync(fileURLToPath(new URL(file, import.meta.url)), "utf8");
 const tokens = read("./tokens.css");
 const carbon = read("./theme.css");
-const token = (name: string) => tokens.match(new RegExp(`--cds-${name}: ([^;]+);`))?.[1];
+const token = (name: string) => tokens.match(new RegExp(`--gds-${name}: ([^;]+);`))?.[1];
 
 describe("Carbon tokens", () => {
   it("are Carbon v11's grey 10 theme values", () => {
@@ -45,9 +45,9 @@ describe("Carbon tokens", () => {
   it("make the app square, in DM Sans, with Carbon blue as the brand and flat surfaces", () => {
     expect(carbon).toMatch(/--radius: 0rem;/);
     expect(carbon).toMatch(/--font-sans: "DM Sans Variable"/);
-    expect(carbon).toMatch(/--color-brand-600: var\(--cds-color-blue-60\);/);
-    expect(carbon).toMatch(/--color-ink: var\(--cds-text-primary\);/);
+    expect(carbon).toMatch(/--color-brand-600: var\(--gds-color-blue-60\);/);
+    expect(carbon).toMatch(/--color-ink: var\(--gds-text-primary\);/);
     expect(carbon).toMatch(/--shadow-sm: none;/);
-    expect(carbon).toMatch(/--color-red-600: var\(--cds-color-red-60\);/);
+    expect(carbon).toMatch(/--color-red-600: var\(--gds-color-red-60\);/);
   });
 });

@@ -8,10 +8,10 @@ function Container({ className, ...props }: React.ComponentProps<"div">) {
 
 /** `page` and `layer` alternate down a page; `blue` and `dark` are for one or two sections that must stand out. */
 const tones = {
-  page: "bg-[var(--cds-background)] text-[var(--cds-text-primary)]",
-  layer: "bg-[var(--cds-layer-01)] text-[var(--cds-text-primary)]",
-  blue: "bg-[var(--cds-color-blue-100)] text-[var(--cds-text-on-color)]",
-  dark: "bg-[var(--cds-color-gray-100)] text-[var(--cds-text-on-color)]",
+  page: "bg-[var(--gds-background)] text-[var(--gds-text-primary)]",
+  layer: "bg-[var(--gds-layer-01)] text-[var(--gds-text-primary)]",
+  blue: "bg-[var(--gds-color-blue-100)] text-[var(--gds-text-on-color)]",
+  dark: "bg-[var(--gds-color-gray-100)] text-[var(--gds-text-on-color)]",
 } as const
 
 type SectionTone = keyof typeof tones
@@ -43,7 +43,7 @@ function SectionHeading({ title, description, actions, align = "start", inverse 
     <div className={cn("flex flex-wrap justify-between gap-x-8 gap-y-6", centred ? "flex-col items-center text-center" : "items-end", className)} {...props}>
       <div className="max-w-2xl">
         <Heading id={headingId} className={cn("font-semibold text-balance", headingSizes[size].title)}>{title}</Heading>
-        {description && <p className={cn("text-pretty", headingSizes[size].description, inverse ? "text-[var(--cds-color-gray-20)]" : "text-[var(--cds-text-secondary)]")}>{description}</p>}
+        {description && <p className={cn("text-pretty", headingSizes[size].description, inverse ? "text-[var(--gds-color-gray-20)]" : "text-[var(--gds-text-secondary)]")}>{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
     </div>

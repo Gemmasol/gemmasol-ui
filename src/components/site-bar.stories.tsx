@@ -52,7 +52,7 @@ export const SitesOnly: Story = { args: { actions: undefined } };
 export const WithMegaNavigation: Story = {
   parameters: { docs: { story: { inline: false, height: "420px" } } },
   render: (args) => (
-    <div className="min-h-[900px] bg-[var(--cds-background)]">
+    <div className="min-h-[900px] bg-[var(--gds-background)]">
       <SiteBar {...args} />
       <MegaNavigation
         variant="light"

@@ -44,8 +44,8 @@ type MultiSelectProps = {
 
 // The Carbon field (as `controlClassName`) on a box that holds the selection tag and the field's button.
 const fieldClassName =
-  "relative flex h-10 w-full min-w-0 items-center border-b border-[var(--cds-border-strong-01)] bg-[var(--cds-field-02)] text-[length:var(--cds-body-compact-01-font-size)] leading-[var(--cds-body-compact-01-line-height)] text-[var(--cds-text-primary)] outline-2 outline-offset-[-2px] outline-transparent transition-[background-color,outline-color] duration-[var(--cds-duration-fast-01)] hover:bg-[var(--cds-field-hover-02)] has-[[role=combobox]:focus-visible]:outline-[var(--cds-focus)] has-[[role=combobox][aria-invalid=true]]:outline-[var(--cds-support-error)] has-[[role=combobox]:disabled]:border-transparent has-[[role=combobox]:disabled]:hover:bg-[var(--cds-field-02)]"
-const checkboxClassName = "flex size-4 shrink-0 items-center justify-center border border-[var(--cds-icon-primary)] text-[var(--cds-icon-inverse)]"
+  "relative flex h-10 w-full min-w-0 items-center border-b border-[var(--gds-border-strong-01)] bg-[var(--gds-field-02)] text-[length:var(--gds-body-compact-01-font-size)] leading-[var(--gds-body-compact-01-line-height)] text-[var(--gds-text-primary)] outline-2 outline-offset-[-2px] outline-transparent transition-[background-color,outline-color] duration-[var(--gds-duration-fast-01)] hover:bg-[var(--gds-field-hover-02)] has-[[role=combobox]:focus-visible]:outline-[var(--gds-focus)] has-[[role=combobox][aria-invalid=true]]:outline-[var(--gds-support-error)] has-[[role=combobox]:disabled]:border-transparent has-[[role=combobox]:disabled]:hover:bg-[var(--gds-field-02)]"
+const checkboxClassName = "flex size-4 shrink-0 items-center justify-center border border-[var(--gds-icon-primary)] text-[var(--gds-icon-inverse)]"
 
 function MultiSelect({ id, name, options, value, defaultValue = [], onValueChange, max, placeholder = "Escolha uma ou mais opções", disabled, required, className, ...aria }: MultiSelectProps) {
   const [inner, setInner] = React.useState(defaultValue)
@@ -110,7 +110,7 @@ function MultiSelect({ id, name, options, value, defaultValue = [], onValueChang
         <div ref={anchor} data-slot="carbon-multi-select" className={cn(fieldClassName, className)}>
           {chosen.length > 0 && (
             // Carbon's selection tag: the count, and × to clear every choice.
-            <span className={cn("ml-4 inline-flex h-6 shrink-0 items-center pl-2 text-[length:var(--cds-label-01-font-size)] leading-[var(--cds-label-01-line-height)] tracking-[var(--cds-label-01-letter-spacing)] tabular-nums", disabled ? "bg-[var(--cds-layer-01)] text-[var(--cds-text-disabled)] shadow-[inset_0_0_0_1px_var(--cds-border-disabled)]" : "bg-[var(--cds-background-inverse)] text-[var(--cds-text-inverse)]")}>
+            <span className={cn("ml-4 inline-flex h-6 shrink-0 items-center pl-2 text-[length:var(--gds-label-01-font-size)] leading-[var(--gds-label-01-line-height)] tracking-[var(--gds-label-01-letter-spacing)] tabular-nums", disabled ? "bg-[var(--gds-layer-01)] text-[var(--gds-text-disabled)] shadow-[inset_0_0_0_1px_var(--gds-border-disabled)]" : "bg-[var(--gds-background-inverse)] text-[var(--gds-text-inverse)]")}>
               {chosen.length}
               <button
                 type="button"
@@ -123,7 +123,7 @@ function MultiSelect({ id, name, options, value, defaultValue = [], onValueChang
                   onValueChange?.([])
                   field.current?.focus()
                 }}
-                className="flex size-6 items-center justify-center outline-none hover:bg-[var(--cds-background-inverse-hover)] focus-visible:shadow-[inset_0_0_0_2px_var(--cds-focus-inverse)] disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                className="flex size-6 items-center justify-center outline-none hover:bg-[var(--gds-background-inverse-hover)] focus-visible:shadow-[inset_0_0_0_2px_var(--gds-focus-inverse)] disabled:cursor-not-allowed disabled:hover:bg-transparent"
               >
                 <X aria-hidden="true" className="size-4" />
               </button>
@@ -144,11 +144,11 @@ function MultiSelect({ id, name, options, value, defaultValue = [], onValueChang
             onBlur={() => show(false)}
             onKeyDown={onKeyDown}
             {...aria}
-            className={cn("h-full min-w-0 flex-1 truncate bg-transparent pr-10 text-left outline-none disabled:cursor-not-allowed disabled:text-[var(--cds-text-disabled)]", chosen.length ? "pl-2" : "pl-4 text-[var(--cds-text-helper)]")}
+            className={cn("h-full min-w-0 flex-1 truncate bg-transparent pr-10 text-left outline-none disabled:cursor-not-allowed disabled:text-[var(--gds-text-disabled)]", chosen.length ? "pl-2" : "pl-4 text-[var(--gds-text-helper)]")}
           >
             {chosen.length ? chosen.map((option) => option.label).join(", ") : placeholder}
           </button>
-          <ChevronDown aria-hidden="true" className={cn("pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-[var(--cds-icon-primary)] transition-transform", open && "rotate-180", disabled && "text-[var(--cds-icon-disabled)]")} />
+          <ChevronDown aria-hidden="true" className={cn("pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-[var(--gds-icon-primary)] transition-transform", open && "rotate-180", disabled && "text-[var(--gds-icon-disabled)]")} />
         </div>
       </PopoverPrimitive.Anchor>
       <PopoverPrimitive.Portal>
@@ -162,10 +162,10 @@ function MultiSelect({ id, name, options, value, defaultValue = [], onValueChang
             if (anchor.current?.contains(event.target as Node)) event.preventDefault()
           }}
           role="presentation"
-          className="z-50 max-h-72 w-[var(--radix-popover-trigger-width)] overflow-y-auto bg-[var(--cds-layer-01)] shadow-[0_2px_6px_var(--cds-shadow)] outline-none"
+          className="z-50 max-h-72 w-[var(--radix-popover-trigger-width)] overflow-y-auto bg-[var(--gds-layer-01)] shadow-[0_2px_6px_var(--gds-shadow)] outline-none"
         >
           {max !== undefined && (
-            <p aria-live="polite" className="border-b border-[var(--cds-border-subtle-01)] px-4 py-2 text-[length:var(--cds-helper-text-01-font-size)] text-[var(--cds-text-helper)]">
+            <p aria-live="polite" className="border-b border-[var(--gds-border-subtle-01)] px-4 py-2 text-[length:var(--gds-helper-text-01-font-size)] text-[var(--gds-text-helper)]">
               {full ? `Escolheu ${max} de ${max}. Desmarque um para escolher outro.` : `Escolha até ${max}.`}
             </p>
           )}
@@ -189,17 +189,17 @@ function MultiSelect({ id, name, options, value, defaultValue = [], onValueChang
                   }}
                   onMouseMove={() => setActive(index)}
                   className={cn(
-                    "flex min-h-10 cursor-default items-center gap-3 border-b border-[var(--cds-border-subtle-01)] px-4 py-2 text-[length:var(--cds-body-compact-01-font-size)] text-[var(--cds-text-secondary)] last:border-b-0 data-[active=true]:bg-[var(--cds-layer-hover-01)] data-[active=true]:text-[var(--cds-text-primary)]",
-                    checked && "text-[var(--cds-text-primary)]",
-                    off && "cursor-not-allowed text-[var(--cds-text-disabled)] data-[active=true]:text-[var(--cds-text-disabled)]",
+                    "flex min-h-10 cursor-default items-center gap-3 border-b border-[var(--gds-border-subtle-01)] px-4 py-2 text-[length:var(--gds-body-compact-01-font-size)] text-[var(--gds-text-secondary)] last:border-b-0 data-[active=true]:bg-[var(--gds-layer-hover-01)] data-[active=true]:text-[var(--gds-text-primary)]",
+                    checked && "text-[var(--gds-text-primary)]",
+                    off && "cursor-not-allowed text-[var(--gds-text-disabled)] data-[active=true]:text-[var(--gds-text-disabled)]",
                   )}
                 >
-                  <span aria-hidden="true" className={cn(checkboxClassName, checked && "bg-[var(--cds-icon-primary)]", off && "border-[var(--cds-icon-disabled)]")}>
+                  <span aria-hidden="true" className={cn(checkboxClassName, checked && "bg-[var(--gds-icon-primary)]", off && "border-[var(--gds-icon-disabled)]")}>
                     {checked && <Check className="size-3" strokeWidth={3} />}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block">{option.label}</span>
-                    {option.detail && <span className={cn("block text-xs", !blocked(option) && "text-[var(--cds-text-secondary)]")}>{option.detail}</span>}
+                    {option.detail && <span className={cn("block text-xs", !blocked(option) && "text-[var(--gds-text-secondary)]")}>{option.detail}</span>}
                   </span>
                 </li>
               )

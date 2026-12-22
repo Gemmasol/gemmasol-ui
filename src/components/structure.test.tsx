@@ -59,7 +59,7 @@ describe("Carbon line tabs", () => {
     await user.keyboard("{ArrowRight}")
     const evolucao = view.getByRole("tab", { name: "Evolução" })
     expect(evolucao.getAttribute("aria-selected")).toBe("true")
-    expect(evolucao.className).toMatch(/data-\[state=active\]:border-\[var\(--cds-interactive\)\]/)
+    expect(evolucao.className).toMatch(/data-\[state=active\]:border-\[var\(--gds-interactive\)\]/)
     expect(view.getByRole("tabpanel").textContent).toBe("Sinais vitais")
   })
 })

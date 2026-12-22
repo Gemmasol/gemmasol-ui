@@ -7,11 +7,11 @@
  * so Server Components can pass them as props.
  */
 const chartColours = {
-  entries: "var(--cds-color-purple-70)",
-  exits: "var(--cds-color-cyan-50)",
-  balance: "var(--cds-color-magenta-70)",
-  previousEntries: "var(--cds-color-purple-40)",
-  previousExits: "var(--cds-color-cyan-70)",
+  entries: "var(--gds-color-purple-70)",
+  exits: "var(--gds-color-cyan-50)",
+  balance: "var(--gds-color-magenta-70)",
+  previousEntries: "var(--gds-color-purple-40)",
+  previousExits: "var(--gds-color-cyan-70)",
 } as const
 
 export { chartColours }

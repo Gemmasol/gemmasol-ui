@@ -24,7 +24,7 @@ type CardProps = {
   className?: string
 }
 
-const linked = "relative transition-colors duration-[var(--cds-duration-fast-02)] has-[[data-card-link]:focus-visible]:outline-2 has-[[data-card-link]:focus-visible]:outline-offset-[-2px] has-[[data-card-link]:focus-visible]:outline-[var(--cds-focus)]"
+const linked = "relative transition-colors duration-[var(--gds-duration-fast-02)] has-[[data-card-link]:focus-visible]:outline-2 has-[[data-card-link]:focus-visible]:outline-offset-[-2px] has-[[data-card-link]:focus-visible]:outline-[var(--gds-focus)]"
 
 /** One stop with the keyboard, and a name that says where it goes. */
 function cardTitle({ title, href, link: Link = "a" }: Pick<CardProps, "title" | "href" | "link">) {
@@ -57,11 +57,11 @@ function FeatureCard({ icon, title, description, href, link, className, as = "h3
       as={as}
       aria-labelledby={undefined}
       data-slot="site-feature-card"
-      className={cn("flex flex-col p-6", href && linked, href && "hover:bg-[var(--cds-layer-hover-01)]", className)}
-      title={<>{icon && <span aria-hidden="true" className="mb-6 block text-[var(--cds-interactive)] [&_svg]:size-8 [&_svg]:stroke-[1.5]">{icon}</span>}{cardTitle({ title, href, link })}</>}
+      className={cn("flex flex-col p-6", href && linked, href && "hover:bg-[var(--gds-layer-hover-01)]", className)}
+      title={<>{icon && <span aria-hidden="true" className="mb-6 block text-[var(--gds-interactive)] [&_svg]:size-8 [&_svg]:stroke-[1.5]">{icon}</span>}{cardTitle({ title, href, link })}</>}
       description={description}
     >
-      {href && <ArrowRight aria-hidden="true" className="mt-auto size-5 self-end text-[var(--cds-link-primary)]" />}
+      {href && <ArrowRight aria-hidden="true" className="mt-auto size-5 self-end text-[var(--gds-link-primary)]" />}
     </Tile>
   )
 }
@@ -82,10 +82,10 @@ type MediaCardProps = CardProps & {
 function MediaCard({ media, title, description, children, aspect = "video", orientation = "vertical", href, link, as = "h3", className }: MediaCardProps) {
   const horizontal = orientation === "horizontal"
   return (
-    <article data-slot="site-media-card" className={cn("group flex flex-col bg-[var(--cds-layer-01)]", href && linked, horizontal && "sm:flex-row", className)}>
-      <div className={cn("flex items-center justify-center overflow-hidden bg-[var(--cds-layer-accent-01)] [&>img]:size-full [&>img]:object-cover [&>svg]:size-full", aspects[aspect], horizontal && "sm:w-1/2 sm:shrink-0")}>{media}</div>
-      <Tile as={as} aria-labelledby={undefined} title={cardTitle({ title, href, link })} description={description} className={cn("flex flex-1 flex-col transition-colors", horizontal && "justify-center p-6 sm:p-8 [&_:is(h2,h3)]:text-2xl [&_:is(h2,h3)]:leading-8", href && "group-hover:bg-[var(--cds-layer-hover-01)]")}>
-        {children && <div className={cn("flex flex-wrap items-center gap-2 text-xs text-[var(--cds-text-secondary)]", !horizontal && "mt-auto")}>{children}</div>}
+    <article data-slot="site-media-card" className={cn("group flex flex-col bg-[var(--gds-layer-01)]", href && linked, horizontal && "sm:flex-row", className)}>
+      <div className={cn("flex items-center justify-center overflow-hidden bg-[var(--gds-layer-accent-01)] [&>img]:size-full [&>img]:object-cover [&>svg]:size-full", aspects[aspect], horizontal && "sm:w-1/2 sm:shrink-0")}>{media}</div>
+      <Tile as={as} aria-labelledby={undefined} title={cardTitle({ title, href, link })} description={description} className={cn("flex flex-1 flex-col transition-colors", horizontal && "justify-center p-6 sm:p-8 [&_:is(h2,h3)]:text-2xl [&_:is(h2,h3)]:leading-8", href && "group-hover:bg-[var(--gds-layer-hover-01)]")}>
+        {children && <div className={cn("flex flex-wrap items-center gap-2 text-xs text-[var(--gds-text-secondary)]", !horizontal && "mt-auto")}>{children}</div>}
       </Tile>
     </article>
   )
@@ -97,7 +97,7 @@ type PersonCardProps = Omit<MediaCardProps, "media" | "title" | "description" | 
 
 /** Someone on the team: a `MediaCard` with their photo, or their initials. */
 function PersonCard({ name, role, photo, aspect = "square", ...props }: PersonCardProps) {
-  return <MediaCard {...props} title={name} description={role} aspect={aspect} media={photo ?? <span aria-hidden="true" className="text-4xl font-semibold text-[var(--cds-text-secondary)]">{initialsOf(name)}</span>} />
+  return <MediaCard {...props} title={name} description={role} aspect={aspect} media={photo ?? <span aria-hidden="true" className="text-4xl font-semibold text-[var(--gds-text-secondary)]">{initialsOf(name)}</span>} />
 }
 
 type TestimonialCardProps = { children: React.ReactNode; name: string; /** Role and organisation. */ role?: React.ReactNode; className?: string }
@@ -105,10 +105,10 @@ type TestimonialCardProps = { children: React.ReactNode; name: string; /** Role 
 /** The words of a client. Only real ones, with a name and their permission. */
 function TestimonialCard({ children, name, role, className }: TestimonialCardProps) {
   return (
-    <Tile data-slot="site-testimonial-card" className={cn("border-l-[3px] border-[var(--cds-interactive)] p-6", className)}>
+    <Tile data-slot="site-testimonial-card" className={cn("border-l-[3px] border-[var(--gds-interactive)] p-6", className)}>
       <figure className="flex h-full flex-col justify-between gap-8">
         <blockquote className="text-lg leading-7 text-pretty">{children}</blockquote>
-        <figcaption className="text-sm"><span className="block font-semibold">{name}</span>{role && <span className="block text-[var(--cds-text-secondary)]">{role}</span>}</figcaption>
+        <figcaption className="text-sm"><span className="block font-semibold">{name}</span>{role && <span className="block text-[var(--gds-text-secondary)]">{role}</span>}</figcaption>
       </figure>
     </Tile>
   )
@@ -138,11 +138,11 @@ function PricingCard({ name, description, price, period, features, action, highl
       title={name}
       description={description}
       actions={highlighted && <Tag type="blue">{highlightText}</Tag>}
-      className={cn("flex flex-col border-t-[3px] p-6", highlighted ? "border-[var(--cds-interactive)]" : "border-[var(--cds-border-subtle-01)]", className)}
+      className={cn("flex flex-col border-t-[3px] p-6", highlighted ? "border-[var(--gds-interactive)]" : "border-[var(--gds-border-subtle-01)]", className)}
     >
       <p className="mt-3 text-3xl font-semibold tracking-[-0.03em] tabular-nums">{price}</p>
-      {period && <p className="mt-1 text-sm text-[var(--cds-text-secondary)]">{period}</p>}
-      <CheckList items={features} className="mt-6 border-t border-[var(--cds-border-subtle-01)] pt-6" />
+      {period && <p className="mt-1 text-sm text-[var(--gds-text-secondary)]">{period}</p>}
+      <CheckList items={features} className="mt-6 border-t border-[var(--gds-border-subtle-01)] pt-6" />
       {action && <div className="mt-auto pt-8 *:w-full">{action}</div>}
     </Tile>
   )

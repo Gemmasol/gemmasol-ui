@@ -37,7 +37,7 @@ function DropdownMenuContent({ className, size = "md", align = "end", sideOffset
           sideOffset={sideOffset}
           collisionPadding={collisionPadding}
           className={cn(
-            "z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-40 max-w-80 overflow-y-auto bg-[var(--cds-layer-01)] py-1 shadow-[0_2px_6px_var(--cds-shadow)] outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:animate-none",
+            "z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-40 max-w-80 overflow-y-auto bg-[var(--gds-layer-01)] py-1 shadow-[0_2px_6px_var(--gds-shadow)] outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:animate-none",
             className,
           )}
           {...props}
@@ -77,9 +77,9 @@ function DropdownMenuItem({ icon, description, trailing, danger, href, link, cla
         size={size}
         data-slot="carbon-menu-item"
         className={cn(
-          "cursor-default outline-2 -outline-offset-2 outline-transparent select-none focus-visible:outline-[var(--cds-focus)]",
-          "data-[highlighted]:bg-[var(--cds-layer-hover-01)]",
-          "data-danger:data-[highlighted]:bg-[var(--cds-button-danger-primary)] data-danger:data-[highlighted]:text-[var(--cds-text-on-color)] data-danger:data-[highlighted]:**:text-[var(--cds-text-on-color)]",
+          "cursor-default outline-2 -outline-offset-2 outline-transparent select-none focus-visible:outline-[var(--gds-focus)]",
+          "data-[highlighted]:bg-[var(--gds-layer-hover-01)]",
+          "data-danger:data-[highlighted]:bg-[var(--gds-button-danger-primary)] data-danger:data-[highlighted]:text-[var(--gds-text-on-color)] data-danger:data-[highlighted]:**:text-[var(--gds-text-on-color)]",
           className,
         )}
       />
@@ -88,7 +88,7 @@ function DropdownMenuItem({ icon, description, trailing, danger, href, link, cla
 }
 
 function DropdownMenuSeparator({ className, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Separator>) {
-  return <DropdownMenuPrimitive.Separator data-slot="carbon-menu-separator" className={cn("my-1 h-px bg-[var(--cds-border-subtle-01)]", className)} {...props} />
+  return <DropdownMenuPrimitive.Separator data-slot="carbon-menu-separator" className={cn("my-1 h-px bg-[var(--gds-border-subtle-01)]", className)} {...props} />
 }
 
 /** A small heading over a group of items. */
@@ -96,7 +96,7 @@ function DropdownMenuLabel({ className, ...props }: React.ComponentProps<typeof 
   return (
     <DropdownMenuPrimitive.Label
       data-slot="carbon-menu-label"
-      className={cn("px-4 pt-2 pb-1 text-[length:var(--cds-label-01-font-size)] text-[var(--cds-text-secondary)]", className)}
+      className={cn("px-4 pt-2 pb-1 text-[length:var(--gds-label-01-font-size)] text-[var(--gds-text-secondary)]", className)}
       {...props}
     />
   )
@@ -139,7 +139,7 @@ function OverflowMenu({ items, label = "Ações", size = "md", align = "end", li
           label={label}
           size={size}
           variant={variant}
-          className={cn("data-[state=open]:bg-[var(--cds-layer-01)] data-[state=open]:shadow-[0_2px_6px_var(--cds-shadow)]", className)}
+          className={cn("data-[state=open]:bg-[var(--gds-layer-01)] data-[state=open]:shadow-[0_2px_6px_var(--gds-shadow)]", className)}
         >
           <EllipsisVertical aria-hidden="true" />
         </IconButton>

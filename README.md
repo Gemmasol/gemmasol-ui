@@ -72,7 +72,7 @@ The guides are in Storybook, and in `src/guides`:
 4. A row in [Which component](src/guides/components.mdx): the need, the component and its module. A test fails otherwise.
 5. A line in [CHANGELOG.md](CHANGELOG.md), under _Unreleased_, in the same commit.
 
-Use the role tokens (`--cds-*`), never a literal colour.
+Use the role tokens (`--gds-*`), never a literal colour.
 
 ## Tokens
 

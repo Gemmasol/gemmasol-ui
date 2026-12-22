@@ -10,29 +10,29 @@ import { cn } from "cn"
  * `Badge` keeps the tones the screens already use (neutral, brand, warning, danger).
  */
 const tagVariants = cva(
-  "inline-flex max-w-full items-center gap-1 px-2 font-sans text-[length:var(--cds-label-01-font-size)] leading-[var(--cds-label-01-line-height)] tracking-[var(--cds-label-01-letter-spacing)] whitespace-nowrap [&_svg]:size-3 [&_svg]:shrink-0",
+  "inline-flex max-w-full items-center gap-1 px-2 font-sans text-[length:var(--gds-label-01-font-size)] leading-[var(--gds-label-01-line-height)] tracking-[var(--gds-label-01-letter-spacing)] whitespace-nowrap [&_svg]:size-3 [&_svg]:shrink-0",
   {
     variants: {
       type: {
-        gray: "bg-[var(--cds-tag-background-gray)] text-[var(--cds-tag-color-gray)]",
-        "cool-gray": "bg-[var(--cds-tag-background-cool-gray)] text-[var(--cds-tag-color-cool-gray)]",
-        "warm-gray": "bg-[var(--cds-tag-background-warm-gray)] text-[var(--cds-tag-color-warm-gray)]",
-        red: "bg-[var(--cds-tag-background-red)] text-[var(--cds-tag-color-red)]",
-        magenta: "bg-[var(--cds-tag-background-magenta)] text-[var(--cds-tag-color-magenta)]",
-        purple: "bg-[var(--cds-tag-background-purple)] text-[var(--cds-tag-color-purple)]",
-        blue: "bg-[var(--cds-tag-background-blue)] text-[var(--cds-tag-color-blue)]",
-        cyan: "bg-[var(--cds-tag-background-cyan)] text-[var(--cds-tag-color-cyan)]",
-        teal: "bg-[var(--cds-tag-background-teal)] text-[var(--cds-tag-color-teal)]",
-        green: "bg-[var(--cds-tag-background-green)] text-[var(--cds-tag-color-green)]",
+        gray: "bg-[var(--gds-tag-background-gray)] text-[var(--gds-tag-color-gray)]",
+        "cool-gray": "bg-[var(--gds-tag-background-cool-gray)] text-[var(--gds-tag-color-cool-gray)]",
+        "warm-gray": "bg-[var(--gds-tag-background-warm-gray)] text-[var(--gds-tag-color-warm-gray)]",
+        red: "bg-[var(--gds-tag-background-red)] text-[var(--gds-tag-color-red)]",
+        magenta: "bg-[var(--gds-tag-background-magenta)] text-[var(--gds-tag-color-magenta)]",
+        purple: "bg-[var(--gds-tag-background-purple)] text-[var(--gds-tag-color-purple)]",
+        blue: "bg-[var(--gds-tag-background-blue)] text-[var(--gds-tag-color-blue)]",
+        cyan: "bg-[var(--gds-tag-background-cyan)] text-[var(--gds-tag-color-cyan)]",
+        teal: "bg-[var(--gds-tag-background-teal)] text-[var(--gds-tag-color-teal)]",
+        green: "bg-[var(--gds-tag-background-green)] text-[var(--gds-tag-color-green)]",
         // Carbon has no yellow tag; warnings use its yellow palette with dark text (AA).
-        yellow: "bg-[var(--cds-color-yellow-20)] text-[var(--cds-color-yellow-80)]",
-        outline: "bg-[var(--cds-layer-01)] text-[var(--cds-text-primary)] shadow-[inset_0_0_0_1px_var(--cds-border-strong-01)]",
+        yellow: "bg-[var(--gds-color-yellow-20)] text-[var(--gds-color-yellow-80)]",
+        outline: "bg-[var(--gds-layer-01)] text-[var(--gds-text-primary)] shadow-[inset_0_0_0_1px_var(--gds-border-strong-01)]",
         // Manchester priorities, filled.
-        vermelho: "bg-[var(--cds-color-red-60)] font-semibold text-[var(--cds-text-on-color)]",
-        laranja: "bg-[var(--cds-color-orange-40)] font-semibold text-[var(--cds-text-primary)]",
-        amarelo: "bg-[var(--cds-color-yellow-30)] font-semibold text-[var(--cds-text-primary)]",
-        verde: "bg-[var(--cds-color-green-60)] font-semibold text-[var(--cds-text-on-color)]",
-        azul: "bg-[var(--cds-color-blue-60)] font-semibold text-[var(--cds-text-on-color)]",
+        vermelho: "bg-[var(--gds-color-red-60)] font-semibold text-[var(--gds-text-on-color)]",
+        laranja: "bg-[var(--gds-color-orange-40)] font-semibold text-[var(--gds-text-primary)]",
+        amarelo: "bg-[var(--gds-color-yellow-30)] font-semibold text-[var(--gds-text-primary)]",
+        verde: "bg-[var(--gds-color-green-60)] font-semibold text-[var(--gds-text-on-color)]",
+        azul: "bg-[var(--gds-color-blue-60)] font-semibold text-[var(--gds-text-on-color)]",
       },
       size: { sm: "h-[1.125rem]", md: "h-6" },
     },

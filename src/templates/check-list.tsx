@@ -20,8 +20,8 @@ function CheckList({ items, inverse = false, className, ...props }: CheckListPro
         const { text, included } = isEntry(item) ? item : { text: item, included: true }
         const Icon = included ? Check : Minus
         return (
-          <li key={index} className={cn("flex items-start gap-2", !included && "text-[var(--cds-text-helper)]")}>
-            <Icon aria-hidden="true" className={cn("mt-0.5 size-4 shrink-0", included && (inverse ? "text-[var(--cds-color-blue-40)]" : "text-[var(--cds-interactive)]"))} />
+          <li key={index} className={cn("flex items-start gap-2", !included && "text-[var(--gds-text-helper)]")}>
+            <Icon aria-hidden="true" className={cn("mt-0.5 size-4 shrink-0", included && (inverse ? "text-[var(--gds-color-blue-40)]" : "text-[var(--gds-interactive)]"))} />
             <span>{!included && <span className="sr-only">Não incluído: </span>}{text}</span>
           </li>
         )

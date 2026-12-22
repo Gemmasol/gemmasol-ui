@@ -27,8 +27,8 @@ const formatters: Record<ChartUnit, (value: number) => string> = {
 
 type ChartSeries = { key: string; name: string; colour: string; values: number[] }
 
-const grid = "var(--cds-border-subtle-01)"
-const axisText = "var(--cds-text-secondary)"
+const grid = "var(--gds-border-subtle-01)"
+const axisText = "var(--gds-text-secondary)"
 const compact = new Intl.NumberFormat("pt-PT", { notation: "compact", maximumFractionDigits: 1 })
 const plain = new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 0 })
 
@@ -91,7 +91,7 @@ function barPath(x: number, y: number, width: number, height: number, direction:
 function Legend({ series }: { series: { name: string; colour: string }[] }) {
   if (series.length < 2) return null
   return (
-    <ul className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-[length:var(--cds-label-01-font-size)] text-[var(--cds-text-secondary)]">
+    <ul className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-[length:var(--gds-label-01-font-size)] text-[var(--gds-text-secondary)]">
       {series.map((s) => (
         <li key={s.name} className="flex items-center gap-2">
           <span aria-hidden="true" className="inline-block size-3 rounded-[2px]" style={{ background: s.colour }} />
@@ -107,7 +107,7 @@ function Tooltip({ x, y, width, children }: { x: number; y: number; width: numbe
   return (
     <div
       role="presentation"
-      className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full bg-[var(--cds-background-inverse)] px-3 py-2 text-[length:var(--cds-label-01-font-size)] whitespace-nowrap text-[var(--cds-text-inverse)] shadow"
+      className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full bg-[var(--gds-background-inverse)] px-3 py-2 text-[length:var(--gds-label-01-font-size)] whitespace-nowrap text-[var(--gds-text-inverse)] shadow"
       style={{ left, top: y - 8 }}
     >
       {children}
@@ -118,16 +118,16 @@ function Tooltip({ x, y, width, children }: { x: number; y: number; width: numbe
 /** The figures of a chart as a table, under a disclosure: the accessible view and the print view. */
 function ChartTable({ caption, columns, rows }: { caption: string; columns: string[]; rows: (string | number)[][] }) {
   return (
-    <details className="mt-3 text-[length:var(--cds-body-compact-01-font-size)]">
-      <summary className="cursor-pointer text-[var(--cds-link-primary)]">Ver valores</summary>
+    <details className="mt-3 text-[length:var(--gds-body-compact-01-font-size)]">
+      <summary className="cursor-pointer text-[var(--gds-link-primary)]">Ver valores</summary>
       <table className="mt-2 w-full border-collapse tabular-nums">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr>{columns.map((c, i) => <th key={c} scope="col" className={cn("border-b border-[var(--cds-border-subtle-01)] py-1 font-semibold", i ? "text-right" : "text-left")}>{c}</th>)}</tr>
+          <tr>{columns.map((c, i) => <th key={c} scope="col" className={cn("border-b border-[var(--gds-border-subtle-01)] py-1 font-semibold", i ? "text-right" : "text-left")}>{c}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((row, r) => (
-            <tr key={r}>{row.map((cell, i) => (i ? <td key={i} className="border-b border-[var(--cds-border-subtle-01)] py-1 text-right">{cell}</td> : <th key={i} scope="row" className="border-b border-[var(--cds-border-subtle-01)] py-1 text-left font-normal">{cell}</th>))}</tr>
+            <tr key={r}>{row.map((cell, i) => (i ? <td key={i} className="border-b border-[var(--gds-border-subtle-01)] py-1 text-right">{cell}</td> : <th key={i} scope="row" className="border-b border-[var(--gds-border-subtle-01)] py-1 text-left font-normal">{cell}</th>))}</tr>
           ))}
         </tbody>
       </table>
@@ -136,7 +136,7 @@ function ChartTable({ caption, columns, rows }: { caption: string; columns: stri
 }
 
 function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="py-8 text-center text-[length:var(--cds-body-compact-01-font-size)] text-[var(--cds-text-secondary)]">{children}</p>
+  return <p className="py-8 text-center text-[length:var(--gds-body-compact-01-font-size)] text-[var(--gds-text-secondary)]">{children}</p>
 }
 
 type StatTileProps = {
@@ -151,18 +151,18 @@ type StatTileProps = {
 /** A figure with its label and, optionally, its change: the indicators of a panel. */
 function StatTile({ label, value, delta, hint, className }: StatTileProps) {
   const Icon = delta?.trend === "up" ? ArrowUpRight : delta?.trend === "down" ? ArrowDownRight : ArrowRight
-  const tone = delta?.good === true ? "text-[var(--cds-color-green-60)]" : delta?.good === false ? "text-[var(--cds-support-error)]" : "text-[var(--cds-text-secondary)]"
+  const tone = delta?.good === true ? "text-[var(--gds-color-green-60)]" : delta?.good === false ? "text-[var(--gds-support-error)]" : "text-[var(--gds-text-secondary)]"
   return (
-    <div data-slot="carbon-stat-tile" className={cn("bg-[var(--cds-layer-01)] p-4", className)}>
-      <p className="text-[length:var(--cds-label-01-font-size)] text-[var(--cds-text-secondary)]">{label}</p>
-      <p className="mt-2 text-[1.75rem] leading-9 font-semibold text-[var(--cds-text-primary)]">{value}</p>
+    <div data-slot="carbon-stat-tile" className={cn("bg-[var(--gds-layer-01)] p-4", className)}>
+      <p className="text-[length:var(--gds-label-01-font-size)] text-[var(--gds-text-secondary)]">{label}</p>
+      <p className="mt-2 text-[1.75rem] leading-9 font-semibold text-[var(--gds-text-primary)]">{value}</p>
       {delta && (
-        <p className={cn("mt-1 flex items-center gap-1 text-[length:var(--cds-label-01-font-size)]", tone)}>
+        <p className={cn("mt-1 flex items-center gap-1 text-[length:var(--gds-label-01-font-size)]", tone)}>
           <Icon aria-hidden="true" className="size-4" />
           {delta.text}
         </p>
       )}
-      {hint && <p className="mt-1 text-[length:var(--cds-label-01-font-size)] text-[var(--cds-text-helper)]">{hint}</p>}
+      {hint && <p className="mt-1 text-[length:var(--gds-label-01-font-size)] text-[var(--gds-text-helper)]">{hint}</p>}
     </div>
   )
 }
@@ -212,7 +212,7 @@ function ColumnChart({ label, categories, series, unit = "cve", height = 220, em
             return (
               <g key={category} onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)} tabIndex={-1}>
                 <rect x={left + band * i} y={8} width={band} height={plotHeight} fill="transparent" />
-                {hover === i && <rect x={left + band * i} y={8} width={band} height={plotHeight} fill="var(--cds-layer-hover-01)" />}
+                {hover === i && <rect x={left + band * i} y={8} width={band} height={plotHeight} fill="var(--gds-layer-hover-01)" />}
                 {series.map((s, j) => {
                   const v = s.values[i] ?? 0
                   const top0 = Math.min(y(v), y(0))
@@ -223,7 +223,7 @@ function ColumnChart({ label, categories, series, unit = "cve", height = 220, em
               </g>
             )
           })}
-          <line x1={left} x2={width - 8} y1={y(0)} y2={y(0)} stroke="var(--cds-border-strong-01)" strokeWidth={1} />
+          <line x1={left} x2={width - 8} y1={y(0)} y2={y(0)} stroke="var(--gds-border-strong-01)" strokeWidth={1} />
         </svg>
         {hover !== null && (
           <Tooltip x={left + band * hover + band / 2} y={8} width={width}>
@@ -287,9 +287,9 @@ function LineChart({ label, categories, series, unit = "cve", height = 180, empt
           ))}
           {categories.map((c, i) => (i % every === 0 ? <text key={c} x={x(i)} y={height - 6} textAnchor="middle" fontSize={11} fill={axisText}>{c}</text> : null))}
           <polyline points={points} fill="none" stroke={series.colour} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
-          {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={8} y2={8 + plotHeight} stroke="var(--cds-border-strong-01)" strokeWidth={1} />}
+          {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={8} y2={8 + plotHeight} stroke="var(--gds-border-strong-01)" strokeWidth={1} />}
           {(hover !== null ? [hover] : [last]).map((i) => (
-            <circle key={i} cx={x(i)} cy={y(values[i]!)} r={4} fill={series.colour} stroke="var(--cds-layer-01)" strokeWidth={2} />
+            <circle key={i} cx={x(i)} cy={y(values[i]!)} r={4} fill={series.colour} stroke="var(--gds-layer-01)" strokeWidth={2} />
           ))}
         </svg>
         {hover !== null && (
@@ -324,12 +324,12 @@ function BarList({ label, rows, colour, unit = "cve", empty = "Sem movimentos ne
       <ul aria-label={label} className="grid gap-3">
         {rows.map((row) => (
           <li key={row.label} className="grid gap-1" title={`${row.label}: ${format(row.value)} (${share(row.value)})`}>
-            <div className="flex items-baseline justify-between gap-3 text-[length:var(--cds-body-compact-01-font-size)]">
-              <span className="min-w-0 truncate text-[var(--cds-text-primary)]">{row.label}</span>
-              <span className="shrink-0 tabular-nums text-[var(--cds-text-secondary)]">{format(row.value)} · {share(row.value)}</span>
+            <div className="flex items-baseline justify-between gap-3 text-[length:var(--gds-body-compact-01-font-size)]">
+              <span className="min-w-0 truncate text-[var(--gds-text-primary)]">{row.label}</span>
+              <span className="shrink-0 tabular-nums text-[var(--gds-text-secondary)]">{format(row.value)} · {share(row.value)}</span>
             </div>
             <svg aria-hidden="true" width="100%" height={12} className="block">
-              <rect x={0} y={2} width="100%" height={8} fill="var(--cds-layer-accent-01)" />
+              <rect x={0} y={2} width="100%" height={8} fill="var(--gds-layer-accent-01)" />
               <rect x={0} y={2} width={`${(row.value / max) * 100}%`} height={8} fill={colour} rx={0} />
             </svg>
           </li>
@@ -355,7 +355,7 @@ type SparklineProps = {
  * the row's own cells, so it has no table or tooltip of its own. Fewer than two values draw nothing.
  * Points keep their column's place; a column without a value is skipped by the line.
  */
-function Sparkline({ label, values, colour = "var(--cds-icon-secondary)", width = 72, height = 20 }: SparklineProps) {
+function Sparkline({ label, values, colour = "var(--gds-icon-secondary)", width = 72, height = 20 }: SparklineProps) {
   const known = values.flatMap((value, index) => (typeof value === "number" && Number.isFinite(value) ? [{ index, value }] : []))
   if (known.length < 2) return null
   const pad = 3

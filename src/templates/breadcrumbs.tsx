@@ -13,7 +13,7 @@ function Breadcrumbs({ items, link: Link = "a", className }: { items: readonly B
         {items.map((item, index) => {
           const last = index === items.length - 1
           return (
-            <li key={`${item.label}-${index}`} className={cn("flex items-center", !last && "after:mx-2 after:text-[var(--cds-text-secondary)] after:content-['/'/'']")}>
+            <li key={`${item.label}-${index}`} className={cn("flex items-center", !last && "after:mx-2 after:text-[var(--gds-text-secondary)] after:content-['/'/'']")}>
               {item.href && !last ? <Button asChild variant="link"><Link href={item.href}>{item.label}</Link></Button> : <span aria-current={last ? "page" : undefined}>{item.label}</span>}
             </li>
           )

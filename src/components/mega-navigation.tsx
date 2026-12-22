@@ -7,10 +7,10 @@ import { cn } from "cn"
 
 import { Button } from "./button.js"
 
-const bodyCompact = "text-[length:var(--cds-body-compact-01-font-size)] leading-[var(--cds-body-compact-01-line-height)]"
-const headingCompact = "text-[length:var(--cds-heading-compact-01-font-size)] leading-[var(--cds-heading-compact-01-line-height)]"
-const focus = "outline-2 outline-offset-[-2px] outline-transparent focus-visible:outline-[var(--cds-focus-inverse)]"
-const panelFocus = "outline-2 outline-offset-[-2px] outline-transparent focus-visible:outline-[var(--cds-focus)]"
+const bodyCompact = "text-[length:var(--gds-body-compact-01-font-size)] leading-[var(--gds-body-compact-01-line-height)]"
+const headingCompact = "text-[length:var(--gds-heading-compact-01-font-size)] leading-[var(--gds-heading-compact-01-line-height)]"
+const focus = "outline-2 outline-offset-[-2px] outline-transparent focus-visible:outline-[var(--gds-focus-inverse)]"
+const panelFocus = "outline-2 outline-offset-[-2px] outline-transparent focus-visible:outline-[var(--gds-focus)]"
 
 type MegaNavigationLink = {
   label: string
@@ -73,18 +73,18 @@ function NavigationLink({ link, current = false, className, onClick, children }:
 
 function MegaPanel({ id, item, onNavigate }: { id: string; item: MegaNavigationItem; onNavigate: () => void }) {
   return (
-    <div id={id} role="region" aria-label={`Menu ${item.label}`} className="absolute top-full right-0 left-0 z-50 border-y border-[var(--cds-border-subtle-01)] bg-[var(--cds-layer-01)] text-[var(--cds-text-primary)]">
+    <div id={id} role="region" aria-label={`Menu ${item.label}`} className="absolute top-full right-0 left-0 z-50 border-y border-[var(--gds-border-subtle-01)] bg-[var(--gds-layer-01)] text-[var(--gds-text-primary)]">
       <div className={cn("mx-auto grid max-w-7xl gap-8 px-6 py-6", item.feature && "lg:grid-cols-[minmax(0,1fr)_18rem]")}>
         <div className={cn("grid gap-6", (item.sections?.length ?? 0) > 1 && "md:grid-cols-2")}>
           {item.sections?.map((section) => (
             <section key={section.title} aria-labelledby={`${id}-${section.title.replace(/\s+/g, "-").toLowerCase()}`}>
-              <h3 id={`${id}-${section.title.replace(/\s+/g, "-").toLowerCase()}`} className="px-4 text-xs font-semibold tracking-[0.08em] text-[var(--cds-text-secondary)] uppercase">{section.title}</h3>
+              <h3 id={`${id}-${section.title.replace(/\s+/g, "-").toLowerCase()}`} className="px-4 text-xs font-semibold tracking-[0.08em] text-[var(--gds-text-secondary)] uppercase">{section.title}</h3>
               <ul className={cn("mt-2 grid", section.columns === 2 && "sm:grid-cols-2")}>
                 {section.links.map((link) => (
                   <li key={`${link.href}-${link.label}`}>
-                    <NavigationLink link={link} onClick={onNavigate} className={cn("block min-h-16 px-4 py-3 hover:bg-[var(--cds-layer-hover-01)]", panelFocus)}>
+                    <NavigationLink link={link} onClick={onNavigate} className={cn("block min-h-16 px-4 py-3 hover:bg-[var(--gds-layer-hover-01)]", panelFocus)}>
                       <span className="flex items-center gap-1 font-semibold">{link.label}{link.external && <ArrowUpRight aria-hidden="true" className="size-3.5" />}</span>
-                      {link.description && <span className="mt-1 block text-sm text-[var(--cds-text-secondary)]">{link.description}</span>}
+                      {link.description && <span className="mt-1 block text-sm text-[var(--gds-text-secondary)]">{link.description}</span>}
                     </NavigationLink>
                   </li>
                 ))}
@@ -93,7 +93,7 @@ function MegaPanel({ id, item, onNavigate }: { id: string; item: MegaNavigationI
           ))}
         </div>
         {item.feature && (
-          <NavigationLink link={item.feature} onClick={onNavigate} className={cn("flex min-h-48 flex-col bg-[var(--cds-interactive)] p-5 text-[var(--cds-text-on-color)] hover:bg-[var(--cds-button-primary-hover)]", focus)}>
+          <NavigationLink link={item.feature} onClick={onNavigate} className={cn("flex min-h-48 flex-col bg-[var(--gds-interactive)] p-5 text-[var(--gds-text-on-color)] hover:bg-[var(--gds-button-primary-hover)]", focus)}>
             {item.feature.overline && <span className="text-xs font-semibold tracking-[0.08em] uppercase">{item.feature.overline}</span>}
             <span className="mt-2 text-xl font-semibold">{item.feature.label}</span>
             <span className="mt-2 text-sm">{item.feature.description}</span>
@@ -102,10 +102,10 @@ function MegaPanel({ id, item, onNavigate }: { id: string; item: MegaNavigationI
         )}
       </div>
       {item.footer && (
-        <div className="bg-[var(--cds-layer-02)]">
+        <div className="bg-[var(--gds-layer-02)]">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 text-sm">
-            <p className="text-[var(--cds-text-secondary)]">{item.footer.text}</p>
-            <NavigationLink link={item.footer.link} onClick={onNavigate} className={cn("shrink-0 font-semibold text-[var(--cds-link-primary)] hover:underline", panelFocus)}>{item.footer.link.label} <span aria-hidden="true">→</span></NavigationLink>
+            <p className="text-[var(--gds-text-secondary)]">{item.footer.text}</p>
+            <NavigationLink link={item.footer.link} onClick={onNavigate} className={cn("shrink-0 font-semibold text-[var(--gds-link-primary)] hover:underline", panelFocus)}>{item.footer.link.label} <span aria-hidden="true">→</span></NavigationLink>
           </div>
         </div>
       )}
@@ -118,32 +118,32 @@ function MobileNavigation({ items, action, onNavigate, label }: { items: readonl
   return (
     <nav aria-label={label} className="flex flex-col">
       {items.map((item) => item.sections?.length ? (
-        <details key={item.label} className="group border-b border-[var(--cds-border-subtle-01)]">
-          <summary className={cn("flex min-h-14 cursor-pointer list-none items-center justify-between px-4 font-semibold text-[var(--cds-text-primary)] hover:bg-[var(--cds-layer-hover-01)] [&::-webkit-details-marker]:hidden", item.current && "border-l-[3px] border-l-[var(--cds-border-interactive)] bg-[var(--cds-layer-selected-01)] pl-[0.8125rem]", panelFocus)}>
+        <details key={item.label} className="group border-b border-[var(--gds-border-subtle-01)]">
+          <summary className={cn("flex min-h-14 cursor-pointer list-none items-center justify-between px-4 font-semibold text-[var(--gds-text-primary)] hover:bg-[var(--gds-layer-hover-01)] [&::-webkit-details-marker]:hidden", item.current && "border-l-[3px] border-l-[var(--gds-border-interactive)] bg-[var(--gds-layer-selected-01)] pl-[0.8125rem]", panelFocus)}>
             {item.label}
-            <ChevronDown aria-hidden="true" className="size-4 transition-transform duration-[var(--cds-duration-fast-02)] group-open:rotate-180" />
+            <ChevronDown aria-hidden="true" className="size-4 transition-transform duration-[var(--gds-duration-fast-02)] group-open:rotate-180" />
           </summary>
-          <div className="bg-[var(--cds-layer-02)] px-4 py-4">
+          <div className="bg-[var(--gds-layer-02)] px-4 py-4">
             {item.sections.map((section) => (
               <section key={section.title} className="mb-5 last:mb-0">
-                <h3 className="text-xs font-semibold tracking-[0.08em] text-[var(--cds-text-secondary)] uppercase">{section.title}</h3>
+                <h3 className="text-xs font-semibold tracking-[0.08em] text-[var(--gds-text-secondary)] uppercase">{section.title}</h3>
                 <ul className="mt-2">
-                  {section.links.map((link) => <li key={`${link.href}-${link.label}`}><NavigationLink link={link} onClick={onNavigate} className={cn("flex min-h-10 items-center text-sm text-[var(--cds-text-primary)] hover:text-[var(--cds-link-primary)]", panelFocus)} /></li>)}
+                  {section.links.map((link) => <li key={`${link.href}-${link.label}`}><NavigationLink link={link} onClick={onNavigate} className={cn("flex min-h-10 items-center text-sm text-[var(--gds-text-primary)] hover:text-[var(--gds-link-primary)]", panelFocus)} /></li>)}
                 </ul>
               </section>
             ))}
             {item.feature && (
-              <NavigationLink link={item.feature} onClick={onNavigate} className={cn("mt-3 flex flex-col bg-[var(--cds-interactive)] p-4 text-[var(--cds-text-on-color)] hover:bg-[var(--cds-button-primary-hover)]", focus)}>
+              <NavigationLink link={item.feature} onClick={onNavigate} className={cn("mt-3 flex flex-col bg-[var(--gds-interactive)] p-4 text-[var(--gds-text-on-color)] hover:bg-[var(--gds-button-primary-hover)]", focus)}>
                 {item.feature.overline && <span className="text-xs font-semibold uppercase tracking-[0.08em]">{item.feature.overline}</span>}
                 <span className="mt-1 font-semibold">{item.feature.label}</span>
                 <span className="mt-1 text-sm">{item.feature.description}</span>
               </NavigationLink>
             )}
-            {item.footer && <NavigationLink link={item.footer.link} onClick={onNavigate} className={cn("mt-3 inline-flex min-h-10 items-center font-semibold text-[var(--cds-link-primary)]", panelFocus)}>{item.footer.link.label} <span aria-hidden="true" className="ml-2">→</span></NavigationLink>}
+            {item.footer && <NavigationLink link={item.footer.link} onClick={onNavigate} className={cn("mt-3 inline-flex min-h-10 items-center font-semibold text-[var(--gds-link-primary)]", panelFocus)}>{item.footer.link.label} <span aria-hidden="true" className="ml-2">→</span></NavigationLink>}
           </div>
         </details>
       ) : (
-        <NavigationLink key={item.label} link={{ label: item.label, href: item.href ?? "#" }} current={item.current} onClick={onNavigate} className={cn("flex min-h-14 items-center border-b border-[var(--cds-border-subtle-01)] px-4 font-semibold text-[var(--cds-text-primary)] hover:bg-[var(--cds-layer-hover-01)] aria-current:border-l-[3px] aria-current:border-l-[var(--cds-border-interactive)] aria-current:bg-[var(--cds-layer-selected-01)] aria-current:pl-[0.8125rem]", panelFocus)} />
+        <NavigationLink key={item.label} link={{ label: item.label, href: item.href ?? "#" }} current={item.current} onClick={onNavigate} className={cn("flex min-h-14 items-center border-b border-[var(--gds-border-subtle-01)] px-4 font-semibold text-[var(--gds-text-primary)] hover:bg-[var(--gds-layer-hover-01)] aria-current:border-l-[3px] aria-current:border-l-[var(--gds-border-interactive)] aria-current:bg-[var(--gds-layer-selected-01)] aria-current:pl-[0.8125rem]", panelFocus)} />
       ))}
       {action && <Button asChild size="lg" className="m-4"><Link href={action.href} onClick={onNavigate} {...linkTarget(action)}>{action.label}<ArrowUpRight aria-hidden="true" /></Link></Button>}
     </nav>
@@ -204,11 +204,11 @@ function MegaNavigation({ brand, brandReversed, brandHref, items, action, naviga
   const brandContent = lightSurface ? brand : (brandReversed ?? brand)
   const barFocus = lightSurface ? panelFocus : focus
   const navigationItemSurface = lightSurface
-    ? "text-[var(--cds-text-secondary)] hover:bg-[var(--cds-layer-hover-01)] hover:text-[var(--cds-text-primary)] aria-expanded:bg-[var(--cds-layer-hover-01)] aria-expanded:text-[var(--cds-text-primary)]"
+    ? "text-[var(--gds-text-secondary)] hover:bg-[var(--gds-layer-hover-01)] hover:text-[var(--gds-text-primary)] aria-expanded:bg-[var(--gds-layer-hover-01)] aria-expanded:text-[var(--gds-text-primary)]"
     : transparentSurface
       ? "text-white/85 hover:bg-white/10 hover:text-white aria-expanded:bg-white/10 aria-expanded:text-white"
-      : "text-[var(--cds-color-gray-20)] hover:bg-[var(--cds-color-gray-80)] hover:text-[var(--cds-text-on-color)] aria-expanded:bg-[var(--cds-color-gray-80)] aria-expanded:text-[var(--cds-text-on-color)]"
-  const currentItemSurface = lightSurface ? "text-[var(--cds-text-primary)]" : "text-[var(--cds-text-on-color)]"
+      : "text-[var(--gds-color-gray-20)] hover:bg-[var(--gds-color-gray-80)] hover:text-[var(--gds-text-on-color)] aria-expanded:bg-[var(--gds-color-gray-80)] aria-expanded:text-[var(--gds-text-on-color)]"
+  const currentItemSurface = lightSurface ? "text-[var(--gds-text-primary)]" : "text-[var(--gds-text-on-color)]"
 
   return (
     <LinkContext.Provider value={Link}>
@@ -217,19 +217,19 @@ function MegaNavigation({ brand, brandReversed, brandHref, items, action, naviga
         data-slot="carbon-mega-navigation"
         data-surface={lightSurface ? "light" : variant}
         className={cn(
-          "top-0 z-40 border-b print:hidden transition-[background-color,border-color,color] duration-[var(--cds-duration-fast-02)]",
+          "top-0 z-40 border-b print:hidden transition-[background-color,border-color,color] duration-[var(--gds-duration-fast-02)]",
           variant === "transparent" ? "fixed inset-x-0" : "sticky",
           lightSurface
-            ? "border-[var(--cds-border-subtle-01)] bg-[var(--cds-layer-01)] text-[var(--cds-text-primary)]"
+            ? "border-[var(--gds-border-subtle-01)] bg-[var(--gds-layer-01)] text-[var(--gds-text-primary)]"
             : transparentSurface
               ? "border-transparent bg-transparent text-white"
-              : "border-[var(--cds-color-gray-80)] bg-[var(--cds-color-gray-100)] text-[var(--cds-color-gray-10)]",
+              : "border-[var(--gds-color-gray-80)] bg-[var(--gds-color-gray-100)] text-[var(--gds-color-gray-10)]",
           bodyCompact,
           className,
         )}
       >
         <div data-slot="carbon-mega-navigation-container" className={cn("flex h-12 items-stretch", containerClassName)}>
-          <Link href={brandHref} className={cn("flex shrink-0 items-center px-0 font-semibold", lightSurface ? "text-[var(--cds-text-primary)]" : "text-white", headingCompact, barFocus)}>{brandContent}</Link>
+          <Link href={brandHref} className={cn("flex shrink-0 items-center px-0 font-semibold", lightSurface ? "text-[var(--gds-text-primary)]" : "text-white", headingCompact, barFocus)}>{brandContent}</Link>
           <nav aria-label={navigationLabel} className="ml-auto hidden h-12 lg:block" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) closeDesktop() }}>
             <ul className="flex h-full items-stretch">
               {items.map((item, index) => {
@@ -246,14 +246,14 @@ function MegaNavigation({ brand, brandReversed, brandHref, items, action, naviga
                           aria-controls={panelId}
                           onClick={() => setOpenIndex(open ? null : index)}
                           onKeyDown={(event) => { if (event.key === "ArrowDown") { event.preventDefault(); openAndFocus(index, panelId) } }}
-                          className={cn("relative flex h-12 items-center gap-1.5 px-4 font-semibold after:absolute after:right-4 after:bottom-0 after:left-4 after:h-0.5 after:scale-x-0 after:bg-[var(--cds-border-interactive)] after:transition-transform aria-expanded:after:scale-x-100", navigationItemSurface, item.current && currentItemSurface, item.current && "after:scale-x-100", barFocus)}
+                          className={cn("relative flex h-12 items-center gap-1.5 px-4 font-semibold after:absolute after:right-4 after:bottom-0 after:left-4 after:h-0.5 after:scale-x-0 after:bg-[var(--gds-border-interactive)] after:transition-transform aria-expanded:after:scale-x-100", navigationItemSurface, item.current && currentItemSurface, item.current && "after:scale-x-100", barFocus)}
                         >
-                          {item.label}<ChevronDown aria-hidden="true" className={cn("size-4 transition-transform duration-[var(--cds-duration-fast-02)]", open && "rotate-180")} />
+                          {item.label}<ChevronDown aria-hidden="true" className={cn("size-4 transition-transform duration-[var(--gds-duration-fast-02)]", open && "rotate-180")} />
                         </button>
                         {open && <MegaPanel id={panelId} item={item} onNavigate={closeDesktop} />}
                       </>
                     ) : (
-                      <Link href={item.href ?? "#"} aria-current={item.current ? "page" : undefined} onPointerEnter={() => schedule(null, 80)} className={cn("relative flex h-12 items-center px-4 font-semibold after:absolute after:right-4 after:bottom-0 after:left-4 after:h-0.5 after:scale-x-0 after:bg-[var(--cds-border-interactive)] aria-current:after:scale-x-100", navigationItemSurface, item.current && currentItemSurface, barFocus)}>{item.label}</Link>
+                      <Link href={item.href ?? "#"} aria-current={item.current ? "page" : undefined} onPointerEnter={() => schedule(null, 80)} className={cn("relative flex h-12 items-center px-4 font-semibold after:absolute after:right-4 after:bottom-0 after:left-4 after:h-0.5 after:scale-x-0 after:bg-[var(--gds-border-interactive)] aria-current:after:scale-x-100", navigationItemSurface, item.current && currentItemSurface, barFocus)}>{item.label}</Link>
                     )}
                   </li>
                 )
@@ -268,9 +268,9 @@ function MegaNavigation({ brand, brandReversed, brandHref, items, action, naviga
           </DialogPrimitive.Trigger>
         </div>
       </header>
-      {openIndex !== null && <div aria-hidden="true" data-slot="carbon-mega-navigation-backdrop" className="fixed inset-0 z-30 bg-[var(--cds-overlay)]" onClick={closeDesktop} />}
+      {openIndex !== null && <div aria-hidden="true" data-slot="carbon-mega-navigation-backdrop" className="fixed inset-0 z-30 bg-[var(--gds-overlay)]" onClick={closeDesktop} />}
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Content data-slot="carbon-mega-navigation-mobile" aria-describedby={undefined} className="fixed inset-x-0 top-12 bottom-0 z-50 overflow-y-auto bg-[var(--cds-layer-01)] text-[var(--cds-text-primary)] outline-none lg:hidden">
+        <DialogPrimitive.Content data-slot="carbon-mega-navigation-mobile" aria-describedby={undefined} className="fixed inset-x-0 top-12 bottom-0 z-50 overflow-y-auto bg-[var(--gds-layer-01)] text-[var(--gds-text-primary)] outline-none lg:hidden">
           <DialogPrimitive.Title className="sr-only">Menu</DialogPrimitive.Title>
           <MobileNavigation items={items} action={action} onNavigate={() => setMobileOpen(false)} label={navigationLabel} />
           <DialogPrimitive.Close className="sr-only focus:not-sr-only">Fechar menu</DialogPrimitive.Close>

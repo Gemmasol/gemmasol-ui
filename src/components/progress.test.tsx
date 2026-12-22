@@ -21,8 +21,8 @@ describe("Carbon progress indicator", () => {
     expect(items[2].getAttribute("aria-current")).toBe("step")
     expect(items[0].textContent).toContain("concluído")
     expect(items[1].textContent).toContain("por corrigir")
-    expect(items[0].querySelector("[data-progress-line]")?.className).toMatch(/cds-interactive/)
-    expect(items[3].querySelector("[data-progress-line]")?.className).toMatch(/cds-border-subtle/)
+    expect(items[0].querySelector("[data-progress-line]")?.className).toMatch(/gds-interactive/)
+    expect(items[3].querySelector("[data-progress-line]")?.className).toMatch(/gds-border-subtle/)
   })
 
   it("lets the visitor go back to a step it can reach, never to the current or a disabled one", async () => {

@@ -12,8 +12,8 @@ import { Checkbox as CheckboxPrimitive, RadioGroup as RadioPrimitive, Switch as 
  * avatars and colour dots). `RadioTileGroup` is Carbon's radio tile: one choice among a few options
  * that each need more than a short label (a price, a description, a tag).
  */
-const choiceLabel = "text-[length:var(--cds-body-compact-01-font-size)] leading-[var(--cds-body-compact-01-line-height)] text-[var(--cds-text-primary)]"
-const focusRing = "outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--cds-focus)]"
+const choiceLabel = "text-[length:var(--gds-body-compact-01-font-size)] leading-[var(--gds-body-compact-01-line-height)] text-[var(--gds-text-primary)]"
+const focusRing = "outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--gds-focus)]"
 
 type CheckboxProps = Omit<React.ComponentProps<typeof CheckboxPrimitive.Root>, "children"> & { label: React.ReactNode; id: string }
 
@@ -24,13 +24,13 @@ function Checkbox({ label, id, className, ...props }: CheckboxProps) {
         id={id}
         data-slot="carbon-checkbox"
         {...props}
-        className={cn("mt-px flex size-4 shrink-0 items-center justify-center border border-[var(--cds-icon-primary)] bg-transparent text-[var(--cds-icon-inverse)] disabled:cursor-not-allowed disabled:border-[var(--cds-icon-disabled)] data-[state=checked]:bg-[var(--cds-icon-primary)] data-[state=indeterminate]:bg-[var(--cds-icon-primary)]", focusRing)}
+        className={cn("mt-px flex size-4 shrink-0 items-center justify-center border border-[var(--gds-icon-primary)] bg-transparent text-[var(--gds-icon-inverse)] disabled:cursor-not-allowed disabled:border-[var(--gds-icon-disabled)] data-[state=checked]:bg-[var(--gds-icon-primary)] data-[state=indeterminate]:bg-[var(--gds-icon-primary)]", focusRing)}
       >
         <CheckboxPrimitive.Indicator>
           {props.checked === "indeterminate" ? <Minus aria-hidden="true" className="size-3" strokeWidth={3} /> : <Check aria-hidden="true" className="size-3" strokeWidth={3} />}
         </CheckboxPrimitive.Indicator>
       </CheckboxPrimitive.Root>
-      <label htmlFor={id} className={cn(choiceLabel, props.disabled && "text-[var(--cds-text-disabled)]")}>{label}</label>
+      <label htmlFor={id} className={cn(choiceLabel, props.disabled && "text-[var(--gds-text-disabled)]")}>{label}</label>
     </div>
   )
 }
@@ -47,7 +47,7 @@ function RadioGroup({ legend, options, orientation = "horizontal", className, id
   const name = id ?? base
   return (
     <fieldset className={cn("min-w-0", className)}>
-      <legend className="mb-2 text-[length:var(--cds-label-01-font-size)] leading-[var(--cds-label-01-line-height)] tracking-[var(--cds-label-01-letter-spacing)] text-[var(--cds-text-secondary)]">{legend}</legend>
+      <legend className="mb-2 text-[length:var(--gds-label-01-font-size)] leading-[var(--gds-label-01-line-height)] tracking-[var(--gds-label-01-letter-spacing)] text-[var(--gds-text-secondary)]">{legend}</legend>
       <RadioPrimitive.Root data-slot="carbon-radio-group" orientation={orientation} {...props} className={cn("flex gap-x-4 gap-y-2", orientation === "vertical" ? "flex-col" : "flex-wrap")}>
         {options.map((option) => (
           <div key={option.value} className="flex items-center gap-2">
@@ -55,11 +55,11 @@ function RadioGroup({ legend, options, orientation = "horizontal", className, id
               id={`${name}-${option.value}`}
               value={option.value}
               disabled={option.disabled}
-              className={cn("flex size-[1.125rem] shrink-0 items-center justify-center rounded-full border border-[var(--cds-icon-primary)] disabled:cursor-not-allowed disabled:border-[var(--cds-icon-disabled)]", focusRing)}
+              className={cn("flex size-[1.125rem] shrink-0 items-center justify-center rounded-full border border-[var(--gds-icon-primary)] disabled:cursor-not-allowed disabled:border-[var(--gds-icon-disabled)]", focusRing)}
             >
-              <RadioPrimitive.Indicator className="size-2 rounded-full bg-[var(--cds-icon-primary)]" />
+              <RadioPrimitive.Indicator className="size-2 rounded-full bg-[var(--gds-icon-primary)]" />
             </RadioPrimitive.Item>
-            <label htmlFor={`${name}-${option.value}`} className={cn(choiceLabel, option.disabled && "text-[var(--cds-text-disabled)]")}>{option.label}</label>
+            <label htmlFor={`${name}-${option.value}`} className={cn(choiceLabel, option.disabled && "text-[var(--gds-text-disabled)]")}>{option.label}</label>
           </div>
         ))}
       </RadioPrimitive.Root>
@@ -95,7 +95,7 @@ function RadioTileGroup({ legend, options, columns = 1, invalid = false, classNa
   const prefix = id ?? base
   return (
     <fieldset className={cn("min-w-0", className)}>
-      <legend id={`${prefix}-legend`} className="mb-2 text-[length:var(--cds-label-01-font-size)] leading-[var(--cds-label-01-line-height)] tracking-[var(--cds-label-01-letter-spacing)] text-[var(--cds-text-secondary)]">{legend}</legend>
+      <legend id={`${prefix}-legend`} className="mb-2 text-[length:var(--gds-label-01-font-size)] leading-[var(--gds-label-01-line-height)] tracking-[var(--gds-label-01-letter-spacing)] text-[var(--gds-text-secondary)]">{legend}</legend>
       <RadioPrimitive.Root
         id={id}
         data-slot="carbon-radio-tile-group"
@@ -116,19 +116,19 @@ function RadioTileGroup({ legend, options, columns = 1, invalid = false, classNa
               aria-labelledby={labelId}
               aria-describedby={option.description ? descriptionId : undefined}
               className={cn(
-                "group flex w-full items-start justify-between gap-3 border border-[var(--cds-border-subtle-01)] bg-[var(--cds-layer-01)] p-4 text-left text-[var(--cds-text-primary)] transition-colors duration-[var(--cds-duration-fast-01)] hover:bg-[var(--cds-layer-hover-01)] disabled:cursor-not-allowed disabled:text-[var(--cds-text-disabled)] disabled:hover:bg-[var(--cds-layer-01)] data-[invalid]:border-[var(--cds-support-error)] data-[state=checked]:border-[var(--cds-border-inverse)] data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cds-border-inverse)]",
-                "outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--cds-focus)]",
+                "group flex w-full items-start justify-between gap-3 border border-[var(--gds-border-subtle-01)] bg-[var(--gds-layer-01)] p-4 text-left text-[var(--gds-text-primary)] transition-colors duration-[var(--gds-duration-fast-01)] hover:bg-[var(--gds-layer-hover-01)] disabled:cursor-not-allowed disabled:text-[var(--gds-text-disabled)] disabled:hover:bg-[var(--gds-layer-01)] data-[invalid]:border-[var(--gds-support-error)] data-[state=checked]:border-[var(--gds-border-inverse)] data-[state=checked]:shadow-[inset_0_0_0_1px_var(--gds-border-inverse)]",
+                "outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--gds-focus)]",
               )}
             >
               <span className="min-w-0">
-                <span id={labelId} className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[length:var(--cds-heading-compact-01-font-size)] leading-[var(--cds-heading-compact-01-line-height)] font-semibold">{option.label}</span>
+                <span id={labelId} className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[length:var(--gds-heading-compact-01-font-size)] leading-[var(--gds-heading-compact-01-line-height)] font-semibold">{option.label}</span>
                 {option.description && (
-                  <span id={descriptionId} className="mt-1 block text-[length:var(--cds-helper-text-01-font-size)] leading-[var(--cds-helper-text-01-line-height)] text-[var(--cds-text-secondary)] group-disabled:text-[var(--cds-text-disabled)]">{option.description}</span>
+                  <span id={descriptionId} className="mt-1 block text-[length:var(--gds-helper-text-01-font-size)] leading-[var(--gds-helper-text-01-line-height)] text-[var(--gds-text-secondary)] group-disabled:text-[var(--gds-text-disabled)]">{option.description}</span>
                 )}
               </span>
-              <span aria-hidden="true" className="mt-0.5 size-4 shrink-0 rounded-full border border-[var(--cds-icon-secondary)] group-data-[state=checked]:hidden" />
+              <span aria-hidden="true" className="mt-0.5 size-4 shrink-0 rounded-full border border-[var(--gds-icon-secondary)] group-data-[state=checked]:hidden" />
               <RadioPrimitive.Indicator asChild>
-                <CircleCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 fill-[var(--cds-icon-primary)] text-[var(--cds-icon-inverse)]" />
+                <CircleCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 fill-[var(--gds-icon-primary)] text-[var(--gds-icon-inverse)]" />
               </RadioPrimitive.Indicator>
             </RadioPrimitive.Item>
           )
@@ -146,7 +146,7 @@ function Toggle({ label, id, onText = "Sim", offText = "Não", className, ...pro
   const checked = props.checked ?? on
   return (
     <div className={cn("min-w-0", className)}>
-      <label htmlFor={id} className="mb-2 block text-[length:var(--cds-label-01-font-size)] leading-[var(--cds-label-01-line-height)] tracking-[var(--cds-label-01-letter-spacing)] text-[var(--cds-text-secondary)]">{label}</label>
+      <label htmlFor={id} className="mb-2 block text-[length:var(--gds-label-01-font-size)] leading-[var(--gds-label-01-line-height)] tracking-[var(--gds-label-01-letter-spacing)] text-[var(--gds-text-secondary)]">{label}</label>
       <div className="flex items-center gap-2">
         <SwitchPrimitive.Root
           id={id}
@@ -156,9 +156,9 @@ function Toggle({ label, id, onText = "Sim", offText = "Não", className, ...pro
             setOn(value)
             props.onCheckedChange?.(value)
           }}
-          className={cn("relative h-6 w-12 shrink-0 rounded-full bg-[var(--cds-toggle-off,var(--cds-border-strong-01))] transition-colors duration-[var(--cds-duration-fast-01)] disabled:cursor-not-allowed disabled:bg-[var(--cds-button-disabled)] data-[state=checked]:bg-[var(--cds-support-success)]", focusRing)}
+          className={cn("relative h-6 w-12 shrink-0 rounded-full bg-[var(--gds-toggle-off,var(--gds-border-strong-01))] transition-colors duration-[var(--gds-duration-fast-01)] disabled:cursor-not-allowed disabled:bg-[var(--gds-button-disabled)] data-[state=checked]:bg-[var(--gds-support-success)]", focusRing)}
         >
-          <SwitchPrimitive.Thumb className="block size-[1.125rem] translate-x-[3px] rounded-full bg-[var(--cds-icon-on-color)] transition-transform duration-[var(--cds-duration-fast-01)] data-[state=checked]:translate-x-[27px]" />
+          <SwitchPrimitive.Thumb className="block size-[1.125rem] translate-x-[3px] rounded-full bg-[var(--gds-icon-on-color)] transition-transform duration-[var(--gds-duration-fast-01)] data-[state=checked]:translate-x-[27px]" />
         </SwitchPrimitive.Root>
         <span aria-hidden="true" className={choiceLabel}>{checked ? onText : offText}</span>
       </div>

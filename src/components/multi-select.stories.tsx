@@ -18,7 +18,7 @@ const meta = {
       { value: "sara", label: "Sara Lima", detail: "Vendas" },
     ],
   },
-  render: (args) => <div className="max-w-md bg-[var(--cds-layer-01)] p-4"><Field id="pessoas" label="Pessoas"><MultiSelect {...args} /></Field></div>,
+  render: (args) => <div className="max-w-md bg-[var(--gds-layer-01)] p-4"><Field id="pessoas" label="Pessoas"><MultiSelect {...args} /></Field></div>,
 } satisfies Meta<typeof MultiSelect>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -79,18 +79,18 @@ function OtpField({
             aria-invalid={error ? true : undefined}
             aria-describedby={messageId}
             className={cn(
-              "h-12 w-10 min-w-0 border-0 border-b border-[var(--cds-border-strong-01)] bg-[var(--cds-field-02)] p-0 text-center text-xl font-medium tabular-nums text-[var(--cds-text-primary)] outline-2 outline-offset-[-2px] outline-transparent transition-[background-color,outline-color] duration-[var(--cds-duration-fast-01)] sm:w-12",
-              "hover:bg-[var(--cds-field-hover-02)] focus-visible:outline-[var(--cds-focus)] aria-invalid:outline-[var(--cds-support-error)]",
-              "disabled:cursor-not-allowed disabled:border-transparent disabled:text-[var(--cds-text-disabled)] disabled:hover:bg-[var(--cds-field-02)]",
+              "h-12 w-10 min-w-0 border-0 border-b border-[var(--gds-border-strong-01)] bg-[var(--gds-field-02)] p-0 text-center text-xl font-medium tabular-nums text-[var(--gds-text-primary)] outline-2 outline-offset-[-2px] outline-transparent transition-[background-color,outline-color] duration-[var(--gds-duration-fast-01)] sm:w-12",
+              "hover:bg-[var(--gds-field-hover-02)] focus-visible:outline-[var(--gds-focus)] aria-invalid:outline-[var(--gds-support-error)]",
+              "disabled:cursor-not-allowed disabled:border-transparent disabled:text-[var(--gds-text-disabled)] disabled:hover:bg-[var(--gds-field-02)]",
             )}
           />
         ))}
         <OtpPrimitive.HiddenInput />
       </OtpPrimitive.Root>
       {error ? (
-        <p id={`${id}-error`} className={cn(helperClassName, "text-[var(--cds-text-error)]")}>{error}</p>
+        <p id={`${id}-error`} className={cn(helperClassName, "text-[var(--gds-text-error)]")}>{error}</p>
       ) : hint ? (
-        <p id={`${id}-hint`} className={cn(helperClassName, "text-[var(--cds-text-helper)]")}>{hint}</p>
+        <p id={`${id}-hint`} className={cn(helperClassName, "text-[var(--gds-text-helper)]")}>{hint}</p>
       ) : null}
     </div>
   )

@@ -13,10 +13,10 @@ import { Bell, CircleCheck, Info, TriangleAlert, X } from "lucide-react"
 type ToastKind = "default" | "info" | "warning" | "success"
 
 const styles: Record<ToastKind, { rule: string; fill: string; icon: string; Icon: typeof Info }> = {
-  default: { rule: "border-l-[var(--cds-border-inverse)]", fill: "bg-[var(--cds-layer-01)]", icon: "text-[var(--cds-icon-primary)]", Icon: Bell },
-  info: { rule: "border-l-[var(--cds-support-info)]", fill: "bg-[var(--cds-notification-background-info)]", icon: "text-[var(--cds-support-info)]", Icon: Info },
-  warning: { rule: "border-l-[var(--cds-support-warning)]", fill: "bg-[var(--cds-notification-background-warning)]", icon: "text-[var(--cds-color-yellow-80)]", Icon: TriangleAlert },
-  success: { rule: "border-l-[var(--cds-support-success)]", fill: "bg-[var(--cds-notification-background-success)]", icon: "text-[var(--cds-support-success)]", Icon: CircleCheck },
+  default: { rule: "border-l-[var(--gds-border-inverse)]", fill: "bg-[var(--gds-layer-01)]", icon: "text-[var(--gds-icon-primary)]", Icon: Bell },
+  info: { rule: "border-l-[var(--gds-support-info)]", fill: "bg-[var(--gds-notification-background-info)]", icon: "text-[var(--gds-support-info)]", Icon: Info },
+  warning: { rule: "border-l-[var(--gds-support-warning)]", fill: "bg-[var(--gds-notification-background-warning)]", icon: "text-[var(--gds-color-yellow-80)]", Icon: TriangleAlert },
+  success: { rule: "border-l-[var(--gds-support-success)]", fill: "bg-[var(--gds-notification-background-success)]", icon: "text-[var(--gds-support-success)]", Icon: CircleCheck },
 }
 
 type ToastProps = {
@@ -37,16 +37,16 @@ function ToastNotification({ kind = "default", title, children, caption, classNa
       data-slot="carbon-toast"
       data-kind={kind}
       role="status"
-      className={cn("flex w-full max-w-[18rem] items-start gap-3 border-l-[3px] py-[0.9375rem] pr-2 pl-[0.8125rem] text-[length:var(--cds-body-compact-01-font-size)] leading-[var(--cds-body-compact-01-line-height)] text-[var(--cds-text-primary)] shadow-[0_2px_6px_var(--cds-shadow)]", rule, fill, className)}
+      className={cn("flex w-full max-w-[18rem] items-start gap-3 border-l-[3px] py-[0.9375rem] pr-2 pl-[0.8125rem] text-[length:var(--gds-body-compact-01-font-size)] leading-[var(--gds-body-compact-01-line-height)] text-[var(--gds-text-primary)] shadow-[0_2px_6px_var(--gds-shadow)]", rule, fill, className)}
     >
       <Icon aria-hidden="true" className={cn("mt-px size-5 shrink-0", icon)} />
       <div className="min-w-0 flex-1 space-y-0.5">
         <p className="font-semibold">{title}</p>
         {children && <div>{children}</div>}
-        {caption && <p className="pt-3 text-xs text-[var(--cds-text-secondary)]">{caption}</p>}
+        {caption && <p className="pt-3 text-xs text-[var(--gds-text-secondary)]">{caption}</p>}
       </div>
       {onClose && (
-        <button type="button" onClick={onClose} aria-label="Fechar" className="-my-2 flex size-8 shrink-0 items-center justify-center text-[var(--cds-icon-primary)] outline-none hover:bg-[var(--cds-background-hover)] focus-visible:shadow-[inset_0_0_0_2px_var(--cds-focus)]">
+        <button type="button" onClick={onClose} aria-label="Fechar" className="-my-2 flex size-8 shrink-0 items-center justify-center text-[var(--gds-icon-primary)] outline-none hover:bg-[var(--gds-background-hover)] focus-visible:shadow-[inset_0_0_0_2px_var(--gds-focus)]">
           <X aria-hidden="true" className="size-4" />
         </button>
       )}

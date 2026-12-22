@@ -18,6 +18,7 @@ The components keep their names and props, so most of the work is changing impor
 
 ## What needs a change
 
+- **Tokens** are `--gds-*` instead of `--cds-*`; the rest of each name is the same. Replace the prefix in the app's classes and CSS (`var(--cds-text-secondary)` → `var(--gds-text-secondary)`).
 - **`MegaNavigation`** renders plain links. Pass `link={Link}` from a client component, or every click reloads the page.
 - **`SideNav`** keeps its state under a new name, so each person's collapsed menu opens once.
 - **shadcn utilities** such as `data-checked:` or `no-scrollbar` are not included. An app that uses them imports `shadcn/tailwind.css` after the styles.

@@ -16,6 +16,7 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 
 ## Known issues
 
+- `release/gemmasol-ui-0.1.0.tgz` was exported before the `--gds-` rename. Re-exporting means deleting it first (the owner's yes).
 - With a `Select` or a menu open, axe reports `aria-hidden-focus` on the page behind (Radix hides the page while focus stays in the menu).
 - `Select` has no grey field background, unlike the other fields.
 - `Popover` still has its earlier shadcn look (rounded).
@@ -26,6 +27,8 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 
 ### 2026-12-22
 
+- Decision (owner): work happens on `develop`; `main` is what is published.
+- Tokens renamed from `--cds-*` to `--gds-*` (names after the prefix unchanged; generator, NOTICE and `tokens.css` header say so, as Apache 2.0 asks of modified files). Migration guide and changelog updated. `release/gemmasol-ui-0.1.0.tgz` predates it and still has `--cds-*`.
 - Decision (owner): `Toggle` stays rounded, as in Carbon; only avatars, radios, toggles and colour dots are round.
 - Introduction: GEMMASOL (gemmasol.cv), the products (medular.cv, app.medular.cv, medularclinicas.cv), why the system exists (a shared, accessible design for digital services, which Cabo Verde does not have), what it brings, the rules, contact and maintainer.
 - Storybook on GitHub Pages through a workflow; the repository made public under Apache 2.0, with the owner's GitHub account as author of every commit.

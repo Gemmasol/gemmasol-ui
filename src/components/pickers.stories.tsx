@@ -19,7 +19,7 @@ const meta = {
   component: ComboBox,
   subcomponents: { DatePicker, TimeInput, DateTimeField } as never,
   args: { id: "pais", options: countries, placeholder: "Ex.: cabo" },
-  decorators: [(Story) => <div className="max-w-xl bg-[var(--cds-layer-01)] p-4"><Story /></div>],
+  decorators: [(Story) => <div className="max-w-xl bg-[var(--gds-layer-01)] p-4"><Story /></div>],
 } satisfies Meta<typeof ComboBox>;
 export default meta;
 type Story = StoryObj<typeof meta>;

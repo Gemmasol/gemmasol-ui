@@ -29,7 +29,7 @@ const meta = {
   },
   argTypes: { variant: { control: "inline-radio", options: ["dark", "light", "transparent"] }, link: { control: false }, brand: { control: false }, brandReversed: { control: false } },
   render: (args) => (
-    <div className="min-h-[900px] bg-[var(--cds-color-blue-100)]">
+    <div className="min-h-[900px] bg-[var(--gds-color-blue-100)]">
       <MegaNavigation {...args} />
     </div>
   ),

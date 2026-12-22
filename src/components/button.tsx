@@ -13,32 +13,32 @@ import { Slot } from "radix-ui"
  *
  * The shadcn names are kept as aliases (default → primary, outline → tertiary, destructive → danger).
  */
-const focusRing = "focus-visible:shadow-[inset_0_0_0_2px_var(--cds-focus),inset_0_0_0_3px_var(--cds-focus-inset)]"
+const focusRing = "focus-visible:shadow-[inset_0_0_0_2px_var(--gds-focus),inset_0_0_0_3px_var(--gds-focus-inset)]"
 
 /** A selected quiet button: a fill and a rule at the foot, so colour is not the only sign. */
 const selected =
-  "not-disabled:data-selected:bg-[var(--cds-background-selected)] not-disabled:data-selected:text-[var(--cds-text-primary)] data-selected:after:absolute data-selected:after:inset-x-0 data-selected:after:bottom-0 data-selected:after:h-0.5 data-selected:after:bg-[var(--cds-border-interactive)]"
+  "not-disabled:data-selected:bg-[var(--gds-background-selected)] not-disabled:data-selected:text-[var(--gds-text-primary)] data-selected:after:absolute data-selected:after:inset-x-0 data-selected:after:bottom-0 data-selected:after:h-0.5 data-selected:after:bg-[var(--gds-border-interactive)]"
 const selectedInverse =
-  "not-disabled:data-selected:bg-black/30 not-disabled:data-selected:text-[var(--cds-text-on-color)] data-selected:after:absolute data-selected:after:inset-x-0 data-selected:after:bottom-0 data-selected:after:h-0.5 data-selected:after:bg-[var(--cds-text-on-color)]"
+  "not-disabled:data-selected:bg-black/30 not-disabled:data-selected:text-[var(--gds-text-on-color)] data-selected:after:absolute data-selected:after:inset-x-0 data-selected:after:bottom-0 data-selected:after:h-0.5 data-selected:after:bg-[var(--gds-text-on-color)]"
 
 const kinds = {
-  primary: `${focusRing} bg-[var(--cds-button-primary)] text-[var(--cds-text-on-color)] hover:bg-[var(--cds-button-primary-hover)] active:bg-[var(--cds-button-primary-active)]`,
-  secondary: `${focusRing} bg-[var(--cds-button-secondary)] text-[var(--cds-text-on-color)] hover:bg-[var(--cds-button-secondary-hover)] active:bg-[var(--cds-button-secondary-active)]`,
-  soft: `${focusRing} bg-[var(--cds-color-blue-20)] text-[var(--cds-color-blue-70)] hover:bg-[var(--cds-color-blue-30)] hover:text-[var(--cds-color-blue-80)] active:bg-[var(--cds-color-blue-40)] active:text-[var(--cds-color-blue-80)]`,
-  tertiary: `${focusRing} border border-[var(--cds-button-tertiary)] bg-transparent text-[var(--cds-button-tertiary)] hover:bg-[var(--cds-button-tertiary-hover)] hover:text-[var(--cds-text-on-color)] active:bg-[var(--cds-button-tertiary-active)] active:text-[var(--cds-text-on-color)] focus-visible:bg-[var(--cds-button-tertiary)] focus-visible:text-[var(--cds-text-on-color)] ${selected}`,
-  ghost: `${focusRing} bg-transparent text-[var(--cds-link-primary)] hover:bg-[var(--cds-background-hover)] hover:text-[var(--cds-link-primary-hover)] active:bg-[var(--cds-background-active)] ${selected}`,
-  danger: `${focusRing} bg-[var(--cds-button-danger-primary)] text-[var(--cds-text-on-color)] hover:bg-[var(--cds-button-danger-hover)] active:bg-[var(--cds-button-danger-active)]`,
-  "danger-tertiary": `${focusRing} border border-[var(--cds-button-danger-secondary)] bg-transparent text-[var(--cds-button-danger-secondary)] hover:bg-[var(--cds-button-danger-hover)] hover:text-[var(--cds-text-on-color)] active:bg-[var(--cds-button-danger-active)] active:text-[var(--cds-text-on-color)]`,
-  "danger-ghost": `${focusRing} bg-transparent text-[var(--cds-button-danger-secondary)] hover:bg-[var(--cds-button-danger-hover)] hover:text-[var(--cds-text-on-color)] active:bg-[var(--cds-button-danger-active)] active:text-[var(--cds-text-on-color)]`,
-  inverse: `${focusRing} bg-[var(--cds-text-on-color)] text-[var(--cds-color-blue-70)] hover:bg-[var(--cds-color-blue-10)] active:bg-[var(--cds-color-blue-20)]`,
+  primary: `${focusRing} bg-[var(--gds-button-primary)] text-[var(--gds-text-on-color)] hover:bg-[var(--gds-button-primary-hover)] active:bg-[var(--gds-button-primary-active)]`,
+  secondary: `${focusRing} bg-[var(--gds-button-secondary)] text-[var(--gds-text-on-color)] hover:bg-[var(--gds-button-secondary-hover)] active:bg-[var(--gds-button-secondary-active)]`,
+  soft: `${focusRing} bg-[var(--gds-color-blue-20)] text-[var(--gds-color-blue-70)] hover:bg-[var(--gds-color-blue-30)] hover:text-[var(--gds-color-blue-80)] active:bg-[var(--gds-color-blue-40)] active:text-[var(--gds-color-blue-80)]`,
+  tertiary: `${focusRing} border border-[var(--gds-button-tertiary)] bg-transparent text-[var(--gds-button-tertiary)] hover:bg-[var(--gds-button-tertiary-hover)] hover:text-[var(--gds-text-on-color)] active:bg-[var(--gds-button-tertiary-active)] active:text-[var(--gds-text-on-color)] focus-visible:bg-[var(--gds-button-tertiary)] focus-visible:text-[var(--gds-text-on-color)] ${selected}`,
+  ghost: `${focusRing} bg-transparent text-[var(--gds-link-primary)] hover:bg-[var(--gds-background-hover)] hover:text-[var(--gds-link-primary-hover)] active:bg-[var(--gds-background-active)] ${selected}`,
+  danger: `${focusRing} bg-[var(--gds-button-danger-primary)] text-[var(--gds-text-on-color)] hover:bg-[var(--gds-button-danger-hover)] active:bg-[var(--gds-button-danger-active)]`,
+  "danger-tertiary": `${focusRing} border border-[var(--gds-button-danger-secondary)] bg-transparent text-[var(--gds-button-danger-secondary)] hover:bg-[var(--gds-button-danger-hover)] hover:text-[var(--gds-text-on-color)] active:bg-[var(--gds-button-danger-active)] active:text-[var(--gds-text-on-color)]`,
+  "danger-ghost": `${focusRing} bg-transparent text-[var(--gds-button-danger-secondary)] hover:bg-[var(--gds-button-danger-hover)] hover:text-[var(--gds-text-on-color)] active:bg-[var(--gds-button-danger-active)] active:text-[var(--gds-text-on-color)]`,
+  inverse: `${focusRing} bg-[var(--gds-text-on-color)] text-[var(--gds-color-blue-70)] hover:bg-[var(--gds-color-blue-10)] active:bg-[var(--gds-color-blue-20)]`,
   // Filled when hovered or focused, like tertiary: the blue focus ring then shows on white.
-  "inverse-tertiary": `${focusRing} border border-[var(--cds-text-on-color)] bg-transparent text-[var(--cds-text-on-color)] hover:bg-[var(--cds-text-on-color)] hover:text-[var(--cds-color-blue-70)] active:bg-[var(--cds-color-blue-20)] active:text-[var(--cds-color-blue-70)] focus-visible:bg-[var(--cds-text-on-color)] focus-visible:text-[var(--cds-color-blue-70)] ${selectedInverse}`,
+  "inverse-tertiary": `${focusRing} border border-[var(--gds-text-on-color)] bg-transparent text-[var(--gds-text-on-color)] hover:bg-[var(--gds-text-on-color)] hover:text-[var(--gds-color-blue-70)] active:bg-[var(--gds-color-blue-20)] active:text-[var(--gds-color-blue-70)] focus-visible:bg-[var(--gds-text-on-color)] focus-visible:text-[var(--gds-color-blue-70)] ${selectedInverse}`,
   // Darkens on hover: a lighter fill would drop white text on blue 60 below 4.5:1.
-  "inverse-ghost": `focus-visible:shadow-[inset_0_0_0_2px_var(--cds-focus-inverse)] bg-transparent text-[var(--cds-text-on-color)] underline-offset-4 hover:bg-black/20 hover:underline active:bg-black/30 ${selectedInverse}`,
+  "inverse-ghost": `focus-visible:shadow-[inset_0_0_0_2px_var(--gds-focus-inverse)] bg-transparent text-[var(--gds-text-on-color)] underline-offset-4 hover:bg-black/20 hover:underline active:bg-black/30 ${selectedInverse}`,
 } as const
 
 const buttonVariants = cva(
-  `group/button relative inline-flex shrink-0 items-center justify-center gap-2 font-sans text-[length:var(--cds-body-compact-01-font-size)] leading-[var(--cds-body-compact-01-line-height)] font-normal whitespace-nowrap select-none transition-colors duration-[var(--cds-duration-fast-01)] ease-[var(--cds-easing-standard-productive)] outline-none disabled:cursor-not-allowed disabled:not-data-loading:border-transparent disabled:not-data-loading:bg-[var(--cds-button-disabled)] disabled:not-data-loading:text-[var(--cds-text-on-color-disabled)] data-loading:pointer-events-none data-loading:[&>svg:not([data-slot=carbon-button-spinner])]:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4`,
+  `group/button relative inline-flex shrink-0 items-center justify-center gap-2 font-sans text-[length:var(--gds-body-compact-01-font-size)] leading-[var(--gds-body-compact-01-line-height)] font-normal whitespace-nowrap select-none transition-colors duration-[var(--gds-duration-fast-01)] ease-[var(--gds-easing-standard-productive)] outline-none disabled:cursor-not-allowed disabled:not-data-loading:border-transparent disabled:not-data-loading:bg-[var(--gds-button-disabled)] disabled:not-data-loading:text-[var(--gds-text-on-color-disabled)] data-loading:pointer-events-none data-loading:[&>svg:not([data-slot=carbon-button-spinner])]:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4`,
   {
     variants: {
       variant: {
@@ -47,7 +47,7 @@ const buttonVariants = cva(
         default: kinds.primary,
         outline: kinds.tertiary,
         destructive: kinds.danger,
-        link: `${focusRing} h-auto bg-transparent p-0 text-[var(--cds-link-primary)] underline-offset-4 hover:text-[var(--cds-link-primary-hover)] hover:underline`,
+        link: `${focusRing} h-auto bg-transparent p-0 text-[var(--gds-link-primary)] underline-offset-4 hover:text-[var(--gds-link-primary-hover)] hover:underline`,
       },
       size: {
         sm: "h-8 px-4",
@@ -66,7 +66,7 @@ const buttonVariants = cva(
       },
     },
     compoundVariants: [
-      { variant: ["ghost", "danger-ghost", "link"], className: "disabled:not-data-loading:bg-transparent disabled:not-data-loading:text-[var(--cds-text-disabled)]" },
+      { variant: ["ghost", "danger-ghost", "link"], className: "disabled:not-data-loading:bg-transparent disabled:not-data-loading:text-[var(--gds-text-disabled)]" },
       { variant: ["inverse-tertiary", "inverse-ghost"], className: "disabled:not-data-loading:bg-transparent disabled:not-data-loading:text-white/50" },
       { variant: "inverse-tertiary", className: "disabled:not-data-loading:border-white/50" },
       { variant: "link", size: ["sm", "md", "lg", "xl", "default", "xs"], className: "h-auto px-0 pt-0" },
