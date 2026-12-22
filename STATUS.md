@@ -13,7 +13,6 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 | --- | --- |
 | Move Medular's apps to `@gemmasol/ui` | Proposed (start with clinicas-medular, app by app); not approved |
 | Publish the npm package (registry) | Not chosen; the package is `private: true` and handed over as a file |
-| `Toggle` square instead of rounded | Owner asked; recommendation was to keep it rounded (Carbon); no answer yet, nothing changed |
 
 ## Known issues
 
@@ -27,6 +26,7 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 
 ### 2026-12-22
 
+- Decision (owner): `Toggle` stays rounded, as in Carbon; only avatars, radios, toggles and colour dots are round.
 - Introduction: GEMMASOL (gemmasol.cv), the products (medular.cv, app.medular.cv, medularclinicas.cv), why the system exists (a shared, accessible design for digital services, which Cabo Verde does not have), what it brings, the rules, contact and maintainer.
 - Storybook on GitHub Pages through a workflow; the repository made public under Apache 2.0, with the owner's GitHub account as author of every commit.
 - `SiteBar` and `SiteBarAction`: a tab per site of the organisation above the header, the current site's options on the right; on phones the tabs scroll to the current one.
