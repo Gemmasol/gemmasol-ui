@@ -31,12 +31,15 @@ type Story = StoryObj<typeof meta>;
 export const Columns: Story = {};
 export const Empty: Story = { args: { categories: [], series: [] } };
 export const Line: Story = {
+  parameters: { controls: { disable: true } },
   render: () => <Tile title="Saldo por dia"><LineChart label="Saldo por dia" categories={days} series={{ key: "saldo", name: "Saldo", colour: chartColours.balance, values: [160_000, 168_500, 162_000, 176_000, 185_800, 178_800, 182_000] }} /></Tile>,
 };
 export const Bars: Story = {
+  parameters: { controls: { disable: true } },
   render: () => <Tile title="Por categoria"><BarList label="Por categoria" colour={chartColours.entries} rows={[{ label: "Serviços", value: 61_000 }, { label: "Formação", value: 18_200 }, { label: "Vendas", value: 5_000 }]} /></Tile>,
 };
 export const Stats: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="grid gap-px sm:grid-cols-3">
       <StatTile label="Entradas" value={formatCve(84_200)} delta={{ text: "+12% vs. período anterior", trend: "up", good: true }} />
@@ -46,4 +49,4 @@ export const Stats: Story = {
   ),
 };
 /** A null is a gap in the measurements. */
-export const Sparklines: Story = { render: () => <Sparkline label="De 4,4 a 7,8" values={[4.4, null, 6.7, 7.8]} /> };
+export const Sparklines: Story = { parameters: { controls: { disable: true } }, render: () => <Sparkline label="De 4,4 a 7,8" values={[4.4, null, 6.7, 7.8]} /> };

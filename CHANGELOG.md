@@ -10,6 +10,11 @@ First version, extracted from the Carbon components of the Medular monorepo (`@m
 
 ### Added
 
+- `Modal` and `DialogContent`: `status` (`neutral`, `info`, `success`, `warning`, `danger`). Any status but `neutral` draws a rule and an icon on the panel and is read before the title; `success`, `warning` and `danger` also light the backdrop from the top. Colours in `--gds-status-*`.
+- `Modal`: `tertiaryText` and `onTertiary`, a third action. A modal taller than the screen keeps its title, footer and close button in place while the content scrolls.
+- `LinkList` (`templates/link-list`): a directory of destinations, one per row, with a title link, a description and a chevron; in Storybook under _Templates_.
+- Storybook: stories that draw their own content (galleries, whole pages) no longer show the Controls panel, which was empty or did nothing there.
+- Toasts slide in (not under reduced motion); the success icon of notifications and toasts is one shade darker, for contrast.
 - `Button`: the kinds `soft`, `inverse`, `inverse-tertiary` and `inverse-ghost`; the states `loading` (with `loadingText`) and `selected`; the size `xl` (64 px, modal footers).
 - `Button`: `icon`, an icon after the text, as in Carbon; the text goes to the left edge and the spinner takes the icon's place while `loading`. It also works with `asChild`.
 - Storybook: _Sign in_, a sign-in form in one and two steps, with the submit button filling the width.
@@ -22,6 +27,7 @@ First version, extracted from the Carbon components of the Medular monorepo (`@m
 - `OtpField`: a one-time code, one box per character, with paste and the phone's SMS autofill.
 - `DateRangePicker`: one field showing the interval with a configurable joiner, a dropdown for linked start and end dates and optional 24-hour times, interval validation, and separate local form values.
 - `MegaNavigation`: the `link` prop, for the framework's link.
+- Public site: static pages in Portuguese for the components by use case and for development and maintenance, `sitemap.xml`, `llms.txt`, and a title and description for Storybook.
 - Storybook, with stories for every component and the tokens. The test suite renders each story and checks it with axe.
 - Templates for websites, in `@gemmasol/ui/templates/*`: `Section`, `Hero`, `HeroSlider`, cards (feature, media, person, testimonial, pricing), `BentoGrid`, `CardRow`, `MediaText`, `CheckList`, `Faq`, `LogoCloud`, `NewsletterForm`, `ContactDetails`, `Breadcrumbs` and `SiteFooter`. Storybook shows three whole pages made of them.
 - `npm run export`: the package as one file, to hand over by hand.

@@ -21,11 +21,13 @@ export const Disabled: Story = { args: { disabled: true, defaultValue: "Inês Lo
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: "Inês Lopes" } };
 
 export const Multiline: Story = {
+  parameters: { controls: { disable: true } },
   render: () => <TextAreaField id="notas" label="Observações" rows={3} hint="Até 500 caracteres." />,
 };
 
 /** `Field` gives the label and the message to any control. */
 export const FieldWithControl: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="grid gap-4">
       <Field id="pesquisa" label="Pesquisa" hint="Nome ou telefone."><TextInput id="pesquisa" type="search" aria-describedby="pesquisa-hint" /></Field>
@@ -36,11 +38,13 @@ export const FieldWithControl: Story = {
 };
 
 export const NumberField: Story = {
+  parameters: { controls: { disable: true } },
   name: "Number",
   render: () => <Field id="quantidade" label="Quantidade"><NumberInput id="quantidade" name="quantidade" defaultValue={2} min={1} max={10} /></Field>,
 };
 
 /** Whole escudos: accepts digits only and submits them without spaces. */
 export const Money: Story = {
+  parameters: { controls: { disable: true } },
   render: () => <Field id="valor" label="Valor"><MoneyInput id="valor" name="valor" defaultValue="2500" /></Field>,
 };

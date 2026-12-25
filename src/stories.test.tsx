@@ -21,6 +21,22 @@ describe.each(Object.entries(modules))("%s", (_file, module) => {
   });
 });
 
+/** A story that draws its own content ignores the controls: the panel would be empty or do nothing. */
+type Exported = { render?: (...args: never[]) => unknown; parameters?: { controls?: { disable?: boolean } } };
+
+describe("controls", () => {
+  it("are off in every story whose render takes no args", () => {
+    const wrong = Object.entries(modules).flatMap(([file, module]) => {
+      const { default: meta, ...stories } = module as unknown as Record<string, Exported> & { default: Exported };
+      return Object.entries(stories)
+        .filter(([, story]) => (story.render ?? meta.render)?.length === 0)
+        .filter(([, story]) => !(story.parameters?.controls ?? meta.parameters?.controls)?.disable)
+        .map(([name]) => `${file}: ${name}`);
+    });
+    expect(wrong).toEqual([]);
+  });
+});
+
 /** Values and classes other modules use, with nothing to show by themselves. */
 const SUPPORT = ["colors", "field-styles", "check-list"];
 

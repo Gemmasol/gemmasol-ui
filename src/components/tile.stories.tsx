@@ -18,5 +18,6 @@ export const Default: Story = {};
 export const WithActions: Story = { args: { actions: <Button size="sm" variant="ghost"><Pencil aria-hidden="true" />Alterar</Button> } };
 /** A call to action on public pages: one per page at most. */
 export const Gradient: Story = {
+  parameters: { controls: { disable: true } },
   render: () => <GradientTile align="center" title="Pronto para começar?" description="Mostramos-lhe o produto em 30 minutos." actions={<><Button size="lg" variant="inverse">Pedir demonstração</Button><Button size="lg" variant="inverse-tertiary">Ver preços</Button></>} />,
 };

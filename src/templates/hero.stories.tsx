@@ -36,6 +36,6 @@ const slides = [
 ];
 
 /** Each progress fills with the time and goes to its slide when pressed. Below `md`, only the lines. */
-export const Slides: Story = { render: () => <HeroSlider label="Destaques" slides={slides} /> };
+export const Slides: Story = { parameters: { controls: { disable: true } }, render: () => <HeroSlider label="Destaques" slides={slides} /> };
 /** `interval={0}`: only the visitor moves them. */
-export const SlidesManual: Story = { render: () => <HeroSlider label="Destaques" slides={slides} interval={0} /> };
+export const SlidesManual: Story = { parameters: { controls: { disable: true } }, render: () => <HeroSlider label="Destaques" slides={slides} interval={0} /> };

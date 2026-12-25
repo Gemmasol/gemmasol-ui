@@ -16,7 +16,7 @@ const styles: Record<ToastKind, { rule: string; fill: string; icon: string; Icon
   default: { rule: "border-l-[var(--gds-border-inverse)]", fill: "bg-[var(--gds-layer-01)]", icon: "text-[var(--gds-icon-primary)]", Icon: Bell },
   info: { rule: "border-l-[var(--gds-support-info)]", fill: "bg-[var(--gds-notification-background-info)]", icon: "text-[var(--gds-support-info)]", Icon: Info },
   warning: { rule: "border-l-[var(--gds-support-warning)]", fill: "bg-[var(--gds-notification-background-warning)]", icon: "text-[var(--gds-color-yellow-80)]", Icon: TriangleAlert },
-  success: { rule: "border-l-[var(--gds-support-success)]", fill: "bg-[var(--gds-notification-background-success)]", icon: "text-[var(--gds-support-success)]", Icon: CircleCheck },
+  success: { rule: "border-l-[var(--gds-support-success)]", fill: "bg-[var(--gds-notification-background-success)]", icon: "text-[var(--gds-color-green-60)]", Icon: CircleCheck },
 }
 
 type ToastProps = {
@@ -100,7 +100,7 @@ function TimedToast({ entry: { id, timeout = 5000, ...props }, dismiss }: { entr
   }, [timeout, paused, dismiss, id])
 
   return (
-    <div className="pointer-events-auto" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+    <div className="pointer-events-auto motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-4 motion-safe:duration-[var(--gds-duration-moderate-02)]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       <ToastNotification {...props} onClose={() => dismiss(id)} />
     </div>
   )

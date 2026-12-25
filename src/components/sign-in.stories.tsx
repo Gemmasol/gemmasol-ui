@@ -13,6 +13,7 @@ import { InlineNotification } from "./notification.js";
  * button with the text on the left too.
  */
 const meta = {
+  parameters: { controls: { disable: true } },
   title: "Forms/Sign in",
   decorators: [(Story) => <div className="max-w-sm bg-[var(--gds-layer-01)] p-6 sm:p-8"><Story /></div>],
 } satisfies Meta;

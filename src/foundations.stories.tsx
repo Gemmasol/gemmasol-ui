@@ -10,7 +10,7 @@ const roles = ["background", "layer-01", "layer-02", "layer-accent-01", "field-0
 const typeStyles = all.filter(({ name }) => name.endsWith("-font-size")).map(({ name, value }) => ({ style: name.replace(/-font-size$/, ""), value }));
 const spacing = all.filter(({ name }) => /^spacing-\d+$/.test(name));
 
-const meta = { title: "Foundations/Tokens" } satisfies Meta;
+const meta = { parameters: { controls: { disable: true } }, title: "Foundations/Tokens" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

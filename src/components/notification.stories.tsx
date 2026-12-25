@@ -14,6 +14,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 /** Errors are announced at once (`role="alert"`), the rest politely. */
 export const Kinds: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="grid gap-3">
       <InlineNotification kind="error" title="Não foi possível guardar.">Verifique a ligação e tente outra vez.</InlineNotification>

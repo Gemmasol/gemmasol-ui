@@ -19,6 +19,7 @@ const icons: { normal: SvgIconName; duotone: SvgIconName }[] = [
 ]
 
 export const AllIcons: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex flex-wrap gap-8">
       {icons.map(({ normal, duotone }) => (

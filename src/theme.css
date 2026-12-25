@@ -423,6 +423,39 @@
   }
 }
 
+/* Status of a moment (the Modal's `status`): the accent rule and icon on the panel, and the light that
+   falls from the top of the backdrop. `neutral` has none of them; `info` has no light, because in Carbon
+   a blue glow means AI. */
+@layer components {
+  [data-status="info"] {
+    --gds-status-accent: var(--gds-support-info);
+    --gds-status-icon: var(--gds-support-info);
+  }
+  [data-status="success"] {
+    --gds-status-accent: var(--gds-support-success);
+    --gds-status-icon: var(--gds-support-success);
+    --gds-status-glow: var(--gds-color-green-50);
+  }
+  [data-status="warning"] {
+    --gds-status-accent: var(--gds-support-warning);
+    --gds-status-icon: var(--gds-color-yellow-70);
+    --gds-status-glow: var(--gds-color-yellow-30);
+  }
+  [data-status="danger"] {
+    --gds-status-accent: var(--gds-support-error);
+    --gds-status-icon: var(--gds-support-error);
+    --gds-status-glow: var(--gds-color-red-60);
+  }
+  [data-slot="carbon-modal-overlay"]:not([data-status="neutral"], [data-status="info"]) {
+    background-image: radial-gradient(
+      ellipse 80% 75% at 50% 0%,
+      color-mix(in srgb, var(--gds-status-glow) 60%, transparent),
+      color-mix(in srgb, var(--gds-status-glow) 20%, transparent) 45%,
+      transparent 100%
+    );
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

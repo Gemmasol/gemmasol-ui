@@ -106,10 +106,13 @@ function RowActions() {
 }
 
 /** Row actions in a table: a destructive one asks for confirmation in a danger `Modal`. */
-export const InATable: Story = { render: () => <RowActions /> };
+export const InATable: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => <RowActions /> };
 
 /** The parts, for another trigger or groups with a heading. */
 export const Composed: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>

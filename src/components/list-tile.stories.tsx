@@ -22,6 +22,7 @@ export const Danger: Story = { args: { title: "Eliminar conta", description: "Ap
 
 /** In a `RecordList`, each tile is a list item (`as="li"`); a link keeps the whole row clickable. */
 export const InAList: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <RecordList className="max-w-md">
       <ListTile as="li" size="lg" leading={<UserRound aria-hidden="true" />} title="Ana Fortes" description="Administração" trailing={<Tag type="green">Ativo</Tag>} />
@@ -34,6 +35,7 @@ export const InAList: Story = {
 };
 
 export const Sizes: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="grid max-w-md gap-2 bg-[var(--gds-layer-01)]">
       <ListTile size="sm" title="Pequeno, 32 px" />

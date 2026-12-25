@@ -28,7 +28,7 @@ function Selectable() {
 }
 
 /** With `onSelect`, reachable steps are buttons. */
-export const WithSelection: Story = { render: () => <Selectable /> };
+export const WithSelection: Story = { parameters: { controls: { disable: true } }, render: () => <Selectable /> };
 
 /** Greyed out and never a button. Disabled text is exempt from the contrast rule (WCAG 1.4.3). */
 export const DisabledStep: Story = {
@@ -38,6 +38,7 @@ export const DisabledStep: Story = {
 
 /** Informational only: what happens next. */
 export const Steps: Story = {
+  parameters: { controls: { disable: true } },
   name: "StepList",
   render: () => <StepList steps={[{ title: "Envie o pedido", description: "Demora cerca de 2 minutos." }, { title: "Confirmamos os dados", description: "Respondemos no dia útil seguinte." }, { title: "Comece a usar" }]} />,
 };
