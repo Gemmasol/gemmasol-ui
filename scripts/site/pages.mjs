@@ -50,7 +50,7 @@ function page({ base, path, title, summary, body }) {
 <nav aria-label="Principal">
 <a href="../componentes/">Componentes</a>
 <a href="../desenvolvimento/">Desenvolvimento e manutenção</a>
-<a href="../">Storybook</a>
+<a href="../">Catálogo</a>
 </nav>
 </header>
 <main>
@@ -83,7 +83,7 @@ function componentsPage(base, guide) {
     title: "Componentes React e casos de uso | @gemmasol/ui",
     summary: "O que se pode construir com o @gemmasol/ui: formulários, tabelas, gráficos, navegação e blocos para sites, por caso de uso.",
     body: `<h1>Componentes e casos de uso</h1>
-<p class="lead">Encontre o que precisa de fazer e veja o componente a funcionar no Storybook. São componentes React 19, com textos em português europeu e acessibilidade verificada.</p>
+<p class="lead">Encontre o que precisa de fazer e veja o componente a funcionar no catálogo. São componentes React 19, com textos em português europeu e acessibilidade verificada.</p>
 ${body}
 <p class="action"><a class="button" href="${MAILTO}">Fale connosco sobre o seu projeto</a></p>`,
   });

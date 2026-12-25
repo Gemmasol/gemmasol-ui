@@ -12,6 +12,8 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 
 - **Public pages (2026-12-25):** `build:storybook` also writes `componentes/`, `desenvolvimento/` (both in Portuguese, with GEMMASOL's and the maintainer's contacts), `sitemap.xml` and `llms.txt`, and describes Storybook's page (`scripts/site`). Published on `main` (2026-12-25). Next (owner): send the sitemap in Google Search Console (owner). Open: a sharing image (`og:image`), the domain `ui.gemmasol.cv` (then change `homepage` in `package.json`). The clinics address is `redemedular.cv`; `medularclinicas.cv` no longer exists (owner, 2026-12-25). `npm run dev` serves the public pages too.
 
+- The catalogue names the product instead of Storybook: tab titles (`Actions / Button | @gemmasol/ui`, `.storybook/title.ts`, rewritten in `manager.ts` because Storybook hard-codes "⋅ Storybook") and the sidebar brand; the public pages say "Catálogo" (2026-12-25). Published on `main`. The favicon is still Storybook's.
+
 ## Open decisions (the owner's)
 
 | Decision | State |
