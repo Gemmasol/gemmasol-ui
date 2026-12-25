@@ -50,6 +50,7 @@ export const StatusDanger: Story = { args: { status: "danger", kind: "danger", t
 
 /** The parts, for a modal with its own content such as a form. */
 export const DialogWithForm: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <Dialog>
       <DialogTrigger asChild><Button>Convidar pessoa</Button></DialogTrigger>

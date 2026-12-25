@@ -8,6 +8,7 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 - **Public:** https://github.com/Gemmasol/gemmasol-ui (Apache 2.0), Storybook at https://gemmasol.github.io/gemmasol-ui/, redeployed on every push to `main`.
 - **Direction (owner, 2026-12-25):** the system should be emotional, in proportion: only a modal's `status` (`success`, `warning`, `danger`) lights the backdrop; `info` has no light (a blue glow reads as Carbon's AI); notifications and toasts stay flat. Rule in the Introduction. Committed on `develop`, not pushed.
 - `Modal` takes a third button, and tall modals keep title, footer and × in place (2026-12-25); committed on `develop`, not pushed.
+- `LinkList` template for directories of services, and no Controls panel on stories with fixed content (2026-12-25); committed on `develop`, not pushed.
 
 ## Open decisions (the owner's)
 

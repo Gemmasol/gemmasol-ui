@@ -18,11 +18,12 @@ import { CardGrid, FeatureCard, MediaCard, TestimonialCard } from "./cards.js";
 import { ContactDetails } from "./contact-details.js";
 import { Faq } from "./faq.js";
 import { Hero } from "./hero.js";
+import { LinkList } from "./link-list.js";
 import { Section, SectionHeading } from "./section.js";
 import { SiteFooter } from "./site-footer.js";
 
 /** Whole pages made only of the components and templates, to copy and fill in. */
-const meta = { title: "Templates/Pages", parameters: { layout: "fullscreen", docs: { story: { inline: false, height: "720px" } } } } satisfies Meta;
+const meta = { title: "Templates/Pages", parameters: { controls: { disable: true }, layout: "fullscreen", docs: { story: { inline: false, height: "720px" } } } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
@@ -53,6 +54,21 @@ export const Home: Story = {
       <Section tone="layer" aria-label="Clientes"><CardGrid columns={2}><TestimonialCard name="Nome do cliente" role="Cargo, Empresa">«Uma frase curta e concreta.»</TestimonialCard><TestimonialCard name="Nome da cliente" role="Cargo, Empresa">«Outra frase, com um resultado.»</TestimonialCard></CardGrid></Section>
       <Section title="Perguntas frequentes"><Faq items={[{ question: "Quanto demora um orçamento?", answer: "Cinco dias úteis depois da visita." }, { question: "Que garantia dão?", answer: "Dois anos, por escrito." }]} /></Section>
       <Section aria-label="Começar" className="pt-0 sm:pt-0"><GradientTile align="center" title="Vamos ver o seu espaço?" description="A visita não tem custos." actions={<Button asChild size="lg" variant="inverse"><a href="#contacto">Marcar visita</a></Button>} /></Section>
+    </Page>
+  ),
+};
+
+/** A public service's directory: the page's title, then where to go. */
+export const Directory: Story = {
+  render: () => (
+    <Page current="Serviços">
+      <Section tone="layer" aria-label="Atividade">
+        <div className="max-w-3xl">
+          <Breadcrumbs items={[{ label: "Início", href: "#inicio" }, { label: "Atividade" }]} />
+          <SectionHeading as="h1" title="Atividade do município" description="Saiba o que a câmara está a fazer." className="mt-6 mb-6" />
+          <LinkList as="h2" items={[{ title: "Serviços municipais", description: "Departamentos, gabinetes e contactos.", href: "#servicos" }, { title: "Notícias", description: "Notícias, comunicados e avisos.", href: "#noticias" }, { title: "Regulamentos", description: "Regulamentos, posturas e taxas.", href: "#regulamentos" }]} />
+        </div>
+      </Section>
     </Page>
   ),
 };

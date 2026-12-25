@@ -55,8 +55,9 @@ function Searchable() {
   );
 }
 
-export const WithToolbar: Story = { render: () => <Searchable /> };
+export const WithToolbar: Story = { parameters: { controls: { disable: true } }, render: () => <Searchable /> };
 export const Empty: Story = {
+  parameters: { controls: { disable: true } },
   name: "EmptyState",
   render: () => <EmptyState icon={<Inbox />} title="Ainda não há registos" action={<Button>Criar o primeiro</Button>}>Os registos criados pela equipa aparecem aqui.</EmptyState>,
 };

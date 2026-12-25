@@ -25,7 +25,7 @@ const meta = {
   title: "Navigation/Shell",
   component: ShellHeader,
   subcomponents: { HeaderName, HeaderSearch, HeaderActions, HeaderGlobalAction, SideNav, SideNavLink, SideNavDrawer } as never,
-  parameters: { layout: "fullscreen", docs: { story: { inline: false, height: "420px" } } },
+  parameters: { controls: { disable: true }, layout: "fullscreen", docs: { story: { inline: false, height: "420px" } } },
 } satisfies Meta<typeof ShellHeader>;
 export default meta;
 

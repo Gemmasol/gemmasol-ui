@@ -21,6 +21,7 @@ export const Primary: Story = {};
 
 /** One primary per area; the others step down from it: secondary, soft, tertiary, ghost. */
 export const Kinds: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex flex-wrap gap-3">
       <Button>Guardar</Button>
@@ -40,6 +41,7 @@ const surfaces = [["Azul", "bg-[var(--gds-color-blue-60)]"], ["Escuro", "bg-[var
 
 /** Only on a blue or dark surface: a call to action, a dark header. */
 export const Inverse: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="grid gap-4">
       {surfaces.map(([name, background]) => (
@@ -58,6 +60,7 @@ export const Inverse: Story = {
 
 /** The spinner takes the icon's place and a second press does nothing. */
 export const Loading: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex flex-wrap gap-3">
       <Button icon={Plus} loading loadingText="A guardar…">Guardar</Button>
@@ -79,10 +82,11 @@ function Filters() {
 }
 
 /** A filter or a view that is on or off. Announced with `aria-pressed`. */
-export const Selected: Story = { render: () => <Filters /> };
+export const Selected: Story = { parameters: { controls: { disable: true } }, render: () => <Filters /> };
 
 /** 32, 40 (default), 48 and 64 px. The last is for modal footers: its text sits at the top left. */
 export const Sizes: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
       <Button size="sm">Pequeno</Button>
@@ -95,6 +99,7 @@ export const Sizes: Story = {
 
 /** `icon` goes after the text, as in Carbon. For an icon alone, use `IconButton`. */
 export const WithIcon: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex flex-wrap gap-3">
       <Button icon={Plus}>Novo registo</Button>
@@ -105,6 +110,7 @@ export const WithIcon: Story = {
 
 /** Filling the width, as in a sign-in form: the text on the left edge, the icon on the right. */
 export const FullWidth: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="grid max-w-sm gap-4">
       <Button size="lg" icon={ArrowRight} className="w-full">Entrar</Button>
@@ -115,6 +121,7 @@ export const FullWidth: Story = {
 };
 
 export const Disabled: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex flex-wrap gap-3">
       <Button disabled>Guardar</Button>

@@ -10,7 +10,7 @@ import { Placeholder } from "../testing/placeholder.js";
 import { CardRow } from "./card-row.js";
 import { BentoGrid, CardGrid, FeatureCard, MediaCard, PersonCard, PricingCard, SplitImageCard, SplitImageCardSkeleton, TestimonialCard } from "./cards.js";
 
-const meta = { title: "Templates/Cards", component: FeatureCard, subcomponents: { MediaCard, PersonCard, TestimonialCard, PricingCard, SplitImageCard, SplitImageCardSkeleton, CardGrid, BentoGrid, CardRow } as never, args: { title: "Marcações online" } } satisfies Meta<typeof FeatureCard>;
+const meta = { parameters: { controls: { disable: true } }, title: "Templates/Cards", component: FeatureCard, subcomponents: { MediaCard, PersonCard, TestimonialCard, PricingCard, SplitImageCard, SplitImageCardSkeleton, CardGrid, BentoGrid, CardRow } as never, args: { title: "Marcações online" } } satisfies Meta<typeof FeatureCard>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

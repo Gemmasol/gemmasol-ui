@@ -198,5 +198,5 @@ function PricingCard({ name, description, price, period, features, action, highl
   )
 }
 
-export { BentoGrid, CardGrid, FeatureCard, MediaCard, PersonCard, PricingCard, SplitImageCard, SplitImageCardSkeleton, TestimonialCard }
+export { BentoGrid, CardGrid, FeatureCard, MediaCard, PersonCard, PricingCard, SplitImageCard, SplitImageCardSkeleton, TestimonialCard, cardTitle, linked }
 export type { CardProps, MediaCardProps, PersonCardProps, PricingCardProps, SplitImageCardProps, TestimonialCardProps }

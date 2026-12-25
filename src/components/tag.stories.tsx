@@ -23,10 +23,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 /** A colour never carries meaning alone: the text names it. */
-export const Colours: Story = { render: () => <div className="flex flex-wrap gap-2">{colours.map((type) => <Tag key={type} type={type}>{type}</Tag>)}</div> };
+export const Colours: Story = { parameters: { controls: { disable: true } }, render: () => <div className="flex flex-wrap gap-2">{colours.map((type) => <Tag key={type} type={type}>{type}</Tag>)}</div> };
 /** Manchester priorities, filled: the most urgent are the loudest. */
-export const Priorities: Story = { render: () => <div className="flex flex-wrap gap-2">{priorities.map(({ type, label }) => <Tag key={type} type={type}>{label}</Tag>)}</div> };
+export const Priorities: Story = { parameters: { controls: { disable: true } }, render: () => <div className="flex flex-wrap gap-2">{priorities.map(({ type, label }) => <Tag key={type} type={type}>{label}</Tag>)}</div> };
 /** `Badge` offers four tones by meaning. */
 export const Badges: Story = {
+  parameters: { controls: { disable: true } },
   render: () => <div className="flex flex-wrap gap-2"><Badge>Rascunho</Badge><Badge tone="brand">Novo</Badge><Badge tone="warning">A expirar</Badge><Badge tone="danger">Suspenso</Badge></div>,
 };

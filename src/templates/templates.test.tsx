@@ -7,6 +7,7 @@ import { Breadcrumbs } from "./breadcrumbs.js"
 import { CardGrid, FeatureCard, PersonCard, PricingCard, SplitImageCard, SplitImageCardSkeleton } from "./cards.js"
 import { Faq } from "./faq.js"
 import { HeroSlider } from "./hero-slider.js"
+import { LinkList } from "./link-list.js"
 import { MediaText } from "./media-text.js"
 import { Section } from "./section.js"
 import { SiteFooter } from "./site-footer.js"
@@ -68,6 +69,15 @@ describe("website sections", () => {
     expect(problems).toEqual([])
     expect(view.getAllByRole("link").map((link) => [link.textContent, link.hasAttribute("data-router")])).toEqual([["Início", true], ["Sobre", true], ["Termos", true]])
     expect(view.getByText("Artigo").getAttribute("aria-current")).toBe("page")
+  })
+})
+
+describe("link list", () => {
+  it("names each link by its title alone, under the heading level asked", async () => {
+    const { view, problems } = await renderWithAxe(<LinkList as="h2" link={RouterLink} items={[{ title: "Notícias", description: "Avisos.", href: "#n" }, { title: "Regulamentos", href: "#r" }]} />)
+    expect(problems).toEqual([])
+    expect(view.getAllByRole("link").map((link) => [link.textContent, link.hasAttribute("data-router")])).toEqual([["Notícias", true], ["Regulamentos", true]])
+    expect(view.getAllByRole("heading", { level: 2 })).toHaveLength(2)
   })
 })
 

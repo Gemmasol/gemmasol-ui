@@ -29,6 +29,7 @@ export const Combo: Story = { render: (args) => <Field id="pais" label="País"><
 
 /** `search` is called 200 ms after typing stops; `options` are offered before that. */
 export const ComboWithSearch: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <Field id="produto" label="Produto" hint="Experimente «papel».">
       <ComboBox
@@ -44,6 +45,7 @@ export const ComboWithSearch: Story = {
 
 /** Typed as dd/mm/aaaa or chosen in the calendar; submits `YYYY-MM-DD`. */
 export const DateField: Story = {
+  parameters: { controls: { disable: true } },
   name: "Date",
   render: () => (
     <div className="grid gap-4 sm:grid-cols-2">
@@ -56,11 +58,13 @@ export const DateField: Story = {
 
 /** 24-hour time, typed or chosen from slots of `step` minutes; submits `HH:MM`. */
 export const Time: Story = {
+  parameters: { controls: { disable: true } },
   render: () => <Field id="hora" label="Hora"><TimeInput id="hora" name="hora" defaultValue="09:30" min="08:00" max="18:00" step={15} className="w-32" /></Field>,
 };
 
 /** Date and time as one value: `YYYY-MM-DDTHH:MM`. */
 export const DateAndTime: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="grid gap-4">
       <DateTimeField id="de" name="de" label="De" defaultValue="2026-12-23T09:00" required />

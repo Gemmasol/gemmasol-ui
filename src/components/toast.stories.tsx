@@ -15,6 +15,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const Kinds: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="grid gap-3">
       <ToastNotification title="Lembrete" caption="Agora">Reunião às 15:00.</ToastNotification>
@@ -31,4 +32,4 @@ function RaiseToast() {
 }
 
 /** Put `ToastProvider` once near the root; `useToast()` raises toasts from anywhere below it. */
-export const WithProvider: Story = { render: () => <ToastProvider><RaiseToast /></ToastProvider> };
+export const WithProvider: Story = { parameters: { controls: { disable: true } }, render: () => <ToastProvider><RaiseToast /></ToastProvider> };

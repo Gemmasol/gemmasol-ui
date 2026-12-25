@@ -22,6 +22,7 @@ type Story = StoryObj<typeof meta>;
 /** Hover or focus it to see its label. */
 export const Default: Story = {};
 export const Kinds: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
       <IconButton label="Alterar"><Pencil aria-hidden="true" /></IconButton>
@@ -44,4 +45,4 @@ function Views() {
   );
 }
 
-export const Selected: Story = { render: () => <Views /> };
+export const Selected: Story = { parameters: { controls: { disable: true } }, render: () => <Views /> };
