@@ -1,0 +1,20 @@
+@font-face { font-family: "DM Sans Variable"; font-display: swap; font-weight: 100 1000; src: url(fonts/dm-sans/dm-sans-latin-wght-normal.woff2) format("woff2-variations"); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif; line-height: 1.5; background: var(--gds-background); color: var(--gds-text-primary); }
+a { color: var(--gds-link-primary); }
+a:focus-visible { outline: 2px solid var(--gds-focus); outline-offset: 2px; }
+header { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding: 1rem; border-bottom: 1px solid var(--gds-border-subtle-00); }
+header nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.brand { font-weight: 700; color: var(--gds-text-primary); text-decoration: none; }
+main, footer { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 2rem; font-weight: 300; line-height: 1.25; }
+h2 { margin-top: 3rem; font-size: 1.25rem; }
+h3 { margin: 0; font-size: 1rem; }
+.lead { font-size: 1.125rem; color: var(--gds-text-secondary); }
+.cases { padding: 0; list-style: none; }
+.cases li { padding: 1rem 0; border-top: 1px solid var(--gds-border-subtle-00); }
+.cases p { margin: 0.25rem 0 0; }
+code { font-size: 0.875rem; color: var(--gds-text-secondary); overflow-wrap: anywhere; }
+.action { margin-top: 3rem; }
+.button { display: inline-block; padding: 0.875rem 1rem; background: var(--gds-button-primary); color: var(--gds-text-on-color); text-decoration: none; }
+footer { margin-top: 3rem; border-top: 1px solid var(--gds-border-subtle-00); font-size: 0.875rem; }

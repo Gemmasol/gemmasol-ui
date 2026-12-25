@@ -1,6 +1,6 @@
 # @gemmasol/ui
 
-The design system of [GEMMASOL](https://gemmasol.cv), used by Medular ([medular.cv](https://medular.cv), [app.medular.cv](https://app.medular.cv), [medularclinicas.cv](https://medularclinicas.cv)): React 19 components on Radix and Tailwind CSS 4, following IBM Carbon v11 (light theme, DM Sans). It does not depend on `@carbon/react`. Why it exists, and its rules: the Introduction in Storybook.
+The design system of [GEMMASOL](https://gemmasol.cv), used by Medular ([medular.cv](https://medular.cv), [app.medular.cv](https://app.medular.cv), [redemedular.cv](https://redemedular.cv)): React 19 components on Radix and Tailwind CSS 4, following IBM Carbon v11 (light theme, DM Sans). It does not depend on `@carbon/react`. Why it exists, and its rules: the Introduction in Storybook.
 
 Storybook: **https://gemmasol.github.io/gemmasol-ui/**, published from `main` by [.github/workflows/storybook.yml](.github/workflows/storybook.yml) once the types and tests pass.
 
@@ -17,7 +17,7 @@ Node 22.22.2 or later (`.nvmrc`).
 | `npm run typecheck` | Types |
 | `npm run build` | The package, in `dist` |
 | `npm run export` | The package as one file to hand over, in `release` |
-| `npm run build:storybook` | The static Storybook, in `storybook-static` |
+| `npm run build:storybook` | The static Storybook and the public pages ([scripts/site](scripts/site)), in `storybook-static` |
 
 ## Use it
 
@@ -69,7 +69,7 @@ The guides are in Storybook, and in `src/guides`:
 1. `src/components/<name>.tsx`, with relative imports ending in `.js`, and `"use client"` only if it needs the browser.
 2. `src/components/<name>.stories.tsx`: its kinds and states. A test fails when a component has no story.
 3. `src/components/<name>.test.tsx` when it has behaviour: keyboard, submitted values.
-4. A row in [Which component](src/guides/components.mdx): the need, the component and its module. A test fails otherwise.
+4. A row in [Which component](src/guides/components.mdx): the need, the component and its module. A test fails otherwise. Its use case in Portuguese goes in [scripts/site/content.mjs](scripts/site/content.mjs), for the public pages.
 5. A line in [CHANGELOG.md](CHANGELOG.md), under _Unreleased_, in the same commit.
 
 Use the role tokens (`--gds-*`), never a literal colour.

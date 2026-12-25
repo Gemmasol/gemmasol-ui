@@ -6,9 +6,11 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 
 - **Version 0.1.0**, not tagged. Everything so far is in the `[0.1.0]` entry of the changelog, as the owner asked. `release/gemmasol-ui-0.1.0.tgz` (local, ignored by git) was exported again on 2026-12-22 after the `--gds-` rename and `Button` `icon`; the earlier file with the same version had `--cds-*`.
 - **Public:** https://github.com/Gemmasol/gemmasol-ui (Apache 2.0), Storybook at https://gemmasol.github.io/gemmasol-ui/, redeployed on every push to `main`.
-- **Direction (owner, 2026-12-25):** the system should be emotional, in proportion: only a modal's `status` (`success`, `warning`, `danger`) lights the backdrop; `info` has no light (a blue glow reads as Carbon's AI); notifications and toasts stay flat. Rule in the Introduction. Committed on `develop`, not pushed.
-- `Modal` takes a third button, and tall modals keep title, footer and × in place (2026-12-25); committed on `develop`, not pushed.
-- `LinkList` template for directories of services, and no Controls panel on stories with fixed content (2026-12-25); committed on `develop`, not pushed.
+- **Direction (owner, 2026-12-25):** the system should be emotional, in proportion: only a modal's `status` (`success`, `warning`, `danger`) lights the backdrop; `info` has no light (a blue glow reads as Carbon's AI); notifications and toasts stay flat. Rule in the Introduction. Published on `main` (2026-12-25).
+- `Modal` takes a third button, and tall modals keep title, footer and × in place (2026-12-25); published on `main` (2026-12-25).
+- `LinkList` template for directories of services, and no Controls panel on stories with fixed content (2026-12-25); published on `main` (2026-12-25).
+
+- **Public pages (2026-12-25):** `build:storybook` also writes `componentes/`, `desenvolvimento/` (both in Portuguese, with GEMMASOL's and the maintainer's contacts), `sitemap.xml` and `llms.txt`, and describes Storybook's page (`scripts/site`). Published on `main` (2026-12-25). Next (owner): send the sitemap in Google Search Console (owner). Open: a sharing image (`og:image`), the domain `ui.gemmasol.cv` (then change `homepage` in `package.json`). The clinics address is `redemedular.cv`; `medularclinicas.cv` no longer exists (owner, 2026-12-25). `npm run dev` serves the public pages too.
 
 ## Open decisions (the owner's)
 

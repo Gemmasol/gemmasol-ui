@@ -57,6 +57,7 @@
     "build": "node scripts/build.mjs",
     "prebuild:storybook": "npm run generate:icons",
     "build:storybook": "storybook build",
+    "postbuild:storybook": "node scripts/generate-site.mjs",
     "prepack": "npm run build",
     "export": "node scripts/export.mjs",
     "pretest": "npm run generate:icons",
