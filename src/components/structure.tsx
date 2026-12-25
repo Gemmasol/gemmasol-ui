@@ -49,7 +49,7 @@ function DialogContent({ className, children, showCloseButton = true, size = "sm
         data-slot="carbon-modal"
         data-status={status}
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto bg-[var(--gds-layer-01)] p-4 pr-12 text-[var(--gds-text-primary)] shadow-[0_2px_6px_var(--gds-shadow)] outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+          "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto scroll-pt-24 scroll-pb-20 bg-[var(--gds-layer-01)] p-4 pr-12 text-[var(--gds-text-primary)] shadow-[0_2px_6px_var(--gds-shadow)] outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
           Icon && "border-t-4 border-t-[var(--gds-status-accent)] motion-safe:data-open:zoom-in-95 motion-safe:data-open:slide-in-from-top-4 motion-safe:data-open:duration-[var(--gds-duration-moderate-02)]",
           modalWidths[size],
           bodyCompact,
@@ -57,14 +57,22 @@ function DialogContent({ className, children, showCloseButton = true, size = "sm
         )}
         {...props}
       >
-        {Icon && <Icon aria-hidden="true" data-slot="carbon-modal-status-icon" className="size-8 shrink-0 text-[var(--gds-status-icon)]" />}
+        {Icon && (
+          // A row as tall as the close button, so the icon and the × share a centre line.
+          <div className="-mt-4 -mb-2 flex h-12 shrink-0 items-center">
+            <Icon aria-hidden="true" data-slot="carbon-modal-status-icon" className="size-6 text-[var(--gds-status-icon)]" />
+          </div>
+        )}
         <DialogStatus.Provider value={status}>{children}</DialogStatus.Provider>
         {showCloseButton && (
-          <DialogPrimitive.Close asChild>
-            <Button variant="ghost" size="icon-lg" aria-label="Fechar" className="absolute top-0 right-0 text-[var(--gds-icon-primary)]">
-              <X aria-hidden="true" className="size-5" />
-            </Button>
-          </DialogPrimitive.Close>
+          // Last in the DOM, so the first field still gets the focus; `order-first` puts it at the top.
+          <div className="sticky -top-4 z-20 order-first -mx-4 -mt-4 -mr-12 h-0">
+            <DialogPrimitive.Close asChild>
+              <Button variant="ghost" size="icon-lg" aria-label="Fechar" className="absolute top-0 right-0 text-[var(--gds-icon-primary)]">
+                <X aria-hidden="true" className="size-5" />
+              </Button>
+            </DialogPrimitive.Close>
+          </div>
         )}
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
@@ -72,7 +80,7 @@ function DialogContent({ className, children, showCloseButton = true, size = "sm
 }
 
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="carbon-modal-header" className={cn("flex flex-col gap-1", className)} {...props} />
+  return <div data-slot="carbon-modal-header" className={cn("sticky -top-4 z-10 -mx-4 -mt-4 -mr-12 -mb-2 flex shrink-0 flex-col gap-1 bg-[var(--gds-layer-01)] px-4 pt-4 pr-12 pb-2", className)} {...props} />
 }
 
 function DialogTitle({ className, children, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
@@ -89,9 +97,12 @@ function DialogDescription({ className, ...props }: React.ComponentProps<typeof 
   return <DialogPrimitive.Description className={cn(bodyCompact, "text-[var(--gds-text-secondary)]", className)} {...props} />
 }
 
-/** Carbon's footer: buttons side by side, filling the width: `Button` with `size="xl"` and `className="w-full"`. */
+/**
+ * Carbon's footer: buttons side by side, filling the width: `Button` with `size="xl"` and `className="w-full"`.
+ * It stays at the foot of a tall modal. Carbon takes three buttons at most.
+ */
 function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="carbon-modal-footer" className={cn("-mx-4 -mb-4 -mr-12 mt-4 grid auto-cols-fr grid-flow-col", className)} {...props} />
+  return <div data-slot="carbon-modal-footer" className={cn("sticky -bottom-4 z-10 -mx-4 -mb-4 -mr-12 mt-4 grid shrink-0 auto-cols-fr grid-flow-col bg-[var(--gds-layer-01)]", className)} {...props} />
 }
 
 type ModalProps = {
@@ -110,12 +121,15 @@ type ModalProps = {
   primaryText?: string
   secondaryText?: string
   onPrimary?: () => void
+  /** A third action, such as going back a step: a ghost button at the other end of the footer. */
+  tertiaryText?: string
+  onTertiary?: () => void
   primaryDisabled?: boolean
   size?: keyof typeof modalWidths
   status?: ModalStatus
 }
 
-function Modal({ open, onOpenChange, label, title, description, children, kind = "transactional", primaryText = "Confirmar", secondaryText = "Cancelar", onPrimary, primaryDisabled, size = "sm", status }: ModalProps) {
+function Modal({ open, onOpenChange, label, title, description, children, kind = "transactional", primaryText = "Confirmar", secondaryText = "Cancelar", onPrimary, tertiaryText, onTertiary, primaryDisabled, size = "sm", status }: ModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent size={size} status={status} data-kind={kind}>
@@ -126,9 +140,11 @@ function Modal({ open, onOpenChange, label, title, description, children, kind =
         </DialogHeader>
         {children}
         {kind !== "passive" && (
-          <DialogFooter>
+          // With three, Carbon gives each a quarter: the ghost one alone on the left (thirds on phones).
+          <DialogFooter className={tertiaryText ? "sm:grid-flow-row sm:grid-cols-4" : undefined}>
+            {tertiaryText && <Button variant="ghost" size="xl" onClick={onTertiary} className="w-full">{tertiaryText}</Button>}
             <DialogClose asChild>
-              <Button variant="secondary" size="xl" className="w-full">{secondaryText}</Button>
+              <Button variant="secondary" size="xl" className={cn("w-full", tertiaryText && "sm:col-start-3")}>{secondaryText}</Button>
             </DialogClose>
             <Button variant={kind === "danger" ? "danger" : "primary"} size="xl" disabled={primaryDisabled} onClick={onPrimary} className="w-full">{primaryText}</Button>
           </DialogFooter>

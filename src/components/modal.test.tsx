@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, render } from "@testing-library/react"
-import { afterEach, describe, expect, it } from "vitest"
+import { cleanup, fireEvent, render } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { renderWithAxe } from "../testing/a11y.js"
 import { Modal, type ModalStatus } from "./structure.js"
@@ -26,5 +26,16 @@ describe("Modal status", () => {
       expect(part("carbon-modal-status-icon")).not.toBeNull()
       cleanup()
     }
+  })
+})
+
+describe("Modal footer", () => {
+  it("takes a third action that does not close the modal by itself", () => {
+    const onTertiary = vi.fn()
+    const onOpenChange = vi.fn()
+    const view = render(<Modal open onOpenChange={onOpenChange} title="Passo 2" tertiaryText="Anterior" onTertiary={onTertiary} />)
+    fireEvent.click(view.getByRole("button", { name: "Anterior" }))
+    expect(onTertiary).toHaveBeenCalledOnce()
+    expect(onOpenChange).not.toHaveBeenCalled()
   })
 })
