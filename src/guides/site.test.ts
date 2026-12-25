@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { sections, useCases } from "../../scripts/site/content.mjs"
 import { buildSite, describeStorybook, parseGuide } from "../../scripts/site/pages.mjs"
+import { productTitle } from "../../.storybook/title.js"
 import guide from "./components.mdx?raw"
 
 /** The static pages published beside Storybook follow the "Which component" guide. */
@@ -44,5 +45,14 @@ describe("static pages", () => {
     expect(html).toContain('<meta name="description"')
     expect(html).not.toContain("storybook - Storybook")
     expect(() => describeStorybook("<html></html>", base)).toThrow()
+  })
+
+  it("name the product, not Storybook, in the catalogue's tab titles", () => {
+    expect(productTitle("Introduction - Introduction ⋅ Storybook")).toBe("Introduction | @gemmasol/ui")
+    expect(productTitle("Guides / Which component - Which component ⋅ Storybook")).toBe("Guides / Which component | @gemmasol/ui")
+    expect(productTitle("Actions / Button - Docs ⋅ Storybook")).toBe("Actions / Button | @gemmasol/ui")
+    expect(productTitle("Actions / Button - Primary ⋅ Storybook")).toBe("Actions / Button / Primary | @gemmasol/ui")
+    expect(productTitle("Storybook")).toBe("@gemmasol/ui")
+    expect(productTitle("Actions / Button | @gemmasol/ui")).toBe("Actions / Button | @gemmasol/ui")
   })
 })

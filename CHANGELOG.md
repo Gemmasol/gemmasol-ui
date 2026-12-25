@@ -27,7 +27,7 @@ First version, extracted from the Carbon components of the Medular monorepo (`@m
 - `OtpField`: a one-time code, one box per character, with paste and the phone's SMS autofill.
 - `DateRangePicker`: one field showing the interval with a configurable joiner, a dropdown for linked start and end dates and optional 24-hour times, interval validation, and separate local form values.
 - `MegaNavigation`: the `link` prop, for the framework's link.
-- Public site: static pages in Portuguese for the components by use case and for development and maintenance, `sitemap.xml`, `llms.txt`, and a title and description for Storybook.
+- Public site: static pages in Portuguese for the components by use case and for development and maintenance, `sitemap.xml`, `llms.txt`, and a title and description for Storybook. The catalogue names the product (`@gemmasol/ui`) in its tab titles and sidebar instead of Storybook.
 - Storybook, with stories for every component and the tokens. The test suite renders each story and checks it with axe.
 - Templates for websites, in `@gemmasol/ui/templates/*`: `Section`, `Hero`, `HeroSlider`, cards (feature, media, person, testimonial, pricing), `BentoGrid`, `CardRow`, `MediaText`, `CheckList`, `Faq`, `LogoCloud`, `NewsletterForm`, `ContactDetails`, `Breadcrumbs` and `SiteFooter`. Storybook shows three whole pages made of them.
 - `npm run export`: the package as one file, to hand over by hand.
