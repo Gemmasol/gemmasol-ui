@@ -10,6 +10,8 @@ First version, extracted from the Carbon components of the Medular monorepo (`@m
 
 ### Added
 
+- `Modal` and `DialogContent`: `status` (`neutral`, `info`, `success`, `warning`, `danger`). Any status but `neutral` draws a rule and an icon on the panel and is read before the title; `success`, `warning` and `danger` also light the backdrop from the top. Colours in `--gds-status-*`.
+- Toasts slide in (not under reduced motion); the success icon of notifications and toasts is one shade darker, for contrast.
 - `Button`: the kinds `soft`, `inverse`, `inverse-tertiary` and `inverse-ghost`; the states `loading` (with `loadingText`) and `selected`; the size `xl` (64 px, modal footers).
 - `Button`: `icon`, an icon after the text, as in Carbon; the text goes to the left edge and the spinner takes the icon's place while `loading`. It also works with `asChild`.
 - Storybook: _Sign in_, a sign-in form in one and two steps, with the submit button filling the width.

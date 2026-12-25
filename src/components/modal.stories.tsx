@@ -10,7 +10,7 @@ const meta = {
   component: Modal,
   subcomponents: { Dialog, DialogContent } as never,
   args: { open: false, onOpenChange: () => {}, title: "Publicar alterações", description: "Ficam visíveis para toda a equipa.", kind: "transactional", primaryText: "Publicar", size: "sm" },
-  argTypes: { kind: { control: "select", options: ["transactional", "danger", "passive"] }, size: { control: "select", options: ["xs", "sm", "md", "lg"] }, open: { control: false } },
+  argTypes: { status: { control: "inline-radio", options: ["neutral", "info", "success", "warning", "danger"] }, kind: { control: "select", options: ["transactional", "danger", "passive"] }, size: { control: "select", options: ["xs", "sm", "md", "lg"] }, open: { control: false } },
   render: function Render(args) {
     const [open, setOpen] = useState(false);
     return (
@@ -28,6 +28,13 @@ export const Transactional: Story = {};
 export const Danger: Story = { args: { kind: "danger", label: "Relatório anual", title: "Eliminar o relatório?", description: "Esta ação não pode ser anulada.", primaryText: "Eliminar" } };
 /** Information only: no footer, closed with × or Escape. */
 export const Passive: Story = { args: { kind: "passive", title: "Sobre esta lista", description: "Mostra os registos dos últimos 30 dias." } };
+
+/** `status` says how the moment feels; `neutral` is the default and the same as without it. */
+export const Neutral: Story = { args: { status: "neutral" } };
+export const StatusInfo: Story = { args: { status: "info", kind: "passive", title: "Há uma nova versão", description: "Atualize a página quando terminar o que está a fazer." } };
+export const StatusSuccess: Story = { args: { status: "success", title: "Alterações publicadas", description: "A equipa já as pode ver.", primaryText: "Ver página", secondaryText: "Fechar" } };
+export const StatusWarning: Story = { args: { status: "warning", title: "Sair sem guardar?", description: "Perde as alterações feitas neste formulário.", primaryText: "Sair" } };
+export const StatusDanger: Story = { args: { status: "danger", kind: "danger", title: "Eliminar o relatório?", description: "Esta ação não pode ser anulada.", primaryText: "Eliminar" } };
 
 /** The parts, for a modal with its own content such as a form. */
 export const DialogWithForm: Story = {

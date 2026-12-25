@@ -6,6 +6,7 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 
 - **Version 0.1.0**, not tagged. Everything so far is in the `[0.1.0]` entry of the changelog, as the owner asked. `release/gemmasol-ui-0.1.0.tgz` (local, ignored by git) was exported again on 2026-12-22 after the `--gds-` rename and `Button` `icon`; the earlier file with the same version had `--cds-*`.
 - **Public:** https://github.com/Gemmasol/gemmasol-ui (Apache 2.0), Storybook at https://gemmasol.github.io/gemmasol-ui/, redeployed on every push to `main`.
+- **Direction (owner, 2026-12-25):** the system should be emotional, in proportion: only a modal's `status` (`success`, `warning`, `danger`) lights the backdrop; `info` has no light (a blue glow reads as Carbon's AI); notifications and toasts stay flat. Rule in the Introduction. Committed on `develop`, not pushed.
 
 ## Open decisions (the owner's)
 

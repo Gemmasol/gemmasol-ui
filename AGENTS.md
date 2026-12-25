@@ -25,6 +25,7 @@ The components came from the Medular monorepo (`@medular/ui/carbon`, sibling fol
 
 - One file per component or family in `src/components`; website blocks in `src/templates`. Relative imports end in `.js` (the build is `tsc` with NodeNext). `"use client"` only when the file needs the browser.
 - Reuse before adding: a template is built from components (`Tile`, `Button`, `StatTile`), not from new markup with the same look.
+- Status is felt in proportion to how much it interrupts: only a modal (`status`) casts light, never for `info`; what stays on the page is flat (Introduction, _Rules_).
 - Flat and square: no radius except avatars, radios, toggles and colour dots; shadows only on floating layers. Role tokens (`--gds-text-secondary`) before palette colours.
 - A new component: its file, its stories (kinds and states), a test when it has behaviour (keyboard, submitted values), its row in Which component, a line in the changelog.
 - Version: the owner keeps the work inside 0.1.0 for now ("continuar en la 0.1.0"); new lines go into the `[0.1.0]` entry. Do not bump the version without the owner.

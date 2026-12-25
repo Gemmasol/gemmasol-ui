@@ -12,7 +12,7 @@ type Kind = "error" | "warning" | "success" | "info"
 const styles: Record<Kind, { rule: string; fill: string; icon: string; Icon: typeof Info }> = {
   error: { rule: "border-l-[var(--gds-support-error)]", fill: "bg-[var(--gds-notification-background-error)]", icon: "text-[var(--gds-support-error)]", Icon: CircleAlert },
   warning: { rule: "border-l-[var(--gds-support-warning)]", fill: "bg-[var(--gds-notification-background-warning)]", icon: "text-[var(--gds-color-yellow-80)]", Icon: TriangleAlert },
-  success: { rule: "border-l-[var(--gds-support-success)]", fill: "bg-[var(--gds-notification-background-success)]", icon: "text-[var(--gds-support-success)]", Icon: CircleCheck },
+  success: { rule: "border-l-[var(--gds-support-success)]", fill: "bg-[var(--gds-notification-background-success)]", icon: "text-[var(--gds-color-green-60)]", Icon: CircleCheck },
   info: { rule: "border-l-[var(--gds-support-info)]", fill: "bg-[var(--gds-notification-background-info)]", icon: "text-[var(--gds-support-info)]", Icon: Info },
 }
 
