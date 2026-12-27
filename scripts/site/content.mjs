@@ -35,6 +35,7 @@ export const useCases = {
   DatePicker: "Pedir uma data (dd/mm/aaaa)",
   TimeInput: "Pedir uma hora (24 horas)",
   DateTimeField: "Pedir data e hora em conjunto",
+  WeekDayPicker: "Escolher um dia vendo a semana inteira, de semana em semana: o dia de uma consulta",
   DateRangePicker: "Pedir um intervalo de datas, com horas opcionais",
   OtpField: "Pedir o código de verificação enviado por SMS ou email",
   FilterBar: "Filtrar uma lista, guardando os filtros no endereço da página",

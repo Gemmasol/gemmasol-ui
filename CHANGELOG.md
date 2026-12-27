@@ -25,6 +25,7 @@ First version, extracted from the Carbon components of the Medular monorepo (`@m
 - `SiteBar`: a bar above a site's header with a tab per site of the organisation and the current site's options (`SiteBarAction`).
 - `SplitImageCard` and `SplitImageCardSkeleton`: a responsive promotional card with text and an image in equal halves, and its loading state.
 - `OtpField`: a one-time code, one box per character, with paste and the phone's SMS autofill.
+- `WeekDayPicker`: one week in view to choose a day (an appointment's day): month heading, arrows to the weeks around it, arrow keys from day to day and week to week, limits and unavailable days, Monday or Sunday first; sends `YYYY-MM-DD`.
 - `DateRangePicker`: one field showing the interval with a configurable joiner, a dropdown for linked start and end dates and optional 24-hour times, interval validation, and separate local form values.
 - `MegaNavigation`: the `link` prop, for the framework's link.
 - Public site: static pages in Portuguese for the components by use case and for development and maintenance, `sitemap.xml`, `llms.txt`, and a title and description for Storybook. The catalogue names the product (`@gemmasol/ui`) in its tab titles and sidebar instead of Storybook.
