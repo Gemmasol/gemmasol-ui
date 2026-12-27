@@ -12,6 +12,15 @@ const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent("Desenvolvimento e 
 
 export const description = "Sistema de design da GEMMASOL: componentes React acessíveis, casos de uso, e desenvolvimento e manutenção de software em Cabo Verde.";
 
+/** The shared image (.storybook/brand/og-image.png, from scripts/og-image) and the card that shows it large. */
+const shareImage = (base) => `<meta property="og:image" content="${base}og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="@gemmasol/ui, sistema de design da GEMMASOL: componentes React acessíveis, em português europeu.">
+<meta property="og:site_name" content="GEMMASOL">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">`;
+
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** The guide's tables, by section. */
@@ -41,6 +50,7 @@ function page({ base, path, title, summary, body }) {
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(summary)}">
 <meta property="og:url" content="${url}">
+${shareImage(base)}
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../site.css">
 </head>
@@ -153,7 +163,8 @@ export function describeStorybook(html, base) {
 <meta property="og:type" content="website">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
-<meta property="og:url" content="${base}">`;
+<meta property="og:url" content="${base}">
+${shareImage(base)}`;
   const links = `<noscript><h1>@gemmasol/ui</h1><p>${description}</p><p><a href="componentes/">Componentes e casos de uso</a> · <a href="desenvolvimento/">Desenvolvimento e manutenção</a> · <a href="mailto:${EMAIL}">${EMAIL}</a></p><p>Responsável pela manutenção: ${maintainerLinks}</p></noscript>`;
   if (!/<title>[^<]*<\/title>/.test(html) || !html.includes("<body>")) throw new Error("Storybook's index.html changed: no <title> or <body> to describe.");
   return html.replace(/<title>[^<]*<\/title>/, () => head).replace("<body>", () => `<body>\n${links}`);

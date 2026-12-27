@@ -47,6 +47,14 @@ describe("static pages", () => {
     expect(() => describeStorybook("<html></html>", base)).toThrow()
   })
 
+  it("share the same large image, at an absolute address", () => {
+    const files = buildSite({ base, guide })
+    for (const html of [describeStorybook("<head><title>x</title></head><body></body>", base), files["componentes/index.html"]!, files["desenvolvimento/index.html"]!]) {
+      expect(html).toContain(`<meta property="og:image" content="${base}og-image.png">`)
+      expect(html).toContain('<meta name="twitter:card" content="summary_large_image">')
+    }
+  })
+
   it("name the product, not Storybook, in the catalogue's tab titles", () => {
     expect(productTitle("Introduction - Introduction ⋅ Storybook")).toBe("Introduction | @gemmasol/ui")
     expect(productTitle("Guides / Which component - Which component ⋅ Storybook")).toBe("Guides / Which component | @gemmasol/ui")

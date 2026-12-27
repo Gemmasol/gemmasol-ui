@@ -13,7 +13,7 @@ const { name, version } = JSON.parse(readFileSync(`${root}package.json`, "utf8")
 const file = `release/${name.replace("@", "").replace("/", "-")}-${version}.tgz`;
 
 if (existsSync(root + file)) {
-  console.error(`${file} already exists. If it was handed over, raise the version first (README, "Release a version"); if not, delete it and export again.`);
+  console.error(`${file} already exists. If it was handed over, raise the version first (CONTRIBUTING.md, "Release a version"); if not, delete it and export again.`);
   process.exit(1);
 }
 mkdirSync(`${root}release`, { recursive: true });

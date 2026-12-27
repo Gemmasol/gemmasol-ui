@@ -10,11 +10,15 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 - `Modal` takes a third button, and tall modals keep title, footer and × in place (2026-12-25); published on `main` (2026-12-25).
 - `LinkList` template for directories of services, and no Controls panel on stories with fixed content (2026-12-25); published on `main` (2026-12-25).
 
-- **Public pages (2026-12-25):** `build:storybook` also writes `componentes/`, `desenvolvimento/` (both in Portuguese, with GEMMASOL's and the maintainer's contacts), `sitemap.xml` and `llms.txt`, and describes Storybook's page (`scripts/site`). Published on `main` (2026-12-25). Next (owner): send the sitemap in Google Search Console (owner). Open: a sharing image (`og:image`), the domain `ui.gemmasol.cv` (then change `homepage` in `package.json`). The clinics address is `redemedular.cv`; `medularclinicas.cv` no longer exists (owner, 2026-12-25). `npm run dev` serves the public pages too.
+- **Public pages (2026-12-25):** `build:storybook` also writes `componentes/`, `desenvolvimento/` (both in Portuguese, with GEMMASOL's and the maintainer's contacts), `sitemap.xml` and `llms.txt`, and describes Storybook's page (`scripts/site`). Published on `main` (2026-12-25). Next (owner): send the sitemap in Google Search Console (owner). Open: the domain `ui.gemmasol.cv` (then change `homepage` in `package.json`). The clinics address is `redemedular.cv`; `medularclinicas.cv` no longer exists (owner, 2026-12-25). `npm run dev` serves the public pages too.
 
 - The catalogue names the product instead of Storybook: tab titles (`Actions / Button | @gemmasol/ui`, `.storybook/title.ts`, rewritten in `manager.ts` because Storybook hard-codes "⋅ Storybook") and the sidebar brand; the public pages say "Catálogo" (2026-12-25). Published on `main`. GEMMASOL's icon is the favicon (2026-12-27, `.storybook/brand/favicon.svg`, the same file as gemmasol.cv's; published on `main`).
 
 - `WeekDayPicker` (2026-12-27): one week in view to choose a day (an appointment's day), from the owner's sketch; Monday first, Portuguese names, limits and unavailable days, keyboard across weeks, `YYYY-MM-DD` in the form. Checked in Chrome at 320–1280 px. Published on `main`. One day only; choosing several (recurring weekdays) is not built.
+
+- Sharing image (2026-12-27): `.storybook/brand/og-image.png`, 1200 × 630, from `scripts/og-image/og-image.html` (brand purple, inverted logo, one green accent, DM Sans); `og:image` and `twitter:card` on the catalogue and the public pages. Published on `main`.
+
+- README restructured for visitors (2026-12-27): what it is, why it exists (a shared base for digital services in Cabo Verde, also in the Introduction; a common language for people and AI models), principles, where it is used, getting started, guides, development and maintenance, contact. Commands, structure, components and releases moved to `CONTRIBUTING.md`. Published on `main`.
 
 ## Open decisions (the owner's)
 
