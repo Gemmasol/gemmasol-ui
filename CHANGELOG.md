@@ -28,7 +28,7 @@ First version, extracted from the Carbon components of the Medular monorepo (`@m
 - `WeekDayPicker`: one week in view to choose a day (an appointment's day): month heading, arrows to the weeks around it, arrow keys from day to day and week to week, limits and unavailable days, Monday or Sunday first; sends `YYYY-MM-DD`.
 - `DateRangePicker`: one field showing the interval with a configurable joiner, a dropdown for linked start and end dates and optional 24-hour times, interval validation, and separate local form values.
 - `MegaNavigation`: the `link` prop, for the framework's link.
-- Public site: static pages in Portuguese for the components by use case and for development and maintenance, `sitemap.xml`, `llms.txt`, and a title and description for Storybook. The catalogue names the product (`@gemmasol/ui`) in its tab titles and sidebar instead of Storybook.
+- Public site: static pages in Portuguese for the components by use case and for development and maintenance, `sitemap.xml`, `llms.txt`, and a title and description for Storybook. The catalogue names the product (`@gemmasol/ui`) in its tab titles and sidebar instead of Storybook, and has GEMMASOL's icon as its favicon.
 - Storybook, with stories for every component and the tokens. The test suite renders each story and checks it with axe.
 - Templates for websites, in `@gemmasol/ui/templates/*`: `Section`, `Hero`, `HeroSlider`, cards (feature, media, person, testimonial, pricing), `BentoGrid`, `CardRow`, `MediaText`, `CheckList`, `Faq`, `LogoCloud`, `NewsletterForm`, `ContactDetails`, `Breadcrumbs` and `SiteFooter`. Storybook shows three whole pages made of them.
 - `npm run export`: the package as one file, to hand over by hand.
