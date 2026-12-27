@@ -69,3 +69,16 @@ export function timeProblem(time: string, { min, max, step = 5 }: { min?: string
   if (max && time > max) return `Até às ${max}.`
   return null
 }
+
+/** The day `count` days after `day` (before, when negative), through the local calendar. */
+export function addDays(day: string, count: number): string {
+  const date = dayToDate(day)
+  date.setDate(date.getDate() + count)
+  return dateToDay(date)
+}
+
+/** The seven days of the week that holds `day`, from Monday (`weekStartsOn` 1) or Sunday (0). */
+export function weekDays(day: string, weekStartsOn: 0 | 1 = 1): string[] {
+  const first = addDays(day, -((dayToDate(day).getDay() - weekStartsOn + 7) % 7))
+  return Array.from({ length: 7 }, (_, index) => addDays(first, index))
+}

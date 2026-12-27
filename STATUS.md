@@ -14,6 +14,8 @@ Where `@gemmasol/ui` stands. Newest first in each section. Rules for working her
 
 - The catalogue names the product instead of Storybook: tab titles (`Actions / Button | @gemmasol/ui`, `.storybook/title.ts`, rewritten in `manager.ts` because Storybook hard-codes "⋅ Storybook") and the sidebar brand; the public pages say "Catálogo" (2026-12-25). Published on `main`. The favicon is still Storybook's.
 
+- `WeekDayPicker` (2026-12-27): one week in view to choose a day (an appointment's day), from the owner's sketch; Monday first, Portuguese names, limits and unavailable days, keyboard across weeks, `YYYY-MM-DD` in the form. Checked in Chrome at 320–1280 px. Published on `main`. One day only; choosing several (recurring weekdays) is not built.
+
 ## Open decisions (the owner's)
 
 | Decision | State |
