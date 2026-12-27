@@ -1,6 +1,6 @@
 # Working on @gemmasol/ui
 
-The guide for agents and new contributors. Read it with [STATUS.md](STATUS.md) (where the work stands, what is open) before changing anything; the [README](README.md) has the commands and the release steps. Finish every piece of work by updating `STATUS.md`.
+The guide for agents and new contributors. Read it with [STATUS.md](STATUS.md) (where the work stands, what is open) before changing anything; [CONTRIBUTING](CONTRIBUTING.md) has the commands, the structure and the release steps; the [README](README.md) says what the project is and why. Finish every piece of work by updating `STATUS.md`.
 
 ## What this is
 
