@@ -40,7 +40,11 @@ const config: StorybookConfig = {
   ],
   core: { disableTelemetry: true },
   // DM Sans for Storybook's own interface: manager-head.html points at these files.
-  staticDirs: [{ from: "../node_modules/@fontsource-variable/dm-sans/files", to: "/fonts/dm-sans" }],
+  // GEMMASOL's icon as the favicon: Storybook takes favicon.svg from a folder served at the root.
+  staticDirs: [
+    { from: "../node_modules/@fontsource-variable/dm-sans/files", to: "/fonts/dm-sans" },
+    { from: "./brand", to: "/" },
+  ],
   // The sidebar's order. Storybook 11 reads it here; `storySort` in preview.tsx is ignored.
   storySorts: [{ order: ["Introduction", "Guides", ["Installation", "Which component", "Buttons", "Forms", "Websites", "Accessibility"], "Foundations", "Actions", "Forms", "Feedback", "Data", "Layout", "Navigation", "Templates", ["Pages", "Hero", "Sections", "Cards"], "Changelog"] }],
   viteFinal: (vite) => ({ ...vite, plugins: [...(vite.plugins ?? []), tailwindcss(), publicPages] }),
