@@ -12,7 +12,8 @@ Some components and theme variants derive from shadcn/ui.
 Copyright (c) 2023 shadcn. Licensed under the MIT License:
 https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
-.storybook/brand/favicon.svg is the GEMMASOL icon, a mark of GEMMASOL. The Apache License
-grants no permission to use it (section 6): it identifies GEMMASOL's own catalogue.
+.storybook/brand/favicon.svg (the GEMMASOL icon), scripts/og-image/gemmasol-logo-inverted.svg and
+.storybook/brand/og-image.png (the GEMMASOL logo) are marks of GEMMASOL. The Apache License
+grants no permission to use them (section 6): they identify GEMMASOL's own catalogue.
 
 This package is not affiliated with or endorsed by IBM.
